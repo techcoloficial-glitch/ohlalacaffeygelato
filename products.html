@@ -2277,6 +2277,19 @@
             "priceCurrency": "COP",
             "availability": "https://schema.org/InStock"
           }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Chocolate",
+          "url": "https://ohlalacaffeygelato.ola.click/bebidas-calientes/chocolate",
+          "description": "Bebida caliente de chocolate, con sabor intenso a cacao y una textura cremosa.",
+          "image": "imagenes/chocolate.webp",
+          "offers": {
+            "@type": "Offer",
+            "price": 10000,
+            "priceCurrency": "COP",
+            "availability": "https://schema.org/InStock"
+          }
         }
       ]
     },
@@ -4400,6 +4413,8 @@
                     "/bebidas-calientes/mocaccino": ["imagenes/mocaccino.webp", "imagenes/mocaccino2.webp"],
                     "/cafe-filtrado-de-especialidad/cafe-de-especialidad": ["imagenes/cafe%20de%20especialidad.webp"]
                 };
+                L.push({ "k": "/bebidas-calientes/chocolate", "c": 0, "n": "Chocolate", "d": "Bebida caliente de chocolate, con sabor intenso a cacao y una textura cremosa.", "p": "$ 10.000", "i": "", "o": [] });
+                LOCAL_IMAGES["/bebidas-calientes/chocolate"] = ["imagenes/chocolate.webp"];
                 var productsByCategory = C.map(function () { return [] });
                 L.forEach(function (p) {
                     if (LOCAL_IMAGES[p.k]) p.images = LOCAL_IMAGES[p.k];
