@@ -45,54 +45,60 @@
         data-hid="reorder-space-reservation">try { if (JSON.parse(localStorage.getItem("APP_REORDER_LAST_VISIT_HAD_ORDERS")) === "3203a60b-efb7-4e60-a9ee-cc9648e7807f") document.documentElement.setAttribute("data-reorder-reserved", '') } catch (e) { }</script>
     <link rel="stylesheet" href="/fonts/poppins.css">
     <link rel="stylesheet" href="/fonts/notoserif.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --olaclick-color: #006EFF;
-            --olaclick-color-12: #006EFF1F;
-            --olaclick-color-8: #006EFF14;
-            --background-color: #788568;
-            --background-color-96: #788568F5;
-            --background-color-84: #788568D6;
-            --primary-color: #49352b;
-            --primary-color-80: #49352bCC;
-            --primary-color-32: #49352b52;
-            --primary-color-12: #49352b1F;
-            --primary-color-8: #49352b14;
+            --olaclick-color: #354A43;
+            --olaclick-color-12: #354A431F;
+            --olaclick-color-8: #354A4314;
+            --background-color: #354A43;
+            --background-color-96: #354A43F5;
+            --background-color-84: #354A43D6;
+            --primary-color: #354A43;
+            --primary-color-80: #354A43CC;
+            --primary-color-32: #354A4352;
+            --primary-color-12: #354A431F;
+            --primary-color-8: #354A4314;
+            --product-card-background-color: #E4D2B9;
             /* --secondary-color: TODO - 'secondary_color' no existe en LayoutSettings.product */
-            --font-color: #f3ebdd;
-            --font-color-80: #f3ebddCC;
-            --font-color-70: #f3ebddB3;
-            --font-color-50: #f3ebdd80;
-            --font-color-40: #f3ebdd66;
-            --font-color-36: #f3ebdd5C;
-            --font-color-32: #f3ebdd52;
-            --font-color-30: #f3ebdd4D;
-            --font-color-24: #f3ebdd3D;
-            --font-color-20: #f3ebdd33;
-            --font-color-16: #f3ebdd29;
-            --font-color-12: #f3ebdd1F;
-            --font-color-8: #f3ebdd14;
-            --font-color-4: #f3ebdd0A;
-            --landing-title-font: Noto Serif, sans-serif;
+            --font-color: #F4EEE3;
+            --font-color-80: #F4EEE3CC;
+            --font-color-70: #F4EEE3B3;
+            --font-color-50: #F4EEE380;
+            --font-color-40: #F4EEE366;
+            --font-color-36: #F4EEE35C;
+            --font-color-32: #F4EEE352;
+            --font-color-30: #F4EEE34D;
+            --font-color-24: #F4EEE33D;
+            --font-color-20: #F4EEE333;
+            --font-color-16: #F4EEE329;
+            --font-color-12: #F4EEE31F;
+            --font-color-8: #F4EEE314;
+            --font-color-4: #F4EEE30A;
+            --landing-title-font: "Cormorant Garamond", "Noto Serif", serif;
             --landing-title-font-weight-base: 800;
-            --landing-title-text-color: #f3ebdd;
-            --landing-content-font: Poppins, sans-serif;
-            --landing-content-text-color-8: #0A131F14;
-            --landing-content-text-color: #0A131F;
-            --landing-body-background-color: #788568;
-            --landing-body-background-gradient-color-1: #788568;
-            --landing-body-background-gradient-color-2: #f3ebdd;
-            --landing-buttons-color: #49352B;
-            --landing-buttons-text-color: #f3ebdd;
-            --landing-footer-background-color: #49352b;
-            --landing-footer-text-color: #f3ebdd;
-            --landing-footer-text-color-12: #f3ebdd1F;
-            --landing-footer-download-app-color: #22D380;
-            --landing-header-color: #FCFCFD;
-            --product-title-font: Noto Serif;
-            --product-button-font-color: #c3a36b;
-            --product-chip-discount-text-color: #c3a36b;
-            --product-chip-discount-contrast-color: #FFFFFF;
+            --landing-title-text-color: #F4EEE3;
+            --landing-content-font: "Montserrat", Poppins, sans-serif;
+            --landing-content-text-color-8: #F4EEE314;
+            --landing-content-text-color: #F4EEE3;
+            --landing-body-background-color: #354A43;
+            --landing-body-background-gradient-color-1: #354A43;
+            --landing-body-background-gradient-color-2: #354A43;
+            --landing-buttons-color: #C6A15B;
+            --landing-buttons-text-color: #354A43;
+            --landing-footer-background-color: #354A43;
+            --landing-footer-text-color: #F4EEE3;
+            --landing-footer-text-color-12: #F4EEE31F;
+            --landing-footer-download-app-color: #899987;
+            --landing-header-color: #354A43;
+            --product-title-font: "Cormorant Garamond", "Noto Serif", serif;
+            --product-button-font-color: #C6A15B;
+            --product-chip-discount-text-color: #C6A15B;
+            --product-chip-discount-contrast-color: #3B2A23;
         }
     </style>
     <style data-hid="reorder-space-reservation">
@@ -3069,6 +3075,111 @@
 .ohl-rp{font-size:14px;font-weight:700;color:var(--olaclick-color,#006EFF)}
 .ohl-row img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}
 @keyframes ohlf{from{opacity:0}to{opacity:1}}@keyframes ohlu{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+</style>
+<style id="ohl-index-theme">
+body {
+    font-family: "Montserrat", Poppins, sans-serif !important;
+}
+
+.landing-header-sticky {
+    border-bottom: 1px solid #C6A15B66;
+}
+
+.attention-hours-button__index-page {
+    border: 1px solid #C6A15B;
+    border-radius: 999px;
+    background-color: #F4EEE3 !important;
+    color: #354A43 !important;
+}
+
+.attention-hours-button__label--index-page {
+    color: #354A43;
+}
+
+.image-logo-company[data-v-4a99c5f0] {
+    overflow: hidden;
+    border: 2px solid #C6A15B;
+    border-radius: 50% !important;
+    background: #354A43;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+}
+
+.landing-title[data-v-4a99c5f0] {
+    color: #C6A15B;
+    font-family: "Cormorant Garamond", "Noto Serif", serif;
+    font-weight: 600;
+}
+
+.landing-description[data-v-4a99c5f0] {
+    color: #F4EEE3B3;
+    font-family: "Montserrat", Poppins, sans-serif;
+}
+
+.landing-button[data-v-6e9359ee] {
+    border: 1px solid #D7B978;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+    color: #354A43;
+}
+
+.landing-button--filled_semi_rounded[data-v-6e9359ee]:hover {
+    background-color: #D7B978 !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .24);
+}
+
+.gallery-images__title[data-v-279515cf] {
+    width: min(100% - 48px, 920px);
+    margin-right: auto;
+    margin-left: auto;
+    border-bottom: 1px solid #C6A15B80;
+}
+
+.landing-footer[data-v-a4a7cd1b] {
+    border-top: 1px solid #C6A15B80;
+}
+
+.ohl-card {
+    background: #F4EEE3;
+    color: #354A43;
+}
+
+.ohl-x {
+    background: #354A43;
+    color: #F4EEE3;
+}
+
+.ohl-mh {
+    background: #F4EEE3;
+    border-bottom-color: #C6A15B80;
+    color: #354A43;
+    font-family: "Cormorant Garamond", "Noto Serif", serif;
+}
+
+.ohl-ct {
+    color: #354A43;
+}
+
+.ohl-row {
+    background: #F4EEE3;
+    border-bottom-color: #354A431F;
+    color: #354A43;
+}
+
+.ohl-row:hover {
+    background: #E4D2B9;
+}
+
+.ohl-d {
+    color: #354A43B3;
+}
+
+.ohl-p,
+.ohl-rp {
+    color: #A17A36;
+}
+
+.ohl-g {
+    border-top-color: #C6A15B80;
+}
 </style>
 <script id="ohl-modal-js">
 (function(){
