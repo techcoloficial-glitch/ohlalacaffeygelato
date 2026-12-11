@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport"
-        content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+        content="width=device-width, initial-scale=1">
     <title>Oh la la Caffè e Gelato - Información, Pedir en línea. Menú, Precios y Teléfonos.</title>
     <link rel="preconnect" href="https://assets.olaclick.app" data-hid="preconnect-assets">
     <link rel="preconnect" href="https://o4511055616212992.ingest.us.sentry.io" crossorigin
@@ -84,7 +84,6 @@
             --landing-body-background-gradient-color-2: #f3ebdd;
             --landing-buttons-color: #49352B;
             --landing-buttons-text-color: #f3ebdd;
-            --landing-buttons-form-color: null;
             --landing-footer-background-color: #49352b;
             --landing-footer-text-color: #f3ebdd;
             --landing-footer-text-color-12: #f3ebdd1F;
@@ -2781,7 +2780,8 @@
                                                 <div class="v-responsive__sizer" style=""></div>
                                                 <!--[--><!--[--><!----><img
                                                     class="v-img__img v-img__img--preload v-img__img--cover" style=""
-                                                    src="https://assets.olaclick.app/companies/logos/thumbnails/2bdeff97-20a8-42d0-a965-ab2c172e51ab.webp"><!----><!----><!----><!--]--><!--]-->
+                                                    src="https://assets.olaclick.app/companies/logos/thumbnails/2bdeff97-20a8-42d0-a965-ab2c172e51ab.webp"
+                                                    alt="Logo de Oh la la Caffè e Gelato"><!----><!----><!----><!--]--><!--]-->
                                                 <div class="v-responsive__content"><!--[--><!--[--><!--]--><!--]-->
                                                 </div>
                                             </div>
@@ -2826,7 +2826,8 @@
                                                             <!--[--><!--[--><!----><img
                                                                 class="v-img__img v-img__img--preload v-img__img--cover"
                                                                 style=""
-                                                                src="https://assets.olaclick.app/companies/logos/thumbnails/2bdeff97-20a8-42d0-a965-ab2c172e51ab.webp"><!----><!----><!----><!--]--><!--]-->
+                                                                src="https://assets.olaclick.app/companies/logos/thumbnails/2bdeff97-20a8-42d0-a965-ab2c172e51ab.webp"
+                                                                alt="Logo de Oh la la Caffè e Gelato"><!----><!----><!----><!--]--><!--]-->
                                                             <div class="v-responsive__content">
                                                                 <!--[--><!--[--><!--]--><!--]--></div>
                                                         </div><span data-v-4a99c5f0></span>
@@ -3062,7 +3063,7 @@
 .ohl-op:last-child{border:0}.ohl-op span:last-child{font-weight:600;white-space:nowrap}
 .ohl-mh{position:sticky;top:0;background:#fff;z-index:1;padding:16px 56px 12px 20px;font-size:20px;font-weight:700;border-bottom:1px solid #eee}
 .ohl-ct{padding:16px 20px 4px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#777}
-.ohl-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;text-decoration:none;color:inherit;cursor:pointer;border-bottom:1px solid #f1f1f1}
+.ohl-row{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;padding:12px 20px;text-decoration:none;color:inherit;cursor:pointer;border:0;border-bottom:1px solid #f1f1f1;background:#fff;text-align:left;font-family:inherit}
 .ohl-row:hover{background:#fafafa}.ohl-rt{font-size:15px;font-weight:600}
 .ohl-rd{font-size:12.5px;color:#666;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ohl-rp{font-size:14px;font-weight:700;color:var(--olaclick-color,#006EFF)}
@@ -3077,7 +3078,7 @@ function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;',
 function mk(cls){var d=document.createElement('div');d.className='ohl-bg '+(cls||'');document.body.appendChild(d);return d}
 var pm=null,mm=null;
 function shut(el){if(el){el.classList.remove('on')}if(!document.querySelector('.ohl-bg.on'))document.documentElement.style.overflow=''}
-function openP(k){var p=M[k];if(!p)return;if(!pm){pm=mk('ohl-prod');pm.addEventListener('click',function(e){if(e.target===pm||e.target.closest('.ohl-x'))shut(pm)})}
+function openP(k){var p=M[k];if(!p)return;if(mm)shut(mm);if(!pm){pm=mk('ohl-prod');pm.addEventListener('click',function(e){if(e.target===pm||e.target.closest('.ohl-x'))shut(pm)})}
 var h='<div class="ohl-card" role="dialog" aria-modal="true" aria-label="'+E(p.n)+'"><button class="ohl-x" aria-label="Cerrar">&times;</button>';
 if(p.i)h+='<img class="ohl-img" src="'+IM+p.i+'.jpeg" alt="'+E(p.n)+'">';
 h+='<div class="ohl-b"><h3 class="ohl-t">'+E(p.n)+'</h3>'+(p.d?'<p class="ohl-d">'+E(p.d)+'</p>':'')+'<div class="ohl-p">'+E(p.p)+'</div>';
@@ -3086,7 +3087,7 @@ g.i.forEach(function(x){h+='<div class="ohl-op"><span>'+E(x[0])+'</span><span>'+
 pm.innerHTML=h+'</div></div>';pm.classList.add('on');document.documentElement.style.overflow='hidden';pm.firstChild.scrollTop=0}
 function openMenu(){if(!mm){mm=mk('ohl-menu');var h='<div class="ohl-card"><div class="ohl-mh">Menú</div><button class="ohl-x" aria-label="Cerrar">&times;</button>';
 C.forEach(function(c,ci){h+='<div class="ohl-ct">'+E(c)+'</div>';L.forEach(function(p){if(p.c!==ci)return;
-h+='<a class="ohl-row" data-k="'+E(p.k)+'"><div><div class="ohl-rt">'+E(p.n)+'</div>'+(p.d?'<div class="ohl-rd">'+E(p.d)+'</div>':'')+'<div class="ohl-rp">'+E(p.p)+'</div></div>'+(p.i?'<img loading="lazy" src="'+IM+p.i+'.jpeg" alt="'+E(p.n)+'">':'')+'</a>'})});
+h+='<button type="button" class="ohl-row" data-k="'+E(p.k)+'"><div><div class="ohl-rt">'+E(p.n)+'</div>'+(p.d?'<div class="ohl-rd">'+E(p.d)+'</div>':'')+'<div class="ohl-rp">'+E(p.p)+'</div></div>'+(p.i?'<img loading="lazy" src="'+IM+p.i+'.jpeg" alt="'+E(p.n)+'">':'')+'</button>'})});
 mm.innerHTML=h+'</div>';mm.addEventListener('click',function(e){if(e.target===mm||e.target.closest('.ohl-x'))shut(mm)})}
 mm.classList.add('on');document.documentElement.style.overflow='hidden'}
 document.addEventListener('click',function(e){
