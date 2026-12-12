@@ -1,3208 +1,395 @@
 <!DOCTYPE html>
-<html lang="es" dir="ltr">
-
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-    <title>Oh la la Caffè e Gelato - Información, Pedir en línea. Menú, Precios y Teléfonos.</title>
-    <link rel="preconnect" href="https://assets.olaclick.app" data-hid="preconnect-assets">
-    <link rel="preconnect" href="https://o4511055616212992.ingest.us.sentry.io" crossorigin
-        data-hid="preconnect-sentry">
-    <script type="importmap">{"imports":{"#entry":"/_nuxt/elR37pEA.js"}}</script>
-    <script data-hid="gtm-script-1">(function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-                'gtm.start':
-                    new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-T4V3LF5');</script>
-    <script data-hid="gtm-script-bonsight">(function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-                'gtm.start':
-                    new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayerBS', 'GTM-5VGBX3SV');</script>
-    <script data-hid="meta-pixel-olaclick">
-        !function (f, b, e, v, n, t, s) {
-            if (f.fbq) return; n = f.fbq = function () {
-                n.callMethod ?
-                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-            };
-            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-            n.queue = []; t = b.createElement(e); t.async = !0;
-            t.src = v; s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
-        }(window, document, 'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '1027185266782342');
-        fbq('track', 'PageView');
-    </script>
-    <script
-        data-hid="reorder-space-reservation">try { if (JSON.parse(localStorage.getItem("APP_REORDER_LAST_VISIT_HAD_ORDERS")) === "3203a60b-efb7-4e60-a9ee-cc9648e7807f") document.documentElement.setAttribute("data-reorder-reserved", '') } catch (e) { }</script>
-    <link rel="stylesheet" href="/fonts/poppins.css">
-    <link rel="stylesheet" href="/fonts/notoserif.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --olaclick-color: #354A43;
-            --olaclick-color-12: #354A431F;
-            --olaclick-color-8: #354A4314;
-            --background-color: #354A43;
-            --background-color-96: #354A43F5;
-            --background-color-84: #354A43D6;
-            --primary-color: #354A43;
-            --primary-color-80: #354A43CC;
-            --primary-color-32: #354A4352;
-            --primary-color-12: #354A431F;
-            --primary-color-8: #354A4314;
-            --product-card-background-color: #E4D2B9;
-            /* --secondary-color: TODO - 'secondary_color' no existe en LayoutSettings.product */
-            --font-color: #F4EEE3;
-            --font-color-80: #F4EEE3CC;
-            --font-color-70: #F4EEE3B3;
-            --font-color-50: #F4EEE380;
-            --font-color-40: #F4EEE366;
-            --font-color-36: #F4EEE35C;
-            --font-color-32: #F4EEE352;
-            --font-color-30: #F4EEE34D;
-            --font-color-24: #F4EEE33D;
-            --font-color-20: #F4EEE333;
-            --font-color-16: #F4EEE329;
-            --font-color-12: #F4EEE31F;
-            --font-color-8: #F4EEE314;
-            --font-color-4: #F4EEE30A;
-            --landing-title-font: "Cormorant Garamond", "Noto Serif", serif;
-            --landing-title-font-weight-base: 800;
-            --landing-title-text-color: #F4EEE3;
-            --landing-content-font: "Montserrat", Poppins, sans-serif;
-            --landing-content-text-color-8: #F4EEE314;
-            --landing-content-text-color: #F4EEE3;
-            --landing-body-background-color: #354A43;
-            --landing-body-background-gradient-color-1: #354A43;
-            --landing-body-background-gradient-color-2: #354A43;
-            --landing-buttons-color: #C6A15B;
-            --landing-buttons-text-color: #354A43;
-            --landing-footer-background-color: #354A43;
-            --landing-footer-text-color: #F4EEE3;
-            --landing-footer-text-color-12: #F4EEE31F;
-            --landing-footer-download-app-color: #899987;
-            --landing-header-color: #354A43;
-            --product-title-font: "Cormorant Garamond", "Noto Serif", serif;
-            --product-button-font-color: #C6A15B;
-            --product-chip-discount-text-color: #C6A15B;
-            --product-chip-discount-contrast-color: #3B2A23;
-        }
-    </style>
-    <style data-hid="reorder-space-reservation">
-        html:not([data-reorder-reserved]) .oc-reorder-pending {
-            display: none !important
-        }
-    </style>
-    <style>
-        @layer vuetify-core {
-            @layer reset, base;
-        }
-
-        @layer vuetify-components {
-            .v-application {
-                background: rgb(var(--v-theme-background));
-                color: color-mix(in srgb, rgb(var(--v-theme-on-background)) calc(var(--v-high-emphasis-opacity) * 100%), transparent);
-                display: flex
-            }
-
-            .v-application__wrap {
-                backface-visibility: hidden;
-                flex-direction: column;
-                flex: auto;
-                max-width: 100%;
-                min-height: 100dvh;
-                display: flex;
-                position: relative
-            }
-
-            .v-btn {
-                letter-spacing: .00714286em;
-                text-indent: .00714286em;
-                text-transform: none;
-                -webkit-user-select: none;
-                user-select: none;
-                vertical-align: middle;
-                border-color: rgba(var(--v-border-color), var(--v-border-opacity));
-                border-style: solid;
-                border-width: 0;
-                border-radius: 4px;
-                outline: none;
-                flex-direction: row;
-                flex-shrink: 0;
-                justify-content: center;
-                align-items: center;
-                max-width: 100%;
-                font-weight: 500;
-                line-height: normal;
-                text-decoration: none;
-                transition-property: box-shadow, transform, opacity, background, border-radius;
-                transition-duration: .28s;
-                transition-timing-function: cubic-bezier(.4, 0, .2, 1);
-                display: inline-flex;
-                position: relative;
-                overflow: hidden
-            }
-
-            .v-btn--size-default,
-            .v-btn--size-large,
-            .v-btn--size-small {
-                font-size: var(--v-btn-size)
-            }
-
-            .v-btn--size-small {
-                --v-btn-size: .75rem;
-                --v-btn-height: 28px;
-                min-width: 50px;
-                padding: 0 12px
-            }
-
-            .v-btn--size-default {
-                --v-btn-size: .875rem;
-                --v-btn-height: 36px;
-                min-width: 64px;
-                padding: 0 16px
-            }
-
-            .v-btn--size-large {
-                --v-btn-size: 1rem;
-                --v-btn-height: 44px;
-                min-width: 78px;
-                padding: 0 20px
-            }
-
-            .v-btn.v-btn--density-default {
-                height: calc(0px + var(--v-btn-height))
-            }
-
-            .v-btn:hover>.v-btn__overlay {
-                opacity: calc(var(--v-hover-opacity) * var(--v-theme-overlay-multiplier))
-            }
-
-            .v-btn:focus-visible>.v-btn__overlay {
-                opacity: calc(var(--v-focus-opacity) * var(--v-theme-overlay-multiplier))
-            }
-
-            @supports not selector(:focus-visible) {
-                .v-btn:focus>.v-btn__overlay {
-                    opacity: calc(var(--v-focus-opacity) * var(--v-theme-overlay-multiplier))
-                }
-            }
-
-            .v-btn--variant-outlined,
-            .v-btn--variant-text {
-                color: inherit;
-                background: 0 0
-            }
-
-            .v-btn--variant-elevated {
-                background: rgb(var(--v-theme-surface));
-                color: color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)
-            }
-
-            .v-btn--variant-elevated {
-                box-shadow: 0 1px 2px 0 rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)), 0 1px 3px 1px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15));
-                --v-elevation-overlay: color-mix(in srgb, var(--v-elevation-overlay-color) 2%, transparent)
-            }
-
-            .v-btn--variant-outlined {
-                border: thin solid
-            }
-
-            .v-btn--variant-text>.v-btn__overlay {
-                background: currentColor
-            }
-
-            .v-btn>.v-btn__underlay {
-                position: absolute
-            }
-
-            @supports selector(:focus-visible) {
-                .v-btn:after {
-                    pointer-events: none;
-                    border-radius: inherit;
-                    opacity: 0;
-                    content: "";
-                    border: 2px solid;
-                    width: 100%;
-                    height: 100%;
-                    transition: opacity .2s ease-in-out;
-                    position: absolute;
-                    top: 0;
-                    left: 0
-                }
-
-                .v-btn:focus-visible:after {
-                    opacity: calc(.25 * var(--v-theme-overlay-multiplier))
-                }
-            }
-
-            .v-btn--icon {
-                border-radius: 50%;
-                min-width: 0;
-                padding: 0
-            }
-
-            .v-btn--icon.v-btn--size-default {
-                --v-btn-size: 1rem
-            }
-
-            .v-btn--icon.v-btn--density-default {
-                width: calc(12px + var(--v-btn-height));
-                height: calc(12px + var(--v-btn-height))
-            }
-
-            .v-btn--elevated:focus,
-            .v-btn--elevated:hover {
-                box-shadow: 0 1px 2px 0 rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)), 0 2px 6px 2px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15));
-                --v-elevation-overlay: color-mix(in srgb, var(--v-elevation-overlay-color) 4%, transparent)
-            }
-
-            .v-btn--elevated:active {
-                box-shadow: 0 1px 2px 0 rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)), 0 1px 3px 1px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15));
-                --v-elevation-overlay: color-mix(in srgb, var(--v-elevation-overlay-color) 2%, transparent)
-            }
-
-            .v-btn--block {
-                flex: 1 0 auto;
-                min-width: 100%;
-                display: flex
-            }
-
-            .v-btn .v-icon {
-                --v-icon-size-multiplier: .857143
-            }
-
-            .v-btn--icon .v-icon {
-                --v-icon-size-multiplier: 1
-            }
-
-            .v-btn__content {
-                align-items: center;
-                transition: transform, opacity .2s cubic-bezier(.4, 0, .2, 1);
-                display: flex
-            }
-
-            .v-btn__content {
-                white-space: nowrap;
-                justify-content: center
-            }
-
-            .v-btn__overlay {
-                opacity: 0;
-                background-color: currentColor;
-                transition: opacity .2s ease-in-out
-            }
-
-            .v-btn__overlay,
-            .v-btn__underlay {
-                pointer-events: none;
-                width: 100%;
-                height: 100%;
-                position: absolute;
-                top: 0;
-                left: 0
-            }
-
-            @media (forced-colors:active) {
-                .v-btn:not(.v-btn--variant-text, .v-btn--variant-plain) {
-                    border: thin solid
-                }
-
-                .v-btn:focus-visible {
-                    outline-offset: 2px;
-                    outline: 2px solid
-                }
-            }
-
-            .v-icon {
-                --v-icon-size-multiplier: 1;
-                font-feature-settings: "liga";
-                letter-spacing: normal;
-                height: 1em;
-                opacity: var(--v-icon-opacity, 1);
-                text-indent: 0;
-                text-align: center;
-                -webkit-user-select: none;
-                user-select: none;
-                vertical-align: middle;
-                justify-content: center;
-                align-items: center;
-                width: 1em;
-                min-width: 1em;
-                line-height: 1;
-                display: inline-flex;
-                position: relative
-            }
-
-            .v-icon--size-default {
-                font-size: calc(var(--v-icon-size-multiplier) * 1.5em)
-            }
-
-            .v-icon__svg {
-                fill: currentColor;
-                width: 100%;
-                height: 100%
-            }
-
-            .v-main {
-                max-width: 100%;
-                padding-left: var(--v-layout-left);
-                padding-right: var(--v-layout-right);
-                padding-top: var(--v-layout-top);
-                padding-bottom: var(--v-layout-bottom);
-                flex: 1 0 auto;
-                transition: all .2s cubic-bezier(.4, 0, .2, 1)
-            }
-
-            @media (prefers-reduced-motion:reduce) {
-                .v-main {
-                    transition: none
-                }
-            }
-
-            .v-main__scroller {
-                max-width: 100%;
-                position: relative
-            }
-
-            .v-main--scrollable {
-                width: 100%;
-                height: 100%;
-                display: flex;
-                position: absolute;
-                top: 0;
-                left: 0
-            }
-
-            .v-main--scrollable>.v-main__scroller {
-                --v-layout-left: 0px;
-                --v-layout-right: 0px;
-                --v-layout-top: 0px;
-                --v-layout-bottom: 0px;
-                flex: auto;
-                overflow-y: auto
-            }
-
-            .v-card--disabled>:not(.v-card__loader) {
-                opacity: .6
-            }
-
-            .v-img {
-                --v-theme-overlay-multiplier: 3;
-                z-index: 0
-            }
-
-            .v-img--booting .v-responsive__sizer {
-                transition: none
-            }
-
-            .v-img__img {
-                z-index: -1;
-                width: 100%;
-                height: 100%;
-                position: absolute;
-                top: 0;
-                left: 0
-            }
-
-            .v-img__img--preload {
-                filter: blur(4px)
-            }
-
-            .v-img__img--cover {
-                -o-object-fit: cover;
-                object-fit: cover
-            }
-
-            .v-responsive {
-                flex: 1 0 auto;
-                max-width: 100%;
-                max-height: 100%;
-                display: flex;
-                position: relative;
-                overflow: hidden
-            }
-
-            .v-responsive__content {
-                flex: 1 0 0;
-                max-width: 100%
-            }
-
-            .v-responsive__sizer~.v-responsive__content {
-                margin-inline-start: -100%
-            }
-
-            .v-responsive__sizer {
-                pointer-events: none;
-                flex: 1 0 0;
-                transition: padding-bottom .2s cubic-bezier(.4, 0, .2, 1)
-            }
-
-            .v-selection-control__content>:first-child {
-                margin-block-start: calc(.5 * (-1lh + var(--v-selection-control-size)))
-            }
-
-            :where(.v-field__input input, input.v-field__input, textarea.v-field__input, select.v-field__input) {
-                background-color: #0000;
-                border-style: none;
-                margin: 0;
-                padding: 0
-            }
-
-            :where(.v-field__input input, input.v-field__input, textarea.v-field__input, select.v-field__input)::-moz-placeholder {
-                color: currentColor;
-                opacity: var(--v-disabled-opacity)
-            }
-
-            :where(.v-field__input input, input.v-field__input, textarea.v-field__input, select.v-field__input)::placeholder {
-                color: currentColor;
-                opacity: var(--v-disabled-opacity)
-            }
-
-            .v-alert__content>:first-child {
-                margin-top: 0
-            }
-
-            .v-alert__content>:last-child {
-                margin-bottom: 0
-            }
-
-            .v-skeleton-loader {
-                background: rgb(var(--v-theme-surface));
-                vertical-align: top;
-                border-radius: 4px;
-                flex-wrap: wrap;
-                align-items: center;
-                display: flex;
-                position: relative
-            }
-
-            .v-skeleton-loader .v-skeleton-loader__image {
-                background: color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-border-opacity) * 100%), transparent)
-            }
-
-            @media (forced-colors:active) {
-                .v-skeleton-loader .v-skeleton-loader__image {
-                    background: canvastext
-                }
-            }
-
-            .v-skeleton-loader__bone {
-                border-radius: inherit;
-                flex-wrap: wrap;
-                flex: 100%;
-                align-items: center;
-                display: flex;
-                position: relative;
-                overflow: hidden
-            }
-
-            .v-skeleton-loader__bone:after {
-                background: linear-gradient(90deg, color-mix(in srgb, rgb(var(--v-theme-surface)) 0%, transparent), color-mix(in srgb, rgb(var(--v-theme-surface)) 30%, transparent), color-mix(in srgb, rgb(var(--v-theme-surface)) 0%, transparent));
-                contain: content;
-                will-change: transform;
-                z-index: 1;
-                content: "";
-                width: 100%;
-                height: 100%;
-                animation: 1.5s infinite loading;
-                position: absolute;
-                top: 0;
-                left: 0;
-                transform: translate(-100%)
-            }
-
-            @media (forced-colors:active) and (pointer:fine) {
-                .v-skeleton-loader__bone {
-                    cursor: progress
-                }
-            }
-
-            .v-skeleton-loader__image {
-                border-radius: 0;
-                height: 150px
-            }
-
-            @keyframes loading {
-                to {
-                    transform: translate(100%)
-                }
-            }
-
-            .v-footer {
-                border-color: rgba(var(--v-border-color), var(--v-border-opacity));
-                border-style: solid;
-                border-width: 0;
-                flex: auto;
-                align-items: center;
-                padding: 8px 16px;
-                transition: height .2s cubic-bezier(.4, 0, .2, 1), width .2s cubic-bezier(.4, 0, .2, 1), transform .2s cubic-bezier(.4, 0, .2, 1), max-width .2s cubic-bezier(.4, 0, .2, 1), left .2s cubic-bezier(.4, 0, .2, 1), right .2s cubic-bezier(.4, 0, .2, 1), top .2s cubic-bezier(.4, 0, .2, 1), bottom .2s cubic-bezier(.4, 0, .2, 1);
-                display: flex;
-                position: relative
-            }
-
-            .v-footer {
-                box-shadow: 0 0 0 0 rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)), 0 0 0 0 rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15));
-                --v-elevation-overlay: color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent);
-                background: rgb(var(--v-theme-surface));
-                color: color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent);
-                border-radius: 0
-            }
-        }
-
-        @layer vuetify-overrides {
-            .v-expansion-panels>:first-child {
-                border-top-left-radius: inherit;
-                border-top-right-radius: inherit
-            }
-
-            .v-expansion-panels>:last-child {
-                border-bottom-left-radius: inherit;
-                border-bottom-right-radius: inherit
-            }
-
-            .v-expansion-panels--variant-accordion>:last-child:not(:first-child),
-            .v-expansion-panels:not(.v-expansion-panels--variant-accordion)>:not(:first-child):not(.v-expansion-panel--after-active):not(.v-expansion-panel--active) {
-                border-top-left-radius: var(--v-expansion-panels-inner-radius, 0);
-                border-top-right-radius: var(--v-expansion-panels-inner-radius, 0)
-            }
-
-            .v-expansion-panels--variant-accordion>:first-child:not(:last-child),
-            .v-expansion-panels:not(.v-expansion-panels--variant-accordion)>:not(:last-child):not(.v-expansion-panel--before-active):not(.v-expansion-panel--active) {
-                border-bottom-left-radius: var(--v-expansion-panels-inner-radius, 0);
-                border-bottom-right-radius: var(--v-expansion-panels-inner-radius, 0)
-            }
-
-            .v-expansion-panels--variant-accordion>:last-child:not(:first-child) .v-expansion-panel-title--active {
-                border-bottom-right-radius: 0;
-                border-bottom-left-radius: 0
-            }
-
-            .v-expansion-panels--variant-accordion>:not(:first-child):not(:last-child) {
-                border-radius: var(--v-expansion-panels-inner-radius, 0)
-            }
-        }
-
-        @layer vuetify-utilities {
-            @layer theme-base, typography, helpers, theme-background, theme-foreground;
-        }
-
-        @layer vuetify-final {
-            @layer transitions, trumps;
-        }
-
-        @layer vuetify-final.transitions {}
-
-        @layer vuetify-utilities.theme-base {
-            .v-theme-on-light {
-                color: rgb(var(--v-theme-on-light))
-            }
-        }
-
-        @layer vuetify-utilities.theme-background {}
-
-        @layer vuetify-utilities.theme-foreground {}
-
-        @layer vuetify-core.reset {
-            html {
-                box-sizing: border-box;
-                -webkit-text-size-adjust: 100%;
-                tab-size: 4
-            }
-
-            body,
-            html {
-                margin: 0
-            }
-
-            *,
-            :after,
-            :before {
-                box-sizing: inherit;
-                background-repeat: no-repeat
-            }
-
-            :after,
-            :before {
-                -webkit-text-decoration: inherit;
-                text-decoration: inherit;
-                vertical-align: inherit
-            }
-
-            [disabled] {
-                cursor: default
-            }
-
-            button {
-                font: inherit
-            }
-
-            [type=button],
-            button {
-                cursor: pointer;
-                color: inherit
-            }
-        }
-
-        @layer vuetify-core.base {
-            .v-locale--is-ltr {
-                direction: ltr
-            }
-
-            html {
-                font-family: var(--v-font-body, "Roboto", sans-serif);
-                text-rendering: optimizelegibility;
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-                -webkit-tap-highlight-color: #0000;
-                font-size: 1rem;
-                line-height: 1.5;
-                overflow-x: hidden
-            }
-
-            :root {
-                --v-theme-overlay-multiplier: 1;
-                --v-scrollbar-offset: 0px
-            }
-
-            @supports (-webkit-touch-callout:none) {
-                body {
-                    cursor: pointer
-                }
-            }
-        }
-
-        @layer vuetify-utilities.helpers {
-            .elevation-0 {
-                box-shadow: 0 0 0 0 rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)), 0 0 0 0 rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15));
-                --v-elevation-overlay: color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent)
-            }
-
-            .d-flex {
-                display: flex
-            }
-
-            .justify-center {
-                justify-content: center
-            }
-
-            .align-center {
-                align-items: center
-            }
-
-            .pa-1 {
-                padding: 4px
-            }
-
-            .px-4 {
-                padding-left: 16px;
-                padding-right: 16px
-            }
-
-            .text-none {
-                text-transform: none
-            }
-
-            .fill-height {
-                height: 100%
-            }
-        }
-
-        @property --v-elevation-overlay {
-            syntax: "<color>";
-            inherits: false;
-            initial-value: #0000
-        }
-
-        @layer vuetify-utilities.typography {}
-
-        @layer vuetify-final.trumps {}
-
-        @property --v-progress-circular-wave-phase {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: 0
-        }
-
-        @property --v-progress-circular-head {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: 0
-        }
-
-        @property --v-progress-indeterminate-long-left {
-            syntax: "<percentage>";
-            inherits: true;
-            initial-value: 0%
-        }
-
-        @property --v-progress-indeterminate-long-right {
-            syntax: "<percentage>";
-            inherits: true;
-            initial-value: 0%
-        }
-
-        @property --v-progress-indeterminate-short-left {
-            syntax: "<percentage>";
-            inherits: true;
-            initial-value: 0%
-        }
-
-        @property --v-progress-indeterminate-short-right {
-            syntax: "<percentage>";
-            inherits: true;
-            initial-value: 0%
-        }
-
-        @property --v-progress-linear-wave-phase {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: 0
-        }
-
-        @property --v-progress-linear-long-tail {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: 0
-        }
-
-        @property --v-progress-linear-long-head {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: 0
-        }
-
-        @property --v-progress-linear-short-tail {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: 0
-        }
-
-        @property --v-progress-linear-short-head {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: 0
-        }
-
-        .oc-kayak-atom-button[data-v-05cac359] {
-            --oc-kayak-button-focus-ring: var(--oc-kayak-button-brand);
-            --oc-kayak-button-focus-width: var(--oc-kayak-primitives-border-medium);
-            --oc-kayak-button-focus-radius: var(--oc-kayak-primitives-radius-lg);
-            --oc-kayak-button-min-size: var(--oc-kayak-primitives-scale-x10);
-            --oc-kayak-button-padding-v: var(--oc-kayak-primitives-spacing-x3);
-            --oc-kayak-button-padding-h: var(--oc-kayak-primitives-spacing-x4);
-            --oc-kayak-button-gap: var(--oc-kayak-primitives-spacing-x2);
-            --oc-kayak-button-text-h: var(--oc-kayak-primitives-spacing-x2);
-            --oc-kayak-button-border-width: var(--oc-kayak-primitives-border-light);
-            --oc-kayak-button-font-weight: var(--oc-kayak-primitives-weight-x6);
-            --oc-kayak-button-primary-bg: var(--oc-kayak-button-brand);
-            --oc-kayak-button-primary-bg-hover: color-mix(in oklch, var(--oc-kayak-button-brand) 85%, #000);
-            --oc-kayak-button-primary-bg-active: color-mix(in oklch, var(--oc-kayak-button-brand) 75%, #000);
-            --oc-kayak-button-primary-text: var(--oc-kayak-primitives-color-base-white);
-            --oc-kayak-button-secondary-bg: color-mix(in oklch, var(--oc-kayak-button-brand) 8%, #fff);
-            --oc-kayak-button-secondary-bg-hover: color-mix(in oklch, var(--oc-kayak-button-brand) 12%, #fff);
-            --oc-kayak-button-secondary-bg-active: color-mix(in oklch, var(--oc-kayak-button-brand) 16%, #fff);
-            --oc-kayak-button-secondary-border: color-mix(in oklch, var(--oc-kayak-button-brand) 25%, #fff);
-            --oc-kayak-button-secondary-border-hover: color-mix(in oklch, var(--oc-kayak-button-brand) 35%, #fff);
-            --oc-kayak-button-secondary-border-active: color-mix(in oklch, var(--oc-kayak-button-brand) 45%, #fff);
-            --oc-kayak-button-secondary-text: var(--oc-kayak-primitives-color-neutral-1000);
-            --oc-kayak-button-secondary-text-hover: var(--oc-kayak-primitives-color-neutral-1100);
-            --oc-kayak-button-secondary-text-active: var(--oc-kayak-primitives-color-neutral-1200);
-            --oc-kayak-button-tertiary-bg: var(--oc-kayak-primitives-color-base-transparent);
-            --oc-kayak-button-tertiary-bg-hover: color-mix(in oklch, var(--oc-kayak-button-brand) 4%, #fff);
-            --oc-kayak-button-tertiary-bg-active: color-mix(in oklch, var(--oc-kayak-button-brand) 8%, #fff);
-            --oc-kayak-button-tertiary-border: color-mix(in oklch, var(--oc-kayak-button-brand) 20%, #fff);
-            --oc-kayak-button-tertiary-border-hover: color-mix(in oklch, var(--oc-kayak-button-brand) 28%, #fff);
-            --oc-kayak-button-tertiary-border-active: color-mix(in oklch, var(--oc-kayak-button-brand) 35%, #fff);
-            --oc-kayak-button-tertiary-text: var(--oc-kayak-primitives-color-neutral-1000);
-            --oc-kayak-button-tertiary-text-hover: var(--oc-kayak-primitives-color-neutral-1100);
-            --oc-kayak-button-tertiary-text-active: var(--oc-kayak-primitives-color-neutral-1200);
-            --oc-kayak-button-destructive-bg: var(--oc-kayak-primitives-color-red-1000);
-            --oc-kayak-button-destructive-bg-hover: var(--oc-kayak-primitives-color-red-1100);
-            --oc-kayak-button-destructive-bg-active: var(--oc-kayak-primitives-color-red-1200);
-            --oc-kayak-button-destructive-text: var(--oc-kayak-primitives-color-base-white);
-            --oc-kayak-button-destructive-secondary-bg: var(--oc-kayak-primitives-color-base-white);
-            --oc-kayak-button-destructive-secondary-text: var(--oc-kayak-primitives-color-brand-crimson);
-            --oc-kayak-button-destructive-secondary-border: color-mix(in oklch, var(--oc-kayak-primitives-color-brand-crimson) 45%, #fff);
-            --oc-kayak-button-disabled-opacity: .4;
-            box-sizing: border-box;
-            cursor: pointer;
-            white-space: nowrap;
-            font-weight: var(--oc-kayak-button-font-weight);
-            letter-spacing: 0;
-            outline-style: none;
-            outline-width: var(--oc-kayak-button-border-width);
-            outline-offset: calc(-1 * var(--oc-kayak-button-border-width));
-            min-height: var(--oc-kayak-button-min-size);
-            min-width: var(--oc-kayak-button-min-size);
-            padding: var(--oc-kayak-button-padding-v) var(--oc-kayak-button-padding-h);
-            justify-content: center;
-            align-items: center;
-            gap: var(--oc-kayak-button-gap);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            border-style: none;
-            outline-color: #0000;
-            text-decoration: none;
-            transition: background .15s, outline-color .15s, opacity .15s;
-            display: inline-flex;
-            position: relative
-        }
-
-        .oc-kayak-atom-button--block[data-v-05cac359] {
-            width: 100%
-        }
-
-        .oc-kayak-atom-button__label[data-v-05cac359] {
-            padding: 0 var(--oc-kayak-button-text-h);
-            align-items: center;
-            display: inline-flex
-        }
-
-        .oc-kayak-atom-button--md[data-v-05cac359] {
-            --oc-kayak-button-min-size: var(--oc-kayak-primitives-scale-x10);
-            --oc-kayak-button-padding-v: var(--oc-kayak-primitives-spacing-x3);
-            --oc-kayak-button-padding-h: var(--oc-kayak-primitives-spacing-x4);
-            --oc-kayak-button-gap: var(--oc-kayak-primitives-spacing-x2)
-        }
-
-        .oc-kayak-atom-button[data-v-05cac359]:focus-visible:after {
-            content: "";
-            box-sizing: border-box;
-            inset: calc(-1 * var(--oc-kayak-primitives-spacing-x2));
-            border-style: solid;
-            border-width: var(--oc-kayak-button-focus-width);
-            border-color: var(--oc-kayak-button-focus-ring);
-            border-radius: var(--oc-kayak-button-focus-radius);
-            pointer-events: none;
-            position: absolute
-        }
-
-        .oc-kayak-atom-button--primary[data-v-05cac359] {
-            background: var(--oc-kayak-button-primary-bg);
-            color: var(--oc-kayak-button-primary-text)
-        }
-
-        .oc-kayak-atom-button--primary[data-v-05cac359]:hover:not(:disabled):not(.oc-kayak-atom-button--loading) {
-            background: var(--oc-kayak-button-primary-bg-hover)
-        }
-
-        .oc-kayak-atom-button--primary[data-v-05cac359]:active:not(:disabled):not(.oc-kayak-atom-button--loading) {
-            background: var(--oc-kayak-button-primary-bg-active)
-        }
-
-        .oc-kayak-atom-button[data-v-05cac359]:disabled {
-            opacity: var(--oc-kayak-button-disabled-opacity);
-            cursor: not-allowed;
-            pointer-events: auto
-        }
-
-        .coupon-input[data-v-4f793fa9] ::placeholder {
-            color: #838e9e;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 18px
-        }
-
-        .screen-order-summary__client-and-select-date--comment[data-v-ac912e2f] ::placeholder {
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 14px;
-            color: #5a6472 !important
-        }
-
-        .attention-hours-button[data-v-b668a7a6] {
-            border-radius: 4px;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
-            padding: 4px;
-            display: flex;
-            border: 1px solid #d0d7e2 !important
-        }
-
-        .attention-hours-button__index-page[data-v-b668a7a6] {
-            border: none !important
-        }
-
-        .attention-hours-button__label[data-v-b668a7a6] {
-            font-size: 14px;
-            font-weight: 500;
-            line-height: 16px
-        }
-
-        .attention-hours-button__label--index-page[data-v-b668a7a6] {
-            font-weight: 700
-        }
-
-        .attention-hours-button__content[data-v-b668a7a6] {
-            flex-direction: column
-        }
-
-        @media (width>=600px) {
-            .attention-hours-button__label--index-page[data-v-b668a7a6] {
-                font-size: 16px;
-                line-height: 20px
-            }
-
-            .attention-hours-button__content[data-v-b668a7a6] {
-                flex-direction: row
-            }
-        }
-
-        .attention-hours-button__content--index-page[data-v-b668a7a6] {
-            flex-direction: column
-        }
-
-        .attention-hours-button__status[data-v-b668a7a6] {
-            color: #000;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
-            display: flex
-        }
-
-        .attention-hours-button__icon[data-v-b668a7a6] {
-            width: 16px;
-            height: 16px;
-            font-size: 16px
-        }
-
-        .attention-hours-button__hours[data-v-b668a7a6] {
-            flex-direction: row;
-            align-items: center;
-            display: flex
-        }
-
-        @media (width>=600px) {
-            .attention-hours-button__icon--index-page[data-v-b668a7a6] {
-                width: 20px;
-                height: 20px;
-                font-size: 20px
-            }
-        }
-
-        .attention-hours-button__hours--index-page[data-v-b668a7a6] {
-            align-self: center
-        }
-
-        .cont-social-links[data-v-0ca29cb0] {
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-            display: flex
-        }
-
-        .landing-body-gallery[data-v-279515cf] {
-            z-index: 2;
-            flex-wrap: nowrap;
-            width: 100%;
-            height: auto;
-            padding-bottom: 60px
-        }
-
-        @media (width>=1400px) {
-            .landing-body-gallery[data-v-279515cf] {
-                height: auto
-            }
-        }
-
-        .gallery-images__title[data-v-279515cf] {
-            text-align: center;
-            line-break: anywhere;
-            color: var(--landing-title-text-color);
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 40px;
-            font-family: var(--landing-title-font);
-            justify-content: center;
-            align-items: center;
-            margin-left: 8px;
-            margin-right: 8px;
-            padding: 60px 0 24px;
-            display: flex
-        }
-
-        .gallery-images__slider[data-v-279515cf] {
-            width: fit-content;
-            margin: 0 auto
-        }
-
-        .gallery-images__slider--wrapper[data-v-279515cf] {
-            cursor: grab;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            display: flex;
-            position: relative
-        }
-
-        .gallery-images__slider--wrapper[data-v-279515cf]:active {
-            cursor: grabbing
-        }
-
-        @media (width>=600px) {
-
-            .gallery-images__slider--wrapper[data-v-279515cf],
-            .gallery-images__slider--wrapper[data-v-279515cf]:active {
-                cursor: default
-            }
-        }
-
-        .gallery-images__slider--skeleton-item[data-v-279515cf] {
-            border-radius: 8px;
-            width: 300px;
-            height: 300px
-        }
-
-        .gallery-images__slider--skeleton-item[data-v-279515cf]:nth-child(n+2) {
-            display: none
-        }
-
-        @media (width>=1000px) {
-            .gallery-images__slider--skeleton-item[data-v-279515cf]:nth-child(2) {
-                display: block
-            }
-        }
-
-        @media (width>=1100px) {
-            .gallery-images__slider--skeleton-item[data-v-279515cf]:nth-child(3) {
-                display: block
-            }
-        }
-
-        .gallery-images__slider--skeleton-item[data-v-279515cf] .v-skeleton-loader__image {
-            width: 100%;
-            height: 100%
-        }
-
-        @media (width>=1400px) {
-            .gallery-images__slider--skeleton-item[data-v-279515cf] {
-                border-radius: 4px;
-                width: 400px;
-                height: 400px
-            }
-        }
-
-        .gallery-dots[data-v-279515cf] {
-            justify-content: center;
-            gap: 8px;
-            margin-top: 16px;
-            display: flex
-        }
-
-        .footer-button[data-v-be0efe2f] {
-            max-width: 100%;
-            height: 38px !important
-        }
-
-        .footer-hours-label--compact[data-v-a4a7cd1b] {
-            display: none
-        }
-
-        @media (width>=1100px) {
-            .footer-hours-label--full[data-v-a4a7cd1b] {
-                display: none
-            }
-
-            .footer-hours-label--compact[data-v-a4a7cd1b] {
-                display: inline
-            }
-
-            .landing-footer[data-v-a4a7cd1b] {
-                border-top: none !important
-            }
-        }
-
-        .landing-footer[data-v-a4a7cd1b] {
-            flex-flow: column;
-            gap: 8px;
-            width: 100%;
-            padding: 8px 16px;
-            overflow: auto
-        }
-
-        .landing-footer .footer-item[data-v-a4a7cd1b] {
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            height: 56px;
-            display: flex
-        }
-
-        @media (width>=1110px) {
-            .landing-footer .footer-item[data-v-a4a7cd1b] {
-                height: 38px
-            }
-        }
-
-        .landing-footer .footer-item[data-v-a4a7cd1b]:last-child {
-            border-bottom: none
-        }
-
-        .landing-footer__menu[data-v-a4a7cd1b] {
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            display: flex
-        }
-
-        .landing-footer__menu .footer-item[data-v-a4a7cd1b] {
-            border-top: 1px solid var(--landing-footer-text-color-12)
-        }
-
-        @media (width>=1100px) {
-            .landing-footer__menu[data-v-a4a7cd1b] {
-                flex-direction: row;
-                justify-content: flex-start;
-                align-items: center;
-                width: auto
-            }
-
-            .landing-footer__menu .footer-item[data-v-a4a7cd1b] {
-                border-top: 0
-            }
-
-            .landing-footer[data-v-a4a7cd1b] {
-                flex-direction: row-reverse;
-                justify-content: space-between;
-                gap: 16px;
-                padding: 16px 40px
-            }
-
-            .landing-footer .footer-item[data-v-a4a7cd1b] {
-                border-bottom: none;
-                border-left: 1px solid var(--font-color-12);
-                width: auto
-            }
-
-            .landing-footer .footer-item__products[data-v-a4a7cd1b] {
-                order: 2
-            }
-
-            .landing-footer .footer-item__hours[data-v-a4a7cd1b] {
-                order: 3;
-                text-decoration: none
-            }
-
-            .landing-footer .footer-item__report[data-v-a4a7cd1b] {
-                order: 4
-            }
-
-            .landing-footer .footer-item__social-media[data-v-a4a7cd1b] {
-                border-bottom: none;
-                width: auto
-            }
-        }
-
-        .social-network-button[data-v-4d0beb97] {
-            border-radius: 8px;
-            border: 1px solid var(--font-color-20) !important;
-            background-color: #0000 !important;
-            min-width: 20px !important
-        }
-
-        .social-network-button__index-page[data-v-4d0beb97] {
-            border: none !important
-        }
-
-        .social-network-button .accessibe-name[data-v-4d0beb97] {
-            color: #0000;
-            width: 20px;
-            position: absolute
-        }
-
-        .favorite-product-card--out-of-stock .favorite-product-card__media[data-v-f106e672]>:not(.favorite-product-card__out-of-stock-chip) {
-            opacity: .5
-        }
-
-        .product-card--out-of-stock .product-card__media[data-v-0da02b40]>:not(.product-card__out-of-stock-chip) {
-            opacity: .5
-        }
-
-        .oc-kayak-organism-reorder-card[data-v-eb120f98] {
-            --oc-kayak-reorder-card-width: 256px;
-            --oc-kayak-reorder-card-width-desktop: var(--oc-kayak-primitives-scale-x24);
-            --oc-kayak-reorder-card-padding: var(--oc-kayak-semantic-space-padding-lg);
-            --oc-kayak-reorder-card-padding-desktop: var(--oc-kayak-semantic-space-padding-xl);
-            --oc-kayak-reorder-card-border-color: color-mix(in oklch, var(--oc-kayak-semantic-text-default) 16%, transparent);
-            --oc-kayak-reorder-card-image-size: var(--oc-kayak-primitives-scale-x10);
-            --oc-kayak-reorder-card-image-radius: var(--oc-kayak-semantic-shape-radius-md);
-            --oc-kayak-reorder-card-image-border-color: color-mix(in oklch, var(--oc-kayak-primitives-color-neutral-900) 14%, transparent);
-            --oc-kayak-reorder-card-image-placeholder: var(--oc-kayak-primitives-color-neutral-200);
-            box-sizing: border-box;
-            width: var(--oc-kayak-reorder-card-width);
-            align-self: stretch;
-            gap: var(--oc-kayak-semantic-space-gap-md);
-            padding: var(--oc-kayak-reorder-card-padding);
-            color: var(--oc-kayak-semantic-text-default);
-            border-radius: var(--oc-kayak-semantic-shape-radius-lg);
-            outline: var(--oc-kayak-semantic-border-light) solid var(--oc-kayak-reorder-card-border-color);
-            outline-offset: calc(-1 * var(--oc-kayak-semantic-border-light));
-            background: 0 0;
-            flex-direction: column;
-            flex-shrink: 0;
-            display: flex
-        }
-
-        @media (width>=960px) {
-            .oc-kayak-organism-reorder-card[data-v-eb120f98] {
-                width: var(--oc-kayak-reorder-card-width-desktop);
-                padding: var(--oc-kayak-reorder-card-padding-desktop)
-            }
-        }
-
-        .oc-kayak-organism-reorder-card__meta[data-v-eb120f98] {
-            font-size: var(--oc-kayak-typography-caption-xs-size);
-            line-height: var(--oc-kayak-typography-caption-xs-lineheight);
-            color: var(--oc-kayak-semantic-text-tertiary);
-            justify-content: space-between;
-            align-items: baseline;
-            display: flex
-        }
-
-        .oc-kayak-organism-reorder-card__items[data-v-eb120f98] {
-            min-height: calc(2 * var(--oc-kayak-reorder-card-image-size) + var(--oc-kayak-primitives-scale-x6) + 2 * var(--oc-kayak-semantic-space-gap-md));
-            gap: var(--oc-kayak-semantic-space-gap-md);
-            flex-direction: column;
-            flex: 1;
-            display: flex
-        }
-
-        .oc-kayak-organism-reorder-card__summary[data-v-eb120f98] {
-            justify-content: space-between;
-            align-items: center;
-            display: flex
-        }
-
-        .oc-kayak-organism-reorder-card__total-label[data-v-eb120f98] {
-            font-size: var(--oc-kayak-typography-body-sm-size);
-            line-height: var(--oc-kayak-typography-body-sm-lineheight);
-            color: var(--oc-kayak-semantic-text-secondary)
-        }
-
-        .oc-kayak-organism-reorder-card__total[data-v-eb120f98] {
-            font-size: var(--oc-kayak-typography-body-md-bold-size);
-            font-weight: var(--oc-kayak-typography-body-md-bold-weight);
-            line-height: var(--oc-kayak-typography-body-md-bold-lineheight);
-            color: var(--oc-kayak-semantic-text-default);
-            font-variant-numeric: tabular-nums
-        }
-
-        .oc-kayak-organism-reorder-card--placeholder[data-v-eb120f98] {
-            background: var(--oc-kayak-primitives-color-neutral-200);
-            opacity: .5;
-            outline: 0
-        }
-
-        .oc-kayak-organism-reorder-card--placeholder[data-v-eb120f98]>* {
-            visibility: hidden
-        }
-
-        .oc-kayak-organism-reorder-card .oc-kayak-organism-reorder-card__cta[data-v-eb120f98] {
-            --oc-kayak-button-primary-text: var(--product-button-font-color)
-        }
-
-        .reorder-module--home[data-v-519269b6] {
-            width: 100%
-        }
-
-        .reorder-module__title[data-v-519269b6] {
-            text-align: center;
-            color: var(--landing-title-text-color);
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 40px;
-            font-family: var(--landing-title-font);
-            margin: 0;
-            padding: 0 8px
-        }
-
-        @media (width>=960px) {
-            .reorder-module__title[data-v-519269b6] {
-                text-align: left;
-                font-size: var(--oc-kayak-primitives-size-x6);
-                line-height: var(--oc-kayak-primitives-lineheight-x6);
-                padding: 0
-            }
-        }
-
-        .reorder-module__subtitle[data-v-519269b6] {
-            margin: var(--oc-kayak-semantic-space-gap-xs) 0 0;
-            font-size: var(--oc-kayak-typography-body-sm-size);
-            line-height: var(--oc-kayak-typography-body-sm-lineheight);
-            color: var(--oc-kayak-semantic-text-secondary)
-        }
-
-        .reorder-module--home .reorder-module__subtitle[data-v-519269b6] {
-            text-align: center;
-            color: var(--landing-title-text-color);
-            padding: 0 8px
-        }
-
-        @media (width>=960px) {
-            .reorder-module--home .reorder-module__subtitle[data-v-519269b6] {
-                text-align: left;
-                padding: 0
-            }
-        }
-
-        .reorder-module--home[data-v-519269b6] .oc-kayak-organism-reorder-card:not(.oc-kayak-organism-reorder-card--placeholder) {
-            background: var(--oc-kayak-semantic-surface-card)
-        }
-
-        .reorder-module__wrapper[data-v-519269b6] {
-            position: relative
-        }
-
-        .reorder-module__rail[data-v-519269b6] {
-            align-items: stretch;
-            gap: var(--oc-kayak-semantic-space-gap-lg);
-            scroll-snap-type: x mandatory;
-            padding: var(--oc-kayak-semantic-space-padding-xl) 0;
-            scrollbar-width: none;
-            display: flex;
-            overflow-x: auto
-        }
-
-        .reorder-module__rail[data-v-519269b6]::-webkit-scrollbar {
-            display: none
-        }
-
-        .reorder-module__rail[data-v-519269b6]>* {
-            scroll-snap-align: start
-        }
-
-        .reorder-module--home .reorder-module__rail[data-v-519269b6] {
-            padding-left: var(--oc-kayak-semantic-space-padding-xl);
-            padding-right: var(--oc-kayak-semantic-space-padding-xl);
-            scroll-padding-left: var(--oc-kayak-semantic-space-padding-xl)
-        }
-
-        .reorder-module__button[data-v-519269b6] {
-            background-color: var(--oc-kayak-semantic-surface-card);
-            z-index: 2;
-            display: none;
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%)
-        }
-
-        @media (width>=960px) {
-            .reorder-module--home .reorder-module__rail[data-v-519269b6] {
-                padding-left: 0;
-                padding-right: 0;
-                scroll-padding-left: 0
-            }
-
-            .reorder-module__button[data-v-519269b6] {
-                display: block
-            }
-        }
-
-        .reorder-module__button--left[data-v-519269b6] {
-            left: -20px
-        }
-
-        .reorder-module__button--right[data-v-519269b6] {
-            right: -20px
-        }
-
-        .search-container__input ::-moz-placeholder {
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 16px;
-            color: #617a9e !important
-        }
-
-        .search-container__input ::placeholder {
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 16px;
-            color: #617a9e !important
-        }
-
-        .suggested-product-card--out-of-stock .suggested-product-card__media[data-v-c416e799]>:not(.suggested-product-card__out-of-stock-chip) {
-            opacity: .5
-        }
-
-        .footer-button .v-btn__content {
-            text-align: center;
-            font-size: 12px;
-            font-weight: 400;
-            line-height: 18px
-        }
-
-        .image-company-logo[data-v-db773cfc] {
-            border-radius: 8px;
-            width: 64px;
-            height: 64px
-        }
-
-        @media (width>=960px) {
-            .image-company-logo[data-v-db773cfc] {
-                display: none
-            }
-        }
-
-        .attention-hours-button[data-v-db773cfc] {
-            height: auto;
-            min-height: 28px !important;
-            padding: 4px 8px !important
-        }
-
-        @media (width>=600px) {
-            .attention-hours-button[data-v-db773cfc] {
-                height: 52px !important;
-                padding: 16px 8px !important
-            }
-        }
-
-        .header[data-v-db773cfc] {
-            align-items: center;
-            gap: 16px;
-            padding: 8px 16px;
-            display: flex
-        }
-
-        .header__logo[data-v-db773cfc] {
-            flex: none
-        }
-
-        .header__content[data-v-db773cfc] {
-            flex-direction: column;
-            flex: auto;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 4px;
-            display: flex
-        }
-
-        @media (width>=600px) {
-            .header[data-v-db773cfc] {
-                padding: 14px 40px
-            }
-
-            .header__content[data-v-db773cfc] {
-                gap: 16px
-            }
-        }
-
-        .attention-hours[data-v-db773cfc] {
-            align-items: center;
-            gap: 13px;
-            display: flex
-        }
-
-        @media (width>=600px) {
-            .attention-hours[data-v-db773cfc] {
-                gap: 16px
-            }
-        }
-
-        .landing-button[data-v-6e9359ee] {
-            background-color: var(--landing-buttons-color);
-            font-family: var(--landing-title-font);
-            font-weight: var(--landing-title-font-weight-base);
-            letter-spacing: .0178571em;
-            text-transform: none;
-            min-height: 48px;
-            color: var(--landing-buttons-text-color);
-            font-size: 20px;
-            line-height: 24px;
-            height: auto !important
-        }
-
-        @media (width>=600px) {
-            .landing-button[data-v-6e9359ee] {
-                min-height: 52px
-            }
-        }
-
-        .landing-button--filled_semi_rounded[data-v-6e9359ee]:hover {
-            transform: scale(1.03)
-        }
-
-        .landing-button--filled_semi_rounded[data-v-6e9359ee] {
-            border-radius: 8px
-        }
-
-        .container-desktop[data-v-4a99c5f0],
-        .landing-title[data-v-4a99c5f0] {
-            text-align: center
-        }
-
-        .landing-body-below[data-v-4a99c5f0] {
-            width: 0;
-            min-width: 100%
-        }
-
-        .landing-container[data-v-4a99c5f0] {
-            margin-left: 24px;
-            margin-right: 24px
-        }
-
-        @media (width>=960px) {
-            .container-desktop[data-v-4a99c5f0] {
-                grid-template-columns: 1fr 1fr;
-                align-items: center;
-                gap: 52px;
-                min-height: 491px;
-                padding: 0 160px;
-                display: grid
-            }
-
-            .landing-body-below[data-v-4a99c5f0] {
-                padding: 0 160px
-            }
-
-            .landing-container[data-v-4a99c5f0] {
-                margin-left: 0;
-                margin-right: 0
-            }
-        }
-
-        .image-logo-company[data-v-4a99c5f0] {
-            flex: none;
-            display: none
-        }
-
-        .landing-title[data-v-4a99c5f0] {
-            font-weight: var(--landing-title-font-weight-base);
-            letter-spacing: .0178571em;
-            font-size: 32px;
-            line-height: 40px;
-            font-family: var(--landing-title-font);
-            color: var(--landing-title-text-color);
-            padding-top: 16px
-        }
-
-        @media (width>=960px) {
-            .image-logo-company[data-v-4a99c5f0] {
-                width: 104px;
-                height: 104px;
-                display: block;
-                border-radius: 8px !important
-            }
-
-            .landing-title[data-v-4a99c5f0] {
-                text-align: left;
-                margin-bottom: 0;
-                padding-top: 20px;
-                font-size: 40px;
-                line-height: 40px
-            }
-        }
-
-        .landing-description[data-v-4a99c5f0] {
-            text-align: center;
-            color: var(--landing-content-text-color);
-            margin: 16px 0;
-            font-size: 16px;
-            font-weight: 400;
-            line-height: 20px
-        }
-
-        @media (width>=960px) {
-            .landing-description[data-v-4a99c5f0] {
-                text-align: left
-            }
-        }
-
-        .badge-address-section[data-v-4a99c5f0] {
-            text-align: center
-        }
-
-        @media (width>=960px) {
-            .badge-address-section[data-v-4a99c5f0] {
-                text-align: left;
-                flex-direction: column;
-                align-items: flex-start;
-                display: flex
-            }
-        }
-
-        .landing-buttons[data-v-4a99c5f0] {
-            grid-template-columns: minmax(100px, 540px);
-            justify-content: center;
-            align-self: center;
-            gap: 16px;
-            padding: 32px 24px;
-            display: grid
-        }
-
-        .landing-buttons>a[data-v-4a99c5f0] {
-            text-decoration: none !important
-        }
-
-        @media (width>=960px) {
-            .landing-buttons[data-v-4a99c5f0] {
-                padding-left: 0;
-                padding-right: 0
-            }
-        }
-
-        :root {
-            --v-font-family: "Poppins", sans-serif
-        }
-
-        body {
-            font-family: Poppins, sans-serif !important
-        }
-
-        :root {
-            --oc-kayak-primitives-color-base-white: #fff;
-            --oc-kayak-primitives-color-base-white-soft: #f9f9f9;
-            --oc-kayak-primitives-color-base-black: #0d0d0d;
-            --oc-kayak-primitives-color-base-black-soft: #1a1916;
-            --oc-kayak-primitives-color-base-black-subtle: #2c2822;
-            --oc-kayak-primitives-color-base-transparent: #fff0;
-            --oc-kayak-primitives-color-base-line-divider: #0000004d;
-            --oc-kayak-primitives-color-base-degrade: #0155d0;
-            --oc-kayak-primitives-color-neutral-50: #f4f4f3;
-            --oc-kayak-primitives-color-neutral-100: #ebebeb;
-            --oc-kayak-primitives-color-neutral-200: #d7d7d7;
-            --oc-kayak-primitives-color-neutral-300: #bdbdbd;
-            --oc-kayak-primitives-color-neutral-400: #9e9e9e;
-            --oc-kayak-primitives-color-neutral-500: #7d7d7c;
-            --oc-kayak-primitives-color-neutral-600: #5d5d5d;
-            --oc-kayak-primitives-color-neutral-700: #424241;
-            --oc-kayak-primitives-color-neutral-800: #292928;
-            --oc-kayak-primitives-color-neutral-900: #161615;
-            --oc-kayak-primitives-color-neutral-1000: #090909;
-            --oc-kayak-primitives-color-neutral-1100: #070707;
-            --oc-kayak-primitives-color-neutral-1200: #050505;
-            --oc-kayak-primitives-color-neutral-1300: #040404;
-            --oc-kayak-primitives-color-neutral-1400: #030303;
-            --oc-kayak-primitives-color-neutral-1500: #020202;
-            --oc-kayak-primitives-color-neutral-1600: #010101;
-            --oc-kayak-primitives-color-jade-50: #e0feeb;
-            --oc-kayak-primitives-color-jade-100: #cff7de;
-            --oc-kayak-primitives-color-jade-200: #ace8c4;
-            --oc-kayak-primitives-color-jade-300: #82d2a4;
-            --oc-kayak-primitives-color-jade-400: #4ab67f;
-            --oc-kayak-primitives-color-jade-500: #009758;
-            --oc-kayak-primitives-color-jade-600: #1a6b4a;
-            --oc-kayak-primitives-color-jade-700: #005919;
-            --oc-kayak-primitives-color-jade-800: #003b01;
-            --oc-kayak-primitives-color-jade-900: #002500;
-            --oc-kayak-primitives-color-jade-1000: #001700;
-            --oc-kayak-primitives-color-jade-1100: #000c00;
-            --oc-kayak-primitives-color-jade-1200: #000500;
-            --oc-kayak-primitives-color-jade-1300: #000200;
-            --oc-kayak-primitives-color-jade-1400: #000100;
-            --oc-kayak-primitives-color-jade-1500: #000;
-            --oc-kayak-primitives-color-jade-1600: #000;
-            --oc-kayak-primitives-color-cream-50: #f8f5ee;
-            --oc-kayak-primitives-color-cream-100: #efebe1;
-            --oc-kayak-primitives-color-cream-200: #ded7c8;
-            --oc-kayak-primitives-color-cream-300: #f2efe4;
-            --oc-kayak-primitives-color-cream-400: #a79d8b;
-            --oc-kayak-primitives-color-cream-500: #857c6b;
-            --oc-kayak-primitives-color-cream-600: #645d4e;
-            --oc-kayak-primitives-color-cream-700: #484234;
-            --oc-kayak-primitives-color-cream-800: #2e281c;
-            --oc-kayak-primitives-color-cream-900: #1a150b;
-            --oc-kayak-primitives-color-cream-1000: #0f0b03;
-            --oc-kayak-primitives-color-cream-1100: #070401;
-            --oc-kayak-primitives-color-cream-1200: #030100;
-            --oc-kayak-primitives-color-cream-1300: #010100;
-            --oc-kayak-primitives-color-cream-1400: #000;
-            --oc-kayak-primitives-color-cream-1500: #000;
-            --oc-kayak-primitives-color-cream-1600: #000;
-            --oc-kayak-primitives-color-lime-50: #e7fddc;
-            --oc-kayak-primitives-color-lime-100: #d8f6c8;
-            --oc-kayak-primitives-color-lime-200: #b9e8a0;
-            --oc-kayak-primitives-color-lime-300: #94d270;
-            --oc-kayak-primitives-color-lime-400: #69b62f;
-            --oc-kayak-primitives-color-lime-500: #369600;
-            --oc-kayak-primitives-color-lime-600: #167300;
-            --oc-kayak-primitives-color-lime-700: #005400;
-            --oc-kayak-primitives-color-lime-800: #003700;
-            --oc-kayak-primitives-color-lime-900: #002100;
-            --oc-kayak-primitives-color-lime-1000: #001300;
-            --oc-kayak-primitives-color-lime-1100: #000900;
-            --oc-kayak-primitives-color-lime-1200: #000400;
-            --oc-kayak-primitives-color-lime-1300: #000200;
-            --oc-kayak-primitives-color-lime-1400: #000100;
-            --oc-kayak-primitives-color-lime-1500: #000;
-            --oc-kayak-primitives-color-lime-1600: #000;
-            --oc-kayak-primitives-color-terracota-50: #fff0e4;
-            --oc-kayak-primitives-color-terracota-100: #ffe3d2;
-            --oc-kayak-primitives-color-terracota-200: #ffcaae;
-            --oc-kayak-primitives-color-terracota-300: #f4aa83;
-            --oc-kayak-primitives-color-terracota-400: #df8351;
-            --oc-kayak-primitives-color-terracota-500: #c65802;
-            --oc-kayak-primitives-color-terracota-600: #9d3a00;
-            --oc-kayak-primitives-color-terracota-700: #781f00;
-            --oc-kayak-primitives-color-terracota-800: #500;
-            --oc-kayak-primitives-color-terracota-900: #3a0000;
-            --oc-kayak-primitives-color-terracota-1000: #280000;
-            --oc-kayak-primitives-color-terracota-1100: #1a0000;
-            --oc-kayak-primitives-color-terracota-1200: #100000;
-            --oc-kayak-primitives-color-terracota-1300: #090000;
-            --oc-kayak-primitives-color-terracota-1400: #040000;
-            --oc-kayak-primitives-color-terracota-1500: #020000;
-            --oc-kayak-primitives-color-terracota-1600: #010000;
-            --oc-kayak-primitives-color-celeste-50: #e0faff;
-            --oc-kayak-primitives-color-celeste-100: #cdf3ff;
-            --oc-kayak-primitives-color-celeste-200: #a6e3f6;
-            --oc-kayak-primitives-color-celeste-300: #76cce6;
-            --oc-kayak-primitives-color-celeste-400: #63afee;
-            --oc-kayak-primitives-color-celeste-500: #008eb6;
-            --oc-kayak-primitives-color-celeste-600: #006c90;
-            --oc-kayak-primitives-color-celeste-700: #004e6e;
-            --oc-kayak-primitives-color-celeste-800: #00324e;
-            --oc-kayak-primitives-color-celeste-900: #001c35;
-            --oc-kayak-primitives-color-celeste-1000: #000f26;
-            --oc-kayak-primitives-color-celeste-1100: #000619;
-            --oc-kayak-primitives-color-celeste-1200: #000210;
-            --oc-kayak-primitives-color-celeste-1300: #000109;
-            --oc-kayak-primitives-color-celeste-1400: #000004;
-            --oc-kayak-primitives-color-celeste-1500: #000002;
-            --oc-kayak-primitives-color-celeste-1600: #000001;
-            --oc-kayak-primitives-color-coral-50: #ffedef;
-            --oc-kayak-primitives-color-coral-100: #ffdfe1;
-            --oc-kayak-primitives-color-coral-200: #ffc3c7;
-            --oc-kayak-primitives-color-coral-300: #fe9fa6;
-            --oc-kayak-primitives-color-coral-400: #eb7481;
-            --oc-kayak-primitives-color-coral-500: #f05252;
-            --oc-kayak-primitives-color-coral-600: #a7223e;
-            --oc-kayak-primitives-color-coral-700: #800026;
-            --oc-kayak-primitives-color-coral-800: #5b0010;
-            --oc-kayak-primitives-color-coral-900: #3e0003;
-            --oc-kayak-primitives-color-coral-1000: #2c0000;
-            --oc-kayak-primitives-color-coral-1100: #1d0000;
-            --oc-kayak-primitives-color-coral-1200: #120000;
-            --oc-kayak-primitives-color-coral-1300: #0a0000;
-            --oc-kayak-primitives-color-coral-1400: #040000;
-            --oc-kayak-primitives-color-coral-1500: #020000;
-            --oc-kayak-primitives-color-coral-1600: #010000;
-            --oc-kayak-primitives-color-blue-100: #f6f9fc;
-            --oc-kayak-primitives-color-blue-200: #e9f1fb;
-            --oc-kayak-primitives-color-blue-300: #deebfa;
-            --oc-kayak-primitives-color-blue-400: #d2e5fb;
-            --oc-kayak-primitives-color-blue-500: #c1dcfb;
-            --oc-kayak-primitives-color-blue-600: #a9d0fc;
-            --oc-kayak-primitives-color-blue-700: #8ac1fd;
-            --oc-kayak-primitives-color-blue-800: #52a7ff;
-            --oc-kayak-primitives-color-blue-900: #038ef9;
-            --oc-kayak-primitives-color-blue-1000: #0079d6;
-            --oc-kayak-primitives-color-blue-1100: #0161ae;
-            --oc-kayak-primitives-color-blue-1200: #014b88;
-            --oc-kayak-primitives-color-blue-1300: #003969;
-            --oc-kayak-primitives-color-blue-1400: #002c54;
-            --oc-kayak-primitives-color-blue-1500: #001d3b;
-            --oc-kayak-primitives-color-blue-1600: #011125;
-            --oc-kayak-primitives-color-green-100: #effdf2;
-            --oc-kayak-primitives-color-green-200: #d8fbde;
-            --oc-kayak-primitives-color-green-300: #c1facc;
-            --oc-kayak-primitives-color-green-400: #a7fab9;
-            --oc-kayak-primitives-color-green-500: #6ffa97;
-            --oc-kayak-primitives-color-green-600: #47f081;
-            --oc-kayak-primitives-color-green-700: #32df73;
-            --oc-kayak-primitives-color-green-800: #20c361;
-            --oc-kayak-primitives-color-green-900: #1aa752;
-            --oc-kayak-primitives-color-green-1000: #168f46;
-            --oc-kayak-primitives-color-green-1100: #107437;
-            --oc-kayak-primitives-color-green-1200: #095a29;
-            --oc-kayak-primitives-color-green-1300: #06441e;
-            --oc-kayak-primitives-color-green-1400: #043516;
-            --oc-kayak-primitives-color-green-1500: #02240d;
-            --oc-kayak-primitives-color-green-1600: #021606;
-            --oc-kayak-primitives-color-yellow-100: #fdf8ed;
-            --oc-kayak-primitives-color-yellow-200: #fbefd4;
-            --oc-kayak-primitives-color-yellow-300: #fbe8bc;
-            --oc-kayak-primitives-color-yellow-400: #fae0a4;
-            --oc-kayak-primitives-color-yellow-500: #fbd478;
-            --oc-kayak-primitives-color-yellow-600: #f9c432;
-            --oc-kayak-primitives-color-yellow-700: #e7b41a;
-            --oc-kayak-primitives-color-yellow-800: #ca9c07;
-            --oc-kayak-primitives-color-yellow-900: #ae8600;
-            --oc-kayak-primitives-color-yellow-1000: #957202;
-            --oc-kayak-primitives-color-yellow-1100: #785c03;
-            --oc-kayak-primitives-color-yellow-1200: #5e4702;
-            --oc-kayak-primitives-color-yellow-1300: #473501;
-            --oc-kayak-primitives-color-yellow-1400: #382901;
-            --oc-kayak-primitives-color-yellow-1500: #261b00;
-            --oc-kayak-primitives-color-yellow-1600: #170f01;
-            --oc-kayak-primitives-color-red-100: #fcf7f7;
-            --oc-kayak-primitives-color-red-200: #f9edeb;
-            --oc-kayak-primitives-color-red-300: #f9e4e1;
-            --oc-kayak-primitives-color-red-400: #f8dbd7;
-            --oc-kayak-primitives-color-red-500: #f8cec8;
-            --oc-kayak-primitives-color-red-600: #f7bbb3;
-            --oc-kayak-primitives-color-red-700: #f7a398;
-            --oc-kayak-primitives-color-red-800: #f6766a;
-            --oc-kayak-primitives-color-red-900: #f53e39;
-            --oc-kayak-primitives-color-red-1000: #d62b29;
-            --oc-kayak-primitives-color-red-1100: #af211f;
-            --oc-kayak-primitives-color-red-1200: #891716;
-            --oc-kayak-primitives-color-red-1300: #6a100f;
-            --oc-kayak-primitives-color-red-1400: #540b0a;
-            --oc-kayak-primitives-color-red-1500: #3b0505;
-            --oc-kayak-primitives-color-red-1600: #250303;
-            --oc-kayak-primitives-color-violet-100: #f8f8fc;
-            --oc-kayak-primitives-color-violet-200: #efeffa;
-            --oc-kayak-primitives-color-violet-300: #e8e8f9;
-            --oc-kayak-primitives-color-violet-400: #e1e0f9;
-            --oc-kayak-primitives-color-violet-500: #d6d5f9;
-            --oc-kayak-primitives-color-violet-600: #c8c6f8;
-            --oc-kayak-primitives-color-violet-700: #b7b3f9;
-            --oc-kayak-primitives-color-violet-800: #9d93f8;
-            --oc-kayak-primitives-color-violet-900: #8774f6;
-            --oc-kayak-primitives-color-violet-1000: #7551f5;
-            --oc-kayak-primitives-color-violet-1100: #6321e8;
-            --oc-kayak-primitives-color-violet-1200: #4c17b7;
-            --oc-kayak-primitives-color-violet-1300: #390f8e;
-            --oc-kayak-primitives-color-violet-1400: #2d0a72;
-            --oc-kayak-primitives-color-violet-1500: #1e0651;
-            --oc-kayak-primitives-color-violet-1600: #110434;
-            --oc-kayak-primitives-color-slate-100: #eef0f4;
-            --oc-kayak-primitives-color-slate-300: #d3d8e0;
-            --oc-kayak-primitives-color-slate-900: #1f2937;
-            --oc-kayak-primitives-color-brand-blue: #006aff;
-            --oc-kayak-primitives-color-brand-navy: #004284;
-            --oc-kayak-primitives-color-brand-crimson: #b10b01;
-            --oc-kayak-primitives-color-brand-yellow: #ffd166;
-            --oc-kayak-primitives-color-brand-dark: #0d0f1a;
-            --oc-kayak-primitives-color-brand-surface: #f7f7fc;
-            --oc-kayak-primitives-spacing-x1: 2px;
-            --oc-kayak-primitives-spacing-x2: 4px;
-            --oc-kayak-primitives-spacing-x3: 8px;
-            --oc-kayak-primitives-spacing-x4: 12px;
-            --oc-kayak-primitives-spacing-x5: 16px;
-            --oc-kayak-primitives-spacing-x6: 20px;
-            --oc-kayak-primitives-spacing-x7: 24px;
-            --oc-kayak-primitives-spacing-x8: 32px;
-            --oc-kayak-primitives-spacing-x9: 40px;
-            --oc-kayak-primitives-spacing-x10: 48px;
-            --oc-kayak-primitives-spacing-x11: 56px;
-            --oc-kayak-primitives-spacing-x12: 64px;
-            --oc-kayak-primitives-spacing-x13: 72px;
-            --oc-kayak-primitives-spacing-x14: 80px;
-            --oc-kayak-primitives-spacing-x15: 96px;
-            --oc-kayak-primitives-spacing-x16: 200px;
-            --oc-kayak-primitives-scale-x1: 4px;
-            --oc-kayak-primitives-scale-x2: 8px;
-            --oc-kayak-primitives-scale-x3: 12px;
-            --oc-kayak-primitives-scale-x4: 16px;
-            --oc-kayak-primitives-scale-x5: 20px;
-            --oc-kayak-primitives-scale-x6: 24px;
-            --oc-kayak-primitives-scale-x7: 28px;
-            --oc-kayak-primitives-scale-x8: 32px;
-            --oc-kayak-primitives-scale-x9: 36px;
-            --oc-kayak-primitives-scale-x10: 40px;
-            --oc-kayak-primitives-scale-x11: 44px;
-            --oc-kayak-primitives-scale-x12: 48px;
-            --oc-kayak-primitives-scale-x13: 56px;
-            --oc-kayak-primitives-scale-x14: 64px;
-            --oc-kayak-primitives-scale-x15: 84px;
-            --oc-kayak-primitives-scale-x16: 96px;
-            --oc-kayak-primitives-scale-x17: 128px;
-            --oc-kayak-primitives-scale-x18: 160px;
-            --oc-kayak-primitives-scale-x19: 200px;
-            --oc-kayak-primitives-scale-x20: 240px;
-            --oc-kayak-primitives-scale-x21: 280px;
-            --oc-kayak-primitives-scale-x24: 320px;
-            --oc-kayak-primitives-radius-xs: 2px;
-            --oc-kayak-primitives-radius-sm: 4px;
-            --oc-kayak-primitives-radius-md: 8px;
-            --oc-kayak-primitives-radius-lg: 12px;
-            --oc-kayak-primitives-radius-xl: 16px;
-            --oc-kayak-primitives-radius-2xl: 20px;
-            --oc-kayak-primitives-radius-3xl: 24px;
-            --oc-kayak-primitives-radius-full: 999px;
-            --oc-kayak-primitives-border-thin: .5px;
-            --oc-kayak-primitives-border-light: 1px;
-            --oc-kayak-primitives-border-medium: 2px;
-            --oc-kayak-primitives-border-semi-bold: 3px;
-            --oc-kayak-primitives-border-bold: 4px;
-            --oc-kayak-primitives-shadow-offset-x0: 0px;
-            --oc-kayak-primitives-shadow-offset-x1: 2px;
-            --oc-kayak-primitives-shadow-offset-x2: 4px;
-            --oc-kayak-primitives-shadow-offset-x3: 8px;
-            --oc-kayak-primitives-shadow-offset-x4: 12px;
-            --oc-kayak-primitives-shadow-offset-x5: 16px;
-            --oc-kayak-primitives-shadow-offset-x6: 20px;
-            --oc-kayak-primitives-shadow-offset-x7: 24px;
-            --oc-kayak-primitives-shadow-offset-x8: 32px;
-            --oc-kayak-primitives-shadow-offset-x9: 40px;
-            --oc-kayak-primitives-shadow-offset-x10: 48px;
-            --oc-kayak-primitives-shadow-offsety-y-0: 0px;
-            --oc-kayak-primitives-shadow-offsety-y-1: 2px;
-            --oc-kayak-primitives-shadow-offsety-y-2: 4px;
-            --oc-kayak-primitives-shadow-offsety-y-3: 8px;
-            --oc-kayak-primitives-shadow-offsety-y-4: 12px;
-            --oc-kayak-primitives-shadow-offsety-y-5: 16px;
-            --oc-kayak-primitives-shadow-offsety-y-6: 20px;
-            --oc-kayak-primitives-shadow-offsety-y-7: 24px;
-            --oc-kayak-primitives-shadow-offsetx-x-0: 0px;
-            --oc-kayak-primitives-shadow-offsetx-x-1: 2px;
-            --oc-kayak-primitives-shadow-offsetx-x-2: 4px;
-            --oc-kayak-primitives-shadow-offsetx-x-3: 8px;
-            --oc-kayak-primitives-shadow-offsetx-x-4: 12px;
-            --oc-kayak-primitives-shadow-offsetx-x-5: 16px;
-            --oc-kayak-primitives-shadow-offsetx-x-6: 20px;
-            --oc-kayak-primitives-shadow-offsetx-x-7: 24px;
-            --oc-kayak-primitives-shadow-blur-xs: 2px;
-            --oc-kayak-primitives-shadow-blur-sm: 4px;
-            --oc-kayak-primitives-shadow-blur-md: 8px;
-            --oc-kayak-primitives-shadow-blur-lg: 12px;
-            --oc-kayak-primitives-shadow-blur-xl: 16px;
-            --oc-kayak-primitives-shadow-spread-none: 0px;
-            --oc-kayak-primitives-shadow-spread-xs: 2px;
-            --oc-kayak-primitives-shadow-spread-sm: 4px;
-            --oc-kayak-primitives-shadow-spread-md: 8px;
-            --oc-kayak-primitives-shadow-level-0: 0px;
-            --oc-kayak-primitives-shadow-level-1: 2px;
-            --oc-kayak-primitives-shadow-level-2: 4px;
-            --oc-kayak-primitives-shadow-level-3: 8px;
-            --oc-kayak-primitives-shadow-level-4: 12px;
-            --oc-kayak-primitives-shadow-level-5: 16px;
-            --oc-kayak-primitives-shadow-level-6: 20px;
-            --oc-kayak-primitives-shadow-level-7: 24px;
-            --oc-kayak-primitives-shadow-color-soft: 2px;
-            --oc-kayak-primitives-shadow-color-medium: 4px;
-            --oc-kayak-primitives-shadow-color-color: #fff;
-            --oc-kayak-semantic-surface-card: var(--oc-kayak-primitives-color-base-white);
-            --oc-kayak-semantic-surface-sunken: var(--oc-kayak-primitives-color-brand-surface);
-            --oc-kayak-semantic-text-default: var(--oc-kayak-primitives-color-brand-dark);
-            --oc-kayak-semantic-text-subtle: var(--oc-kayak-primitives-color-neutral-900);
-            --oc-kayak-semantic-text-secondary: var(--oc-kayak-primitives-color-neutral-700);
-            --oc-kayak-semantic-text-tertiary: var(--oc-kayak-primitives-color-neutral-600);
-            --oc-kayak-semantic-text-accent: var(--oc-kayak-primitives-color-brand-blue);
-            --oc-kayak-semantic-border-light: var(--oc-kayak-primitives-border-light);
-            --oc-kayak-semantic-border-subtle: color-mix(in oklch, var(--oc-kayak-semantic-text-default) 8%, transparent);
-            --oc-kayak-semantic-border-default: color-mix(in oklch, var(--oc-kayak-semantic-text-default) 20%, transparent);
-            --oc-kayak-semantic-space-gap-xs: var(--oc-kayak-primitives-spacing-x1);
-            --oc-kayak-semantic-space-gap-sm: var(--oc-kayak-primitives-spacing-x2);
-            --oc-kayak-semantic-space-gap-md: var(--oc-kayak-primitives-spacing-x3);
-            --oc-kayak-semantic-space-gap-lg: var(--oc-kayak-primitives-spacing-x4);
-            --oc-kayak-semantic-space-gap-xl: var(--oc-kayak-primitives-spacing-x5);
-            --oc-kayak-semantic-space-gap-2xl: var(--oc-kayak-primitives-spacing-x7);
-            --oc-kayak-semantic-space-gap-3xl: var(--oc-kayak-primitives-spacing-x8);
-            --oc-kayak-semantic-space-padding-xs: var(--oc-kayak-primitives-spacing-x1);
-            --oc-kayak-semantic-space-padding-sm: var(--oc-kayak-primitives-spacing-x2);
-            --oc-kayak-semantic-space-padding-md: var(--oc-kayak-primitives-spacing-x3);
-            --oc-kayak-semantic-space-padding-lg: var(--oc-kayak-primitives-spacing-x4);
-            --oc-kayak-semantic-space-padding-xl: var(--oc-kayak-primitives-spacing-x5);
-            --oc-kayak-semantic-space-padding-2xl: var(--oc-kayak-primitives-spacing-x6);
-            --oc-kayak-semantic-space-padding-3xl: var(--oc-kayak-primitives-spacing-x7);
-            --oc-kayak-semantic-space-padding-4xl: var(--oc-kayak-primitives-spacing-x8);
-            --oc-kayak-semantic-space-padding-5xl: var(--oc-kayak-primitives-spacing-x9);
-            --oc-kayak-semantic-shape-radius-md: var(--oc-kayak-primitives-radius-md);
-            --oc-kayak-semantic-shape-radius-lg: var(--oc-kayak-primitives-radius-lg);
-            --oc-kayak-semantic-shape-radius-xl: var(--oc-kayak-primitives-radius-xl);
-            --oc-kayak-semantic-shape-radius-2xl: var(--oc-kayak-primitives-radius-2xl);
-            --oc-kayak-semantic-shape-radius-full: var(--oc-kayak-primitives-radius-full);
-            --oc-kayak-semantic-status-success-bg: var(--oc-kayak-primitives-color-green-200);
-            --oc-kayak-semantic-status-success-icon: var(--oc-kayak-primitives-color-green-1200);
-            --oc-kayak-semantic-status-success-text: var(--oc-kayak-primitives-color-green-1400);
-            --oc-kayak-semantic-status-info-bg: var(--oc-kayak-primitives-color-blue-200);
-            --oc-kayak-semantic-status-info-border: var(--oc-kayak-primitives-color-blue-500);
-            --oc-kayak-semantic-status-info-icon: var(--oc-kayak-primitives-color-blue-1200);
-            --oc-kayak-semantic-status-info-text: var(--oc-kayak-primitives-color-blue-1400);
-            --oc-kayak-semantic-status-warning-bg: var(--oc-kayak-primitives-color-yellow-200);
-            --oc-kayak-semantic-status-warning-text: var(--oc-kayak-primitives-color-yellow-1400);
-            --oc-kayak-semantic-status-error-bg: color-mix(in oklch, var(--oc-kayak-primitives-color-brand-crimson) 10%, #fff);
-            --oc-kayak-semantic-status-error-border: color-mix(in oklch, var(--oc-kayak-primitives-color-brand-crimson) 45%, #fff);
-            --oc-kayak-semantic-status-error-text: var(--oc-kayak-primitives-color-red-1400);
-            --oc-kayak-semantic-status-neutral-bg: var(--oc-kayak-primitives-color-slate-100);
-            --oc-kayak-semantic-status-neutral-border: var(--oc-kayak-primitives-color-slate-300);
-            --oc-kayak-semantic-status-neutral-text: var(--oc-kayak-primitives-color-slate-900);
-            --oc-kayak-semantic-status-loyalty-bg: var(--oc-kayak-primitives-color-violet-300);
-            --oc-kayak-semantic-status-loyalty-border: var(--oc-kayak-primitives-color-violet-700);
-            --oc-kayak-semantic-status-loyalty-text: var(--oc-kayak-primitives-color-violet-1300);
-            --oc-kayak-semantic-status-schedule-icon: var(--oc-kayak-primitives-color-terracota-600);
-            --oc-kayak-semantic-status-schedule-text: var(--oc-kayak-primitives-color-terracota-600);
-            --oc-kayak-primitives-size-x2: 12px;
-            --oc-kayak-primitives-size-x3: 14px;
-            --oc-kayak-primitives-size-x4: 16px;
-            --oc-kayak-primitives-size-x5: 20px;
-            --oc-kayak-primitives-size-x6: 24px;
-            --oc-kayak-primitives-size-x7: 32px;
-            --oc-kayak-primitives-lineheight-x2: 14px;
-            --oc-kayak-primitives-lineheight-x3: 16px;
-            --oc-kayak-primitives-lineheight-x4: 20px;
-            --oc-kayak-primitives-lineheight-x5: 24px;
-            --oc-kayak-primitives-lineheight-x6: 32px;
-            --oc-kayak-primitives-lineheight-x7: 40px;
-            --oc-kayak-primitives-letterspacing-0: 0px;
-            --oc-kayak-typography-heading-h2-size: var(--oc-kayak-primitives-size-x7);
-            --oc-kayak-typography-heading-h2-lineheight: var(--oc-kayak-primitives-lineheight-x7);
-            --oc-kayak-typography-heading-h2-weight: 700;
-            --oc-kayak-typography-heading-h2-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-typography-heading-h3-size: var(--oc-kayak-primitives-size-x5);
-            --oc-kayak-typography-heading-h3-lineheight: var(--oc-kayak-primitives-lineheight-x5);
-            --oc-kayak-typography-heading-h3-weight: 700;
-            --oc-kayak-typography-heading-h3-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-typography-body-md-size: var(--oc-kayak-primitives-size-x4);
-            --oc-kayak-typography-body-md-lineheight: var(--oc-kayak-primitives-lineheight-x4);
-            --oc-kayak-typography-body-md-weight: 500;
-            --oc-kayak-typography-body-md-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-typography-body-md-bold-size: var(--oc-kayak-primitives-size-x4);
-            --oc-kayak-typography-body-md-bold-lineheight: var(--oc-kayak-primitives-lineheight-x4);
-            --oc-kayak-typography-body-md-bold-weight: 700;
-            --oc-kayak-typography-body-md-bold-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-typography-body-sm-size: var(--oc-kayak-primitives-size-x3);
-            --oc-kayak-typography-body-sm-lineheight: var(--oc-kayak-primitives-lineheight-x3);
-            --oc-kayak-typography-body-sm-weight: 400;
-            --oc-kayak-typography-body-sm-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-typography-body-sm-bold-size: var(--oc-kayak-primitives-size-x3);
-            --oc-kayak-typography-body-sm-bold-lineheight: var(--oc-kayak-primitives-lineheight-x3);
-            --oc-kayak-typography-body-sm-bold-weight: 700;
-            --oc-kayak-typography-body-sm-bold-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-typography-body-xs-size: var(--oc-kayak-primitives-size-x2);
-            --oc-kayak-typography-body-xs-lineheight: var(--oc-kayak-primitives-lineheight-x2);
-            --oc-kayak-typography-body-xs-weight: 400;
-            --oc-kayak-typography-body-xs-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-typography-caption-xs-size: var(--oc-kayak-primitives-size-x2);
-            --oc-kayak-typography-caption-xs-lineheight: var(--oc-kayak-primitives-lineheight-x2);
-            --oc-kayak-typography-caption-xs-weight: 400;
-            --oc-kayak-typography-caption-xs-letterspacing: var(--oc-kayak-primitives-letterspacing-0);
-            --oc-kayak-primitives-duration-x1: .22s;
-            --oc-kayak-primitives-easing-standard: ease-in-out;
-            --oc-kayak-semantic-motion-attention-duration: var(--oc-kayak-primitives-duration-x1);
-            --oc-kayak-semantic-motion-attention-easing: var(--oc-kayak-primitives-easing-standard);
-            --oc-kayak-components-shake-duration: var(--oc-kayak-semantic-motion-attention-duration);
-            --oc-kayak-components-shake-easing: var(--oc-kayak-semantic-motion-attention-easing)
-        }
-
-        .oc-kayak-rounded--full {
-            border-radius: var(--oc-kayak-primitives-radius-full)
-        }
-
-        .app {
-            background: var(--background-color);
-            color: var(--font-color)
-        }
-
-        h1,
-        h2,
-        p {
-            margin: 0
-        }
-
-        body,
-        html {
-            overscroll-behavior-y: none
-        }
-
-        html {
-            overflow-y: auto !important
-        }
-
-        * {
-            touch-action: manipulation
-        }
-
-        .v-btn--fluid-content .v-btn__content {
-            white-space: normal;
-            word-break: break-word;
-            flex: auto;
-            line-height: 1.2
-        }
-
-        :root {
-            --animate-duration: 1s;
-            --animate-delay: 1s;
-            --animate-repeat: 1
-        }
-
-        .page-main[data-v-ce6d8fc9] {
-            min-height: 100%;
-            padding: 0 !important
-        }
-
-        .index-container[data-v-ef05a85e] {
-            background: var(--landing-body-background-color);
-            flex-direction: column;
-            min-height: 100%;
-            display: flex
-        }
-
-        .index-content[data-v-ef05a85e] {
-            flex-direction: column;
-            flex: auto;
-            display: flex;
-            position: relative
-        }
-
-        .index-content--bg-gradient[data-v-ef05a85e] {
-            background: linear-gradient(var(--landing-body-background-gradient-color-1), var(--landing-body-background-gradient-color-2))
-        }
-
-        .landing-header-sticky[data-v-ef05a85e] {
-            z-index: 4;
-            background: var(--landing-header-color);
-            height: 80px;
-            position: sticky;
-            top: 0
-        }
-
-        .index-content-top[data-v-ef05a85e] {
-            z-index: 3;
-            flex-direction: column;
-            height: 100%;
-            display: flex
-        }
-
-        .oc-kayak-template-order-status[data-v-9c2b3beb] :after,
-        .oc-kayak-template-order-status[data-v-9c2b3beb] :before {
-            box-sizing: border-box
-        }
-    </style>
-    <link rel="stylesheet" href="/_nuxt/style.JazVukb3.css" crossorigin media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="/_nuxt/style.JazVukb3.css" crossorigin>
-    </noscript>
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/elR37pEA.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/CHn_nf8D.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/MZ_qF494.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/MgcH7fWr.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/-vIYb-nP.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/CrdL0pyJ.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/CAlGZj1P.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/PoSeVojO.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/dVfgpdAq.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/CeIcl-x-.js">
-    <link rel="modulepreload" as="script" crossorigin href="/_nuxt/BE7SSvgQ.js">
-    <script type="module" src="/_nuxt/elR37pEA.js" crossorigin></script>
-    <link rel="prefetch" as="script" crossorigin href="/_nuxt/CkBJEMr_.js">
-    <link rel="prefetch" as="script" crossorigin href="/_nuxt/BmzaFyjR.js">
-    <link rel="prefetch" as="script" crossorigin href="/_nuxt/BjBuns9Z.js">
-    <link rel="prefetch" as="script" crossorigin href="/_nuxt/bs68i4BM.js">
-    <link rel="prefetch" as="script" crossorigin href="/_nuxt/CUVi2ahr.js">
-    <link rel="prefetch" as="script" crossorigin href="/_nuxt/DRr_Ir6h.js">
-    <link rel="prefetch" as="script" crossorigin href="/_nuxt/CiuRAl6m.js">
-    <meta name="google" content="notranslate">
-    <meta name="keywords"
-        content="carta digital, carta de productos, mejores promociones, olaclick, olaClick, Olaclick, OlaClick">
-    <meta name="og:type" content="website">
-    <meta name="description"
-        content="Pide en nuestro Menú Digital. Obtén toda la información aquí: información de contacto, menú, precios, horarios, teléfonos de Oh la la Caffè e Gelato. Empresa ubicada en  - Colombia">
-    <meta name="og:title" content="Oh la la Caffè e Gelato - Información, Pedir en línea. Menú, Precios y Teléfonos.">
-    <meta name="og:site_name"
-        content="Oh la la Caffè e Gelato - Información, Pedir en línea. Menú, Precios y Teléfonos.">
-    <meta name="og:description"
-        content="Pide en nuestro Menú Digital. Obtén toda la información aquí: información de contacto, menú, precios, horarios, teléfonos de Oh la la Caffè e Gelato. Empresa ubicada en  - Colombia">
-    <meta name="og:image"
-        content="imagenes/logo%20oh%20la%20la%20%281%29.webp">
-    <link rel="icon" type="image/webp"
-        href="imagenes/logo%20oh%20la%20la%20%281%29.webp">
-    <link rel="apple-touch-icon"
-        href="imagenes/logo%20oh%20la%20la%20%281%29.webp">
-    <link rel="canonical" href="https://ohlalacaffeygelato.ola.click">
-    <script type="application/ld+json" data-hid="index-ld-json-schema">{
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  "name": "Oh la la Caffè e Gelato",
-  "image": "imagenes/logo%20oh%20la%20la%20%281%29.webp",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Poblado Campestre, Cali, Candelaria, Valle del Cauca, Colombia",
-    "addressCountry": "CO"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 3.40751437,
-    "longitude": -76.45953566
-  },
-  "url": "https://ohlalacaffeygelato.ola.click",
-  "menu": "https://ohlalacaffeygelato.ola.click/products",
-  "acceptsReservations": false,
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Sunday",
-      "opens": "16:00",
-      "closes": "22:00"
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oh la la Caffè e Gelato - Información, menú, precios y horarios</title>
+  <meta name="description" content="Conoce Oh la la Caffè e Gelato: menú digital, precios y horarios. Poblado Campestre, Candelaria, Valle del Cauca - Colombia.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oh la la Caffè e Gelato - Información, menú, precios y horarios">
+  <meta property="og:description" content="Un petit plaisir, une grande émotion. Explora nuestro menú digital.">
+  <meta property="og:image" content="imagenes/logo oh la la (1).webp">
+  <link rel="icon" type="image/webp" href="imagenes/logo oh la la (1).webp">
+  <link rel="apple-touch-icon" href="imagenes/logo oh la la (1).webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Oh la la Caffè e Gelato",
+    "image": "imagenes/logo oh la la (1).webp",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Poblado Campestre, Cali, Candelaria, Valle del Cauca, Colombia",
+      "addressCountry": "CO"
     },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Monday",
-      "opens": "16:00",
-      "closes": "22:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Tuesday",
-      "opens": "16:00",
-      "closes": "23:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Wednesday",
-      "opens": "16:00",
-      "closes": "23:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Thursday",
-      "opens": "16:00",
-      "closes": "23:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Friday",
-      "opens": "16:00",
-      "closes": "23:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
-      "opens": "16:00",
-      "closes": "23:00"
+    "geo": { "@type": "GeoCoordinates", "latitude": 3.40751437, "longitude": -76.45953566 },
+    "acceptsReservations": false,
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday"], "opens": "16:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "16:00", "closes": "23:00" }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ========================================================================
+       Oh la la Caffè e Gelato — landing
+       1. Variables  2. Base  3. Header  4. Portada  5. Galería
+       6. Footer  7. Modal de horarios  8. Responsive
+       ======================================================================== */
+
+    /* 1. Variables ------------------------------------------------------- */
+    :root {
+      --bg: #354A43;
+      --text: #F4EEE3;
+      --text-soft: #F4EEE3B3;
+      --gold: #C6A15B;
+      --gold-light: #D7B978;
+      --font-body: Montserrat, Poppins, sans-serif;
+      --font-title: "Cormorant Garamond", "Noto Serif", serif;
     }
-  ],
-  "amenityFeature": [
-    {
-      "@type": "LocationFeatureSpecification",
-      "name": "Delivery",
-      "value": false
-    },
-    {
-      "@type": "LocationFeatureSpecification",
-      "name": "Takeaway",
-      "value": true
-    },
-    {
-      "@type": "LocationFeatureSpecification",
-      "name": "Dine-in",
-      "value": true
+
+    /* 2. Base ------------------------------------------------------------ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overscroll-behavior-y: none; }
+    html { -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
+    body { background: var(--bg); color: var(--text); font: 1rem/1.5 var(--font-body); touch-action: manipulation; }
+    h1, p, figure { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .page { display: flex; flex-direction: column; min-height: 100dvh; background: var(--bg); }
+    .landing { display: flex; flex: 1 0 auto; flex-direction: column; }
+
+    /* 3. Header ---------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 80px;
+      padding: 8px 16px;
+      border-bottom: 1px solid #C6A15B66;
+      background: var(--bg);
     }
-  ]
-}</script>
-    <meta name="sentry-trace" content="d63525cfdec142609727dfbb8cc3790b-818596261bf88980-0" />
-    <meta name="baggage"
-        content="sentry-environment=prod,sentry-release=fe-ecommerces-v2-a550584,sentry-public_key=b4e841e11ff44d8137eb5a5b65aca109,sentry-trace_id=d63525cfdec142609727dfbb8cc3790b,sentry-org_id=4511055616212992,sentry-sampled=false,sentry-sample_rand=0.07199944228441091,sentry-sample_rate=0.01" />
+    .site-header__logo { flex: none; width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
+    .site-header__actions { display: flex; flex: auto; flex-direction: column; justify-content: center; align-items: flex-end; gap: 4px; }
+
+    .open-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 8px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 16px;
+      white-space: nowrap;
+    }
+    .open-badge__status { display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .open-badge__icon { width: 16px; height: 16px; fill: currentColor; color: #3CAF47; }
+    .open-badge.is-closed .open-badge__icon { color: #F44336; }
+
+    /* 4. Portada --------------------------------------------------------- */
+    .landing__top { display: flex; align-items: center; justify-content: center; }
+    .hero { text-align: center; }
+    .hero__text { margin: 0 24px; }
+    .hero__logo {
+      display: none;
+      flex: none;
+      width: 104px;
+      height: 104px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+      object-fit: cover;
+    }
+    .hero__title {
+      padding-top: 16px;
+      color: var(--gold);
+      font: 600 32px/40px var(--font-title);
+      letter-spacing: .0178571em;
+    }
+    .hero__description { margin: 16px 0; color: var(--text-soft); font-size: 16px; line-height: 20px; }
+    .hero__actions { display: grid; grid-template-columns: minmax(100px, 540px); justify-content: center; align-self: center; padding: 32px 24px; }
+
+    .menu-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--gold-light);
+      border-radius: 8px;
+      background: var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+      color: var(--bg);
+      font: 700 20px/24px var(--font-title);
+      letter-spacing: .0178571em;
+      transition: transform .28s cubic-bezier(.4, 0, .2, 1), box-shadow .28s cubic-bezier(.4, 0, .2, 1), background .28s cubic-bezier(.4, 0, .2, 1);
+    }
+    .menu-btn:hover { background: var(--gold-light); box-shadow: 0 12px 24px rgba(0, 0, 0, .24); transform: scale(1.03); }
+    .menu-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+    /* 5. Galería --------------------------------------------------------- */
+    .gallery { display: flex; justify-content: center; width: 100%; padding-bottom: 60px; }
+    .gallery__img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(calc(100vw - 32px), 640px);
+      max-height: 70vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    /* 6. Footer ---------------------------------------------------------- */
+    .site-footer {
+      display: flex;
+      flex-flow: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 16px;
+      overflow: auto;
+      border-top: 1px solid #C6A15B80;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .social { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .social__link { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; }
+    .social__link svg { width: 32px; height: 32px; fill: var(--text); }
+    .footer-menu { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+    .footer-menu__item { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border-top: 1px solid #F4EEE31F; }
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      height: 38px;
+      padding: 0 16px;
+      border: 0;
+      background: none;
+      font-size: 12px;
+      line-height: 1.2;
+      text-align: center;
+      word-break: break-word;
+    }
+    .footer-link:focus-visible, .social__link:focus-visible, .open-badge:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .footer-link__label--compact { display: none; }
+
+    /* 7. Modal de horarios ----------------------------------------------- */
+    .modal { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: transparent; }
+    .modal[open] { display: flex; align-items: center; justify-content: center; animation: fade-in .2s ease; }
+    .modal::backdrop { background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .modal__card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      max-height: 88vh;
+      overflow: auto;
+      border-radius: 20px;
+      background: var(--text);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+      color: var(--bg);
+      animation: slide-up .25s ease;
+    }
+    .modal__close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .modal__title { padding: 16px 56px 12px 20px; border-bottom: 1px solid #C6A15B80; font: 700 20px/1.5 var(--font-title); }
+    .modal__section { padding: 12px 20px 4px; }
+    .modal__section + .modal__section { padding-bottom: 18px; }
+    .modal__heading { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #354A43B3; }
+    .modal__row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #354A431F; font-size: 14px; }
+    .modal__row:last-child { border: 0; }
+    .modal__row.is-today { font-weight: 700; }
+    .modal__row span:last-child { white-space: nowrap; }
+    html:has(dialog[open]) { overflow: hidden; }
+    @keyframes fade-in { from { opacity: 0; } }
+    @keyframes slide-up { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+    /* 8. Responsive ------------------------------------------------------ */
+    @media (min-width: 600px) {
+      .site-header { padding: 14px 40px; }
+      .site-header__actions { gap: 16px; }
+      .open-badge { height: 52px; padding: 16px 8px; font-size: 16px; line-height: 20px; }
+      .open-badge__icon { width: 20px; height: 20px; }
+      .menu-btn { min-height: 52px; }
+    }
+    @media (min-width: 960px) {
+      .site-header__logo { display: none; }
+      .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 52px; min-height: 491px; padding: 0 160px; }
+      .hero__text { margin: 0; }
+      .hero__logo { display: block; }
+      .hero__title { padding-top: 20px; font-size: 40px; text-align: left; }
+      .hero__description { text-align: left; }
+      .hero__actions { padding-right: 0; padding-left: 0; }
+    }
+    @media (min-width: 1100px) {
+      .site-footer { flex-direction: row-reverse; justify-content: space-between; gap: 16px; padding: 16px 40px; border-top: 0; }
+      .footer-menu { flex-direction: row; justify-content: flex-start; width: auto; }
+      .footer-menu__item { width: auto; height: 38px; padding: 0; border-top: 0; border-left: 1px solid #F4EEE31F; }
+      .footer-link__label--full { display: none; }
+      .footer-link__label--compact { display: inline; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .menu-btn { transition: none; }
+      .menu-btn:hover { transform: none; }
+      .modal[open], .modal__card { animation: none; }
+    }
+  </style>
 </head>
 
 <body>
-    <style id="vuetify-theme-stylesheet">
-        @layer vuetify-utilities {
-            @layer theme-base {
-                :root {
-                    color-scheme: light;
-                }
+  <div class="page">
+    <header class="site-header">
+      <img class="site-header__logo" src="imagenes/logo oh la la (1).webp" alt="Logo de Oh la la Caffè e Gelato">
+      <div class="site-header__actions">
+        <button class="open-badge" id="open-badge" type="button" aria-haspopup="dialog">
+          <span class="open-badge__status">
+            <svg class="open-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7Z"/></svg>
+            <span id="open-label">Abierto</span>
+          </span>
+        </button>
+      </div>
+    </header>
 
-                :root {
-                    --v-theme-background: 255, 255, 255;
-                    --v-theme-background-overlay-multiplier: 1;
-                    --v-theme-surface: 255, 255, 255;
-                    --v-theme-surface-overlay-multiplier: 1;
-                    --v-theme-surface-bright: 255, 255, 255;
-                    --v-theme-surface-bright-overlay-multiplier: 1;
-                    --v-theme-surface-light: 238, 238, 238;
-                    --v-theme-surface-light-overlay-multiplier: 1;
-                    --v-theme-surface-variant: 66, 66, 66;
-                    --v-theme-surface-variant-overlay-multiplier: 2;
-                    --v-theme-on-surface-variant: 238, 238, 238;
-                    --v-theme-primary: 0, 110, 255;
-                    --v-theme-primary-overlay-multiplier: 1;
-                    --v-theme-primary-darken-1: 31, 85, 146;
-                    --v-theme-primary-darken-1-overlay-multiplier: 2;
-                    --v-theme-secondary: 238, 238, 238;
-                    --v-theme-secondary-overlay-multiplier: 1;
-                    --v-theme-secondary-darken-1: 1, 135, 134;
-                    --v-theme-secondary-darken-1-overlay-multiplier: 1;
-                    --v-theme-error: 244, 67, 54;
-                    --v-theme-error-overlay-multiplier: 1;
-                    --v-theme-info: 3, 169, 244;
-                    --v-theme-info-overlay-multiplier: 1;
-                    --v-theme-success: 60, 175, 71;
-                    --v-theme-success-overlay-multiplier: 1;
-                    --v-theme-warning: 255, 159, 0;
-                    --v-theme-warning-overlay-multiplier: 1;
-                    --v-theme-accent: 255, 189, 107;
-                    --v-theme-accent-overlay-multiplier: 1;
-                    --v-theme-on-background: 0, 0, 0;
-                    --v-theme-on-surface: 0, 0, 0;
-                    --v-theme-on-surface-bright: 0, 0, 0;
-                    --v-theme-on-surface-light: 0, 0, 0;
-                    --v-theme-on-primary: 255, 255, 255;
-                    --v-theme-on-primary-darken-1: 255, 255, 255;
-                    --v-theme-on-secondary: 0, 0, 0;
-                    --v-theme-on-secondary-darken-1: 255, 255, 255;
-                    --v-theme-on-error: 255, 255, 255;
-                    --v-theme-on-info: 255, 255, 255;
-                    --v-theme-on-success: 255, 255, 255;
-                    --v-theme-on-warning: 0, 0, 0;
-                    --v-theme-on-accent: 0, 0, 0;
-                    --v-border-color: 0, 0, 0;
-                    --v-border-opacity: 0.12;
-                    --v-shadow-color: 0, 0, 0;
-                    --v-high-emphasis-opacity: 0.87;
-                    --v-medium-emphasis-opacity: 0.6;
-                    --v-disabled-opacity: 0.38;
-                    --v-idle-opacity: 0.04;
-                    --v-hover-opacity: 0.04;
-                    --v-focus-opacity: 0.12;
-                    --v-selected-opacity: 0.08;
-                    --v-activated-opacity: 0.12;
-                    --v-pressed-opacity: 0.12;
-                    --v-dragged-opacity: 0.08;
-                    --v-theme-kbd: 238, 238, 238;
-                    --v-theme-on-kbd: 0, 0, 0;
-                    --v-theme-code: 245, 245, 245;
-                    --v-theme-on-code: 0, 0, 0;
-                    --v-theme-on-dark: 255, 255, 255;
-                    --v-theme-on-light: 0, 0, 0;
-                    --v-elevation-overlay-color: black;
-                    --v-elevation-overlay-opacity-step: 2%;
-                    --v-highlight-opacity: 8%;
-                }
+    <main class="landing">
+      <div class="landing__top">
+        <section class="hero">
+          <div class="hero__text">
+            <img class="hero__logo" src="imagenes/logo oh la la (1).webp" alt="Logo de Oh la la Caffè e Gelato">
+            <h1 class="hero__title">Benvenuti da Caffè e Gelato</h1>
+            <p class="hero__description">Un petit plaisir, une grande émotion. Poblado campestre, Valle del Cauca</p>
+          </div>
+          <div class="hero__actions">
+            <a class="menu-btn" href="products.html">Menu</a>
+          </div>
+        </section>
+      </div>
 
-                .v-theme--light {
-                    color-scheme: light;
-                    --v-theme-background: 255, 255, 255;
-                    --v-theme-background-overlay-multiplier: 1;
-                    --v-theme-surface: 255, 255, 255;
-                    --v-theme-surface-overlay-multiplier: 1;
-                    --v-theme-surface-bright: 255, 255, 255;
-                    --v-theme-surface-bright-overlay-multiplier: 1;
-                    --v-theme-surface-light: 238, 238, 238;
-                    --v-theme-surface-light-overlay-multiplier: 1;
-                    --v-theme-surface-variant: 66, 66, 66;
-                    --v-theme-surface-variant-overlay-multiplier: 2;
-                    --v-theme-on-surface-variant: 238, 238, 238;
-                    --v-theme-primary: 0, 110, 255;
-                    --v-theme-primary-overlay-multiplier: 1;
-                    --v-theme-primary-darken-1: 31, 85, 146;
-                    --v-theme-primary-darken-1-overlay-multiplier: 2;
-                    --v-theme-secondary: 238, 238, 238;
-                    --v-theme-secondary-overlay-multiplier: 1;
-                    --v-theme-secondary-darken-1: 1, 135, 134;
-                    --v-theme-secondary-darken-1-overlay-multiplier: 1;
-                    --v-theme-error: 244, 67, 54;
-                    --v-theme-error-overlay-multiplier: 1;
-                    --v-theme-info: 3, 169, 244;
-                    --v-theme-info-overlay-multiplier: 1;
-                    --v-theme-success: 60, 175, 71;
-                    --v-theme-success-overlay-multiplier: 1;
-                    --v-theme-warning: 255, 159, 0;
-                    --v-theme-warning-overlay-multiplier: 1;
-                    --v-theme-accent: 255, 189, 107;
-                    --v-theme-accent-overlay-multiplier: 1;
-                    --v-theme-on-background: 0, 0, 0;
-                    --v-theme-on-surface: 0, 0, 0;
-                    --v-theme-on-surface-bright: 0, 0, 0;
-                    --v-theme-on-surface-light: 0, 0, 0;
-                    --v-theme-on-primary: 255, 255, 255;
-                    --v-theme-on-primary-darken-1: 255, 255, 255;
-                    --v-theme-on-secondary: 0, 0, 0;
-                    --v-theme-on-secondary-darken-1: 255, 255, 255;
-                    --v-theme-on-error: 255, 255, 255;
-                    --v-theme-on-info: 255, 255, 255;
-                    --v-theme-on-success: 255, 255, 255;
-                    --v-theme-on-warning: 0, 0, 0;
-                    --v-theme-on-accent: 0, 0, 0;
-                    --v-border-color: 0, 0, 0;
-                    --v-border-opacity: 0.12;
-                    --v-shadow-color: 0, 0, 0;
-                    --v-high-emphasis-opacity: 0.87;
-                    --v-medium-emphasis-opacity: 0.6;
-                    --v-disabled-opacity: 0.38;
-                    --v-idle-opacity: 0.04;
-                    --v-hover-opacity: 0.04;
-                    --v-focus-opacity: 0.12;
-                    --v-selected-opacity: 0.08;
-                    --v-activated-opacity: 0.12;
-                    --v-pressed-opacity: 0.12;
-                    --v-dragged-opacity: 0.08;
-                    --v-theme-kbd: 238, 238, 238;
-                    --v-theme-on-kbd: 0, 0, 0;
-                    --v-theme-code: 245, 245, 245;
-                    --v-theme-on-code: 0, 0, 0;
-                    --v-theme-on-dark: 255, 255, 255;
-                    --v-theme-on-light: 0, 0, 0;
-                    --v-elevation-overlay-color: black;
-                    --v-elevation-overlay-opacity-step: 2%;
-                    --v-highlight-opacity: 8%;
-                }
+      <figure class="gallery">
+        <img class="gallery__img" src="imagenes/cafeteria.webp" alt="Cafetería Oh la la Caffè e Gelato" loading="lazy" decoding="async">
+      </figure>
+    </main>
 
-                .v-theme--dark {
-                    color-scheme: dark;
-                    --v-theme-background: 18, 18, 18;
-                    --v-theme-background-overlay-multiplier: 1;
-                    --v-theme-surface: 33, 33, 33;
-                    --v-theme-surface-overlay-multiplier: 1;
-                    --v-theme-surface-bright: 204, 191, 214;
-                    --v-theme-surface-bright-overlay-multiplier: 2;
-                    --v-theme-surface-light: 66, 66, 66;
-                    --v-theme-surface-light-overlay-multiplier: 1;
-                    --v-theme-surface-variant: 200, 200, 200;
-                    --v-theme-surface-variant-overlay-multiplier: 2;
-                    --v-theme-on-surface-variant: 0, 0, 0;
-                    --v-theme-primary: 0, 110, 255;
-                    --v-theme-primary-overlay-multiplier: 2;
-                    --v-theme-primary-darken-1: 39, 124, 193;
-                    --v-theme-primary-darken-1-overlay-multiplier: 2;
-                    --v-theme-secondary: 39, 39, 39;
-                    --v-theme-secondary-overlay-multiplier: 1;
-                    --v-theme-secondary-darken-1: 72, 169, 166;
-                    --v-theme-secondary-darken-1-overlay-multiplier: 2;
-                    --v-theme-error: 244, 67, 54;
-                    --v-theme-error-overlay-multiplier: 2;
-                    --v-theme-info: 3, 169, 244;
-                    --v-theme-info-overlay-multiplier: 2;
-                    --v-theme-success: 60, 175, 71;
-                    --v-theme-success-overlay-multiplier: 2;
-                    --v-theme-warning: 255, 159, 0;
-                    --v-theme-warning-overlay-multiplier: 2;
-                    --v-theme-accent: 255, 189, 107;
-                    --v-theme-accent-overlay-multiplier: 2;
-                    --v-theme-on-background: 255, 255, 255;
-                    --v-theme-on-surface: 255, 255, 255;
-                    --v-theme-on-surface-bright: 0, 0, 0;
-                    --v-theme-on-surface-light: 255, 255, 255;
-                    --v-theme-on-primary: 255, 255, 255;
-                    --v-theme-on-primary-darken-1: 255, 255, 255;
-                    --v-theme-on-secondary: 255, 255, 255;
-                    --v-theme-on-secondary-darken-1: 255, 255, 255;
-                    --v-theme-on-error: 255, 255, 255;
-                    --v-theme-on-info: 255, 255, 255;
-                    --v-theme-on-success: 255, 255, 255;
-                    --v-theme-on-warning: 0, 0, 0;
-                    --v-theme-on-accent: 0, 0, 0;
-                    --v-border-color: 255, 255, 255;
-                    --v-border-opacity: 0.12;
-                    --v-shadow-color: 0, 0, 0;
-                    --v-high-emphasis-opacity: 1;
-                    --v-medium-emphasis-opacity: 0.7;
-                    --v-disabled-opacity: 0.5;
-                    --v-idle-opacity: 0.1;
-                    --v-hover-opacity: 0.04;
-                    --v-focus-opacity: 0.12;
-                    --v-selected-opacity: 0.08;
-                    --v-activated-opacity: 0.12;
-                    --v-pressed-opacity: 0.16;
-                    --v-dragged-opacity: 0.08;
-                    --v-theme-kbd: 66, 66, 66;
-                    --v-theme-on-kbd: 255, 255, 255;
-                    --v-theme-code: 52, 52, 52;
-                    --v-theme-on-code: 204, 204, 204;
-                    --v-theme-on-dark: 255, 255, 255;
-                    --v-theme-on-light: 0, 0, 0;
-                    --v-elevation-overlay-color: white;
-                    --v-elevation-overlay-opacity-step: 2%;
-                    --v-highlight-opacity: 20%;
-                }
-            }
-
-            @layer theme-background {
-                .bg-background {
-                    --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-background));
-                    color: rgb(var(--v-theme-on-background));
-                }
-
-                .bg-surface {
-                    --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-surface));
-                    color: rgb(var(--v-theme-on-surface));
-                }
-
-                .bg-surface-bright {
-                    --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-surface-bright));
-                    color: rgb(var(--v-theme-on-surface-bright));
-                }
-
-                .bg-surface-light {
-                    --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-surface-light));
-                    color: rgb(var(--v-theme-on-surface-light));
-                }
-
-                .bg-surface-variant {
-                    --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-surface-variant));
-                    color: rgb(var(--v-theme-on-surface-variant));
-                }
-
-                .bg-primary {
-                    --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-primary));
-                    color: rgb(var(--v-theme-on-primary));
-                }
-
-                .bg-primary-darken-1 {
-                    --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-primary-darken-1));
-                    color: rgb(var(--v-theme-on-primary-darken-1));
-                }
-
-                .bg-secondary {
-                    --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-secondary));
-                    color: rgb(var(--v-theme-on-secondary));
-                }
-
-                .bg-secondary-darken-1 {
-                    --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-secondary-darken-1));
-                    color: rgb(var(--v-theme-on-secondary-darken-1));
-                }
-
-                .bg-error {
-                    --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-error));
-                    color: rgb(var(--v-theme-on-error));
-                }
-
-                .bg-info {
-                    --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-info));
-                    color: rgb(var(--v-theme-on-info));
-                }
-
-                .bg-success {
-                    --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-success));
-                    color: rgb(var(--v-theme-on-success));
-                }
-
-                .bg-warning {
-                    --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-warning));
-                    color: rgb(var(--v-theme-on-warning));
-                }
-
-                .bg-accent {
-                    --v-theme-overlay-multiplier: var(--v-theme-accent-overlay-multiplier);
-                    background-color: rgb(var(--v-theme-accent));
-                    color: rgb(var(--v-theme-on-accent));
-                }
-            }
-
-            @layer theme-foreground {
-                .text-background {
-                    color: rgb(var(--v-theme-background));
-                }
-
-                .border-background {
-                    --v-border-color: var(--v-theme-background);
-                }
-
-                .text-surface {
-                    color: rgb(var(--v-theme-surface));
-                }
-
-                .border-surface {
-                    --v-border-color: var(--v-theme-surface);
-                }
-
-                .text-surface-bright {
-                    color: rgb(var(--v-theme-surface-bright));
-                }
-
-                .border-surface-bright {
-                    --v-border-color: var(--v-theme-surface-bright);
-                }
-
-                .text-surface-light {
-                    color: rgb(var(--v-theme-surface-light));
-                }
-
-                .border-surface-light {
-                    --v-border-color: var(--v-theme-surface-light);
-                }
-
-                .text-surface-variant {
-                    color: rgb(var(--v-theme-surface-variant));
-                }
-
-                .border-surface-variant {
-                    --v-border-color: var(--v-theme-surface-variant);
-                }
-
-                .on-surface-variant {
-                    color: rgb(var(--v-theme-on-surface-variant));
-                }
-
-                .text-primary {
-                    color: rgb(var(--v-theme-primary));
-                }
-
-                .border-primary {
-                    --v-border-color: var(--v-theme-primary);
-                }
-
-                .text-primary-darken-1 {
-                    color: rgb(var(--v-theme-primary-darken-1));
-                }
-
-                .border-primary-darken-1 {
-                    --v-border-color: var(--v-theme-primary-darken-1);
-                }
-
-                .text-secondary {
-                    color: rgb(var(--v-theme-secondary));
-                }
-
-                .border-secondary {
-                    --v-border-color: var(--v-theme-secondary);
-                }
-
-                .text-secondary-darken-1 {
-                    color: rgb(var(--v-theme-secondary-darken-1));
-                }
-
-                .border-secondary-darken-1 {
-                    --v-border-color: var(--v-theme-secondary-darken-1);
-                }
-
-                .text-error {
-                    color: rgb(var(--v-theme-error));
-                }
-
-                .border-error {
-                    --v-border-color: var(--v-theme-error);
-                }
-
-                .text-info {
-                    color: rgb(var(--v-theme-info));
-                }
-
-                .border-info {
-                    --v-border-color: var(--v-theme-info);
-                }
-
-                .text-success {
-                    color: rgb(var(--v-theme-success));
-                }
-
-                .border-success {
-                    --v-border-color: var(--v-theme-success);
-                }
-
-                .text-warning {
-                    color: rgb(var(--v-theme-warning));
-                }
-
-                .border-warning {
-                    --v-border-color: var(--v-theme-warning);
-                }
-
-                .text-accent {
-                    color: rgb(var(--v-theme-accent));
-                }
-
-                .border-accent {
-                    --v-border-color: var(--v-theme-accent);
-                }
-
-                .on-background {
-                    color: rgb(var(--v-theme-on-background));
-                }
-
-                .on-surface {
-                    color: rgb(var(--v-theme-on-surface));
-                }
-
-                .on-surface-bright {
-                    color: rgb(var(--v-theme-on-surface-bright));
-                }
-
-                .on-surface-light {
-                    color: rgb(var(--v-theme-on-surface-light));
-                }
-
-                .on-primary {
-                    color: rgb(var(--v-theme-on-primary));
-                }
-
-                .on-primary-darken-1 {
-                    color: rgb(var(--v-theme-on-primary-darken-1));
-                }
-
-                .on-secondary {
-                    color: rgb(var(--v-theme-on-secondary));
-                }
-
-                .on-secondary-darken-1 {
-                    color: rgb(var(--v-theme-on-secondary-darken-1));
-                }
-
-                .on-error {
-                    color: rgb(var(--v-theme-on-error));
-                }
-
-                .on-info {
-                    color: rgb(var(--v-theme-on-info));
-                }
-
-                .on-success {
-                    color: rgb(var(--v-theme-on-success));
-                }
-
-                .on-warning {
-                    color: rgb(var(--v-theme-on-warning));
-                }
-
-                .on-accent {
-                    color: rgb(var(--v-theme-on-accent));
-                }
-            }
-
-        }
-    </style><noscript data-hid="gtm-noscript-1"><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4V3LF5"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><noscript
-        data-hid="gtm-noscript-bonsight"><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VGBX3SV"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><noscript
-        data-hid="meta-pixel-olaclick-noscript"><img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=1027185266782342&ev=PageView&noscript=1" /></noscript>
-    <div id="__nuxt">
-        <div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr app" style=""
-            data-v-ce6d8fc9>
-            <div class="v-application__wrap"><!--[-->
-                <main class="v-main v-main--scrollable page-main"
-                    style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:0px;--v-layout-bottom:0px;transition:none !important;"
-                    data-v-ce6d8fc9>
-                    <div class="v-main__scroller"><!--[--><!--[-->
-                        <div class="index-container" data-v-ef05a85e><!---->
-                            <div class="index-content index-content--bg-gradient" data-v-ef05a85e>
-                                <div class="index-content-top" data-v-ef05a85e>
-                                    <div class="header landing-header-sticky" data-v-ef05a85e data-v-db773cfc>
-                                        <div class="header__logo" data-v-db773cfc>
-                                            <div class="v-responsive v-img v-img--booting image-company-logo" style=""
-                                                data-v-db773cfc>
-                                                <div class="v-responsive__sizer" style=""></div>
-                                                <!--[--><!--[--><!----><img
-                                                    class="v-img__img v-img__img--cover" style=""
-                                                    src="imagenes/logo%20oh%20la%20la%20%281%29.webp"
-                                                    alt="Logo de Oh la la Caffè e Gelato"><!----><!----><!----><!--]--><!--]-->
-                                                <div class="v-responsive__content"><!--[--><!--[--><!--]--><!--]-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="header__content" data-v-db773cfc>
-                                            <div class="attention-hours" data-v-db773cfc><!----><button type="button"
-                                                    class="v-btn v-btn--elevated v-theme--light v-theme-on-light v-btn--density-default elevation-0 v-btn--size-small v-btn--variant-elevated text-none pa-1 attention-hours-button attention-hours-button__index-page attention-hours-button"
-                                                    style="background-color:#FFFFFF;height:auto;width:auto;"
-                                                    data-v-db773cfc data-v-b668a7a6><!--[--><span
-                                                        class="v-btn__overlay"></span><span
-                                                        class="v-btn__underlay"></span><!--]--><!----><span
-                                                        class="v-btn__content" data-no-activator><!--[--><!--[-->
-                                                        <div class="d-flex attention-hours-button__content attention-hours-button__content--index-page"
-                                                            data-v-b668a7a6>
-                                                            <div class="attention-hours-button__status" data-v-b668a7a6>
-                                                                <i class="v-icon notranslate v-theme--light v-icon--size-default text-success attention-hours-button__icon attention-hours-button__icon--index-page"
-                                                                    style="" aria-hidden="true" data-v-b668a7a6><svg
-                                                                        class="v-icon__svg"
-                                                                        xmlns="http://www.w3.org/2000/svg"
-                                                                        viewBox="0 0 24 24" role="img"
-                                                                        aria-hidden="true">
-                                                                        <path
-                                                                            d="M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7Z">
-                                                                        </path>
-                                                                    </svg></i><span
-                                                                    class="attention-hours-button__label attention-hours-button__label--index-page"
-                                                                    data-v-b668a7a6>Abierto</span></div>
-                                                            <div class="attention-hours-button__hours attention-hours-button__hours--index-page"
-                                                                data-v-b668a7a6><!----></div>
-                                                        </div><!--]--><!--]-->
-                                                    </span><!----><!----></button><!----></div>
-                                        </div>
-                                    </div>
-                                    <div style="height:100% !important;" class="" data-v-ef05a85e><!---->
-                                        <div class="d-flex align-center justify-center fill-height" data-v-ef05a85e>
-                                            <div data-v-ef05a85e data-v-4a99c5f0>
-                                                <div class="container-desktop" data-v-4a99c5f0>
-                                                    <div class="landing-container" data-v-4a99c5f0>
-                                                        <div class="v-responsive v-img v-img--booting image-logo-company"
-                                                            style="" data-v-4a99c5f0>
-                                                            <div class="v-responsive__sizer" style=""></div>
-                                                            <!--[--><!--[--><!----><img
-                                                                class="v-img__img v-img__img--cover"
-                                                                style=""
-                                                                src="imagenes/logo%20oh%20la%20la%20%281%29.webp"
-                                                                alt="Logo de Oh la la Caffè e Gelato"><!----><!----><!----><!--]--><!--]-->
-                                                            <div class="v-responsive__content">
-                                                                <!--[--><!--[--><!--]--><!--]--></div>
-                                                        </div><span data-v-4a99c5f0></span>
-                                                        <h1 class="landing-title" data-v-4a99c5f0>Benvenuti da Caffè e
-                                                            Gelato</h1>
-                                                        <p class="landing-description" data-v-4a99c5f0>Un petit plaisir,
-                                                            une grande émotion.
-                                                            Poblado campestre, Valle del Cauca</p>
-                                                        <div class="badge-address-section" data-v-4a99c5f0>
-                                                            <div class="d-flex justify-center" data-v-4a99c5f0>
-                                                                <!--[--><!--]--></div><!---->
-                                                        </div>
-                                                    </div>
-                                                    <div class="landing-buttons" data-v-4a99c5f0><a
-                                                            href="products.html"
-                                                            class="v-btn v-btn--block v-btn--elevated v-theme--light v-btn--density-default v-btn--size-large v-btn--variant-elevated landing-button v-btn--fluid-content landing-button--filled_semi_rounded"
-                                                            style="background-color:var(--landing-buttons-color);"
-                                                            data-v-4a99c5f0 data-v-6e9359ee><!--[--><span
-                                                                class="v-btn__overlay"></span><span
-                                                                class="v-btn__underlay"></span><!--]--><!----><span
-                                                                class="v-btn__content"
-                                                                data-no-activator><!--[--><!--[-->Menu<!--]--><!--]--></span><!----><!----></a><!--[--><!--]-->
-                                                    </div>
-                                                </div>
-                                                <div class="landing-body-below" data-v-4a99c5f0><!--[-->
-                                                    <section
-                                                        class="reorder-module reorder-module--home oc-reorder-pending"
-                                                        data-v-ef05a85e data-v-519269b6>
-                                                        <h2 class="reorder-module__title" data-v-519269b6>Pide de nuevo
-                                                        </h2>
-                                                        <p class="reorder-module__subtitle" data-v-519269b6>Tus últimos
-                                                            pedidos, a precio de hoy</p>
-                                                        <div class="reorder-module__wrapper" data-v-519269b6><button
-                                                                type="button"
-                                                                class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-outlined reorder-module__button reorder-module__button--left"
-                                                                style="height:40px;width:40px;display:none;"
-                                                                aria-label="Pedidos anteriores"
-                                                                data-v-519269b6><!--[--><span
-                                                                    class="v-btn__overlay"></span><span
-                                                                    class="v-btn__underlay"></span><!--]--><!----><span
-                                                                    class="v-btn__content" data-no-activator><i
-                                                                        class="v-icon notranslate v-theme--light v-icon--size-default"
-                                                                        style="" aria-hidden="true"><svg
-                                                                            class="v-icon__svg"
-                                                                            xmlns="http://www.w3.org/2000/svg"
-                                                                            viewBox="0 0 24 24" role="img"
-                                                                            aria-hidden="true">
-                                                                            <path
-                                                                                d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z">
-                                                                            </path>
-                                                                        </svg></i></span><!----><!----></button>
-                                                            <div class="reorder-module__rail" data-v-519269b6><!--[-->
-                                                                <article
-                                                                    class="oc-kayak-organism-reorder-card oc-kayak-organism-reorder-card--placeholder"
-                                                                    aria-hidden="true" data-v-519269b6 data-v-eb120f98>
-                                                                    <div class="oc-kayak-organism-reorder-card__meta"
-                                                                        data-v-eb120f98><span data-v-eb120f98>
-                                                                        </span><span data-v-eb120f98>0 productos</span>
-                                                                    </div>
-                                                                    <div id="v-0-0-1"
-                                                                        class="oc-kayak-organism-reorder-card__items"
-                                                                        data-v-eb120f98><!--[--><!--]--><!----></div>
-                                                                    <div class="oc-kayak-organism-reorder-card__summary"
-                                                                        data-v-eb120f98><span
-                                                                            class="oc-kayak-organism-reorder-card__total-label"
-                                                                            data-v-eb120f98>Total</span><span
-                                                                            class="oc-kayak-organism-reorder-card__total"
-                                                                            data-v-eb120f98> </span></div><button
-                                                                        class="oc-kayak-atom-button oc-kayak-atom-button--primary oc-kayak-atom-button--md oc-kayak-rounded--full oc-kayak-atom-button--block oc-kayak-organism-reorder-card__cta"
-                                                                        style="--oc-kayak-button-brand:var(--primary-color);"
-                                                                        type="button" disabled data-v-eb120f98
-                                                                        data-v-05cac359><!----><span
-                                                                            class="oc-kayak-atom-button__label"
-                                                                            data-v-05cac359><!--[-->Agregar al
-                                                                            carrito<!--]--></span><!----></button>
-                                                                </article>
-                                                                <article
-                                                                    class="oc-kayak-organism-reorder-card oc-kayak-organism-reorder-card--placeholder"
-                                                                    aria-hidden="true" data-v-519269b6 data-v-eb120f98>
-                                                                    <div class="oc-kayak-organism-reorder-card__meta"
-                                                                        data-v-eb120f98><span data-v-eb120f98>
-                                                                        </span><span data-v-eb120f98>0 productos</span>
-                                                                    </div>
-                                                                    <div id="v-0-0-2"
-                                                                        class="oc-kayak-organism-reorder-card__items"
-                                                                        data-v-eb120f98><!--[--><!--]--><!----></div>
-                                                                    <div class="oc-kayak-organism-reorder-card__summary"
-                                                                        data-v-eb120f98><span
-                                                                            class="oc-kayak-organism-reorder-card__total-label"
-                                                                            data-v-eb120f98>Total</span><span
-                                                                            class="oc-kayak-organism-reorder-card__total"
-                                                                            data-v-eb120f98> </span></div><button
-                                                                        class="oc-kayak-atom-button oc-kayak-atom-button--primary oc-kayak-atom-button--md oc-kayak-rounded--full oc-kayak-atom-button--block oc-kayak-organism-reorder-card__cta"
-                                                                        style="--oc-kayak-button-brand:var(--primary-color);"
-                                                                        type="button" disabled data-v-eb120f98
-                                                                        data-v-05cac359><!----><span
-                                                                            class="oc-kayak-atom-button__label"
-                                                                            data-v-05cac359><!--[-->Agregar al
-                                                                            carrito<!--]--></span><!----></button>
-                                                                </article><!--]-->
-                                                            </div><button type="button"
-                                                                class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-outlined reorder-module__button reorder-module__button--right"
-                                                                style="height:40px;width:40px;display:none;"
-                                                                aria-label="Más pedidos" data-v-519269b6><!--[--><span
-                                                                    class="v-btn__overlay"></span><span
-                                                                    class="v-btn__underlay"></span><!--]--><!----><span
-                                                                    class="v-btn__content" data-no-activator><i
-                                                                        class="v-icon notranslate v-theme--light v-icon--size-default"
-                                                                        style="" aria-hidden="true"><svg
-                                                                            class="v-icon__svg"
-                                                                            xmlns="http://www.w3.org/2000/svg"
-                                                                            viewBox="0 0 24 24" role="img"
-                                                                            aria-hidden="true">
-                                                                            <path
-                                                                                d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z">
-                                                                            </path>
-                                                                        </svg></i></span><!----><!----></button>
-                                                        </div>
-                                                    </section><!--]-->
-                                                </div><!--[--><!----><!----><!--]--><!--[--><!----><!----><!--]-->
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div><!---->
-                                <div class="landing-body-gallery" data-v-ef05a85e data-v-279515cf>
-                                    <div class="gallery-images__slider" data-v-279515cf>
-                                        <div class="gallery-images__slider--wrapper" data-v-279515cf>
-                                            <img class="gallery-images__photo"
-                                                src="imagenes/cafeteria.webp"
-                                                alt="Cafetería Oh la la Caffè e Gelato" loading="lazy"
-                                                decoding="async">
-                                        </div>
-                                    </div>
-                                </div><!---->
-                            </div>
-                            <div data-v-ef05a85e data-v-a4a7cd1b>
-                                <footer class="v-footer v-theme--light landing-footer"
-                                    style="background-color:var(--landing-footer-background-color);height:auto;"
-                                    data-v-a4a7cd1b>
-                                    <div class="cont-social-links footer-item__social-media" data-v-a4a7cd1b
-                                        data-v-0ca29cb0><!----><a href="https://www.instagram.com/ohlala.caffe"
-                                            class="v-btn v-btn--elevated v-theme--light v-btn--density-default elevation-0 v-btn--size-default v-btn--variant-elevated social-network-button social-network-button__index-page"
-                                            style="height:40px;width:40px;" target="_blank" rel="noopener noreferrer"
-                                            data-v-0ca29cb0 data-v-4d0beb97><!--[--><span
-                                                class="v-btn__overlay"></span><span
-                                                class="v-btn__underlay"></span><!--]--><!----><span
-                                                class="v-btn__content" data-no-activator><!--[--><!--[-->
-                                                <div style="width:32px;height:32px;mask:url(/images/instagram.svg) no-repeat center / contain;-webkit-mask:url(/images/instagram.svg) no-repeat center / contain;background-color:var(--landing-footer-text-color);"
-                                                    class="svg-image" data-v-4d0beb97></div><span class="accessibe-name"
-                                                    data-v-4d0beb97>Ir al enlace</span><!--]--><!--]-->
-                                            </span><!----><!----></a><!----><!----><!----></div>
-                                    <div class="landing-footer__menu" data-v-a4a7cd1b><!---->
-                                        <div class="footer-item footer-item__products" data-v-a4a7cd1b><a
-                                                href="products.html"
-                                                class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text text-none footer-button px-4 v-btn--fluid-content"
-                                                style="color:var(--landing-footer-text-color);caret-color:var(--landing-footer-text-color);"
-                                                data-v-a4a7cd1b data-v-be0efe2f><!--[--><span
-                                                    class="v-btn__overlay"></span><span
-                                                    class="v-btn__underlay"></span><!--]--><!----><span
-                                                    class="v-btn__content"
-                                                    data-no-activator><!--[--><!--[--><!--[-->Menú Digital de Oh la la
-                                                    Caffè e Gelato<!--]--><!--]--><!--]--></span><!----><!----></a>
-                                        </div>
-                                        <div class="footer-item footer-item__hours" data-v-a4a7cd1b><a href="/info"
-                                                target="_blank" data-v-a4a7cd1b><button type="button"
-                                                    class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text text-none footer-button px-4"
-                                                    style="color:var(--landing-footer-text-color);caret-color:var(--landing-footer-text-color);"
-                                                    data-v-a4a7cd1b data-v-be0efe2f><!--[--><span
-                                                        class="v-btn__overlay"></span><span
-                                                        class="v-btn__underlay"></span><!--]--><!----><span
-                                                        class="v-btn__content"
-                                                        data-no-activator><!--[--><!--[--><!--[--><span
-                                                            class="footer-hours-label footer-hours-label--full"
-                                                            data-v-a4a7cd1b>Tipos de servicio y horarios</span><span
-                                                            class="footer-hours-label footer-hours-label--compact"
-                                                            data-v-a4a7cd1b>Horarios</span><!--]--><!--]--><!--]--></span><!----><!----></button></a>
-                                        </div>
-                                        <div class="footer-item footer-item__report" data-v-a4a7cd1b><button
-                                                type="button"
-                                                class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text text-none footer-button px-4"
-                                                style="color:var(--landing-footer-text-color);caret-color:var(--landing-footer-text-color);"
-                                                data-v-a4a7cd1b data-v-be0efe2f><!--[--><span
-                                                    class="v-btn__overlay"></span><span
-                                                    class="v-btn__underlay"></span><!--]--><!----><span
-                                                    class="v-btn__content"
-                                                    data-no-activator><!--[--><!--[--><!--[-->Reportar
-                                                    algo<!--]--><!--]--><!--]--></span><!----><!----></button></div>
-                                        <!---->
-                                    </div>
-                                </footer>
-                            </div><!--[--><!----><!----><!--]--><!--[--><!----><!----><!--]-->
-                        </div><!--]--><!--]-->
-                    </div>
-                </main><!--]-->
-            </div>
+    <footer class="site-footer">
+      <div class="social">
+        <a class="social__link" href="https://www.instagram.com/ohlala.caffe" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Oh la la Caffè e Gelato">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg>
+        </a>
+      </div>
+      <nav class="footer-menu" aria-label="Enlaces del pie de página">
+        <div class="footer-menu__item">
+          <a class="footer-link" href="products.html">Menú Digital de Oh la la Caffè e Gelato</a>
         </div>
+        <div class="footer-menu__item">
+          <button class="footer-link" id="hours-link" type="button" aria-haspopup="dialog">
+            <span class="footer-link__label--full">Tipos de servicio y horarios</span>
+            <span class="footer-link__label--compact">Horarios</span>
+          </button>
+        </div>
+      </nav>
+    </footer>
+  </div>
+
+  <dialog class="modal" id="hours-modal" aria-labelledby="hours-title">
+    <div class="modal__card">
+      <form method="dialog"><button class="modal__close" aria-label="Cerrar">&times;</button></form>
+      <h2 class="modal__title" id="hours-title">Horarios de atención</h2>
+      <div class="modal__section" id="hours-list"></div>
+      <div class="modal__section">
+        <h3 class="modal__heading">Tipos de servicio</h3>
+        <div class="modal__row"><span>Para llevar</span></div>
+        <div class="modal__row"><span>En el local</span></div>
+      </div>
     </div>
-    <div id="teleports"></div>
-    <script>window.__NUXT__ = {}; window.__NUXT__.config = { public: { sentry: { dsn: "https://b4e841e11ff44d8137eb5a5b65aca109@o4511055616212992.ingest.us.sentry.io/4511707190198272", release: "fe-ecommerces-v2-a550584" }, region: "", appType: "", appEnv: "prod", appVersion: "4.00.a550584", awsS3BaseUrl: "https://assets.olaclick.app", apiBaseUrl: "https://api.olaclick.app", websocketHost: "wss://knr0gr5370.execute-api.us-east-1.amazonaws.com/default", googleApiKey: "AIzaSyDDlghC3ug1tlmPRaGCLVSjgSeLWKHOLJI", gtmId: "GTM-T4V3LF5", facebookPixelId: 1027185266782342, bonsightGtmId: "GTM-5VGBX3SV", stripePublicKey: "pk_live_51KMx1fDY8dc7JBqWVoSAPr5ZuG7ggS64emsTkKuKNVRCh6EeO80jQethqSVkklB6K0G2sXUtjuaQ065HJ3eW2Tc100kMX9DdfU", d24CardCheckoutUrl: "", dlocalSmartfieldsApiKeys: { PE: "69e7b830-11d3-4722-80f2-67111d379c1a", CO: "d85af190-dd91-4bc0-861c-2686996bfa2f", MX: "f7f4d163-ca4b-4b7c-8d05-058c2c31b61d", CL: "f076a995-1ff2-4cb8-be33-64d91261f783", EC: "fa69abe2-03d1-4b38-aabb-8f8f849b7247" }, dlocalScriptUrl: "https://js.dlocal.com", radarKey: "prj_live_pk_bf13d1a0ae43f84047ce1955a24ced37c98251cc", posthogKey: "phc_t7cYcP2x7xsus7MLdhoUFYhJ93sh3NMLPMkGVesHEiZe", posthogHost: "https://us.i.posthog.com", mapTilesUrl: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", mapTilesSubdomains: "abc", mapTilesAttribution: "&copy; \u003Ca href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap\u003C/a>", mapTilesMaxZoom: "19", allCompaniesNewCheckoutEnable: false, companiesTokensNewCheckoutEnable: "elreydelsurla,olaresto,clawsonofre,don-tincho,voy-corriendo", i18n: { baseUrl: "", defaultLocale: "es", rootRedirect: "", redirectStatusCode: 302, skipSettingLocaleOnNavigate: false, locales: [{ code: "en", name: "English", language: "", domains: [], defaultForDomains: [] }, { code: "es", name: "Español", language: "", domains: [], defaultForDomains: [] }, { code: "es-MX", name: "Español (México)", language: "", domains: [], defaultForDomains: [] }, { code: "pt", name: "Português", language: "", domains: [], defaultForDomains: [] }, { code: "fr", name: "Français", language: "", domains: [], defaultForDomains: [] }, { code: "it", name: "Italiano", language: "", domains: [], defaultForDomains: [] }, { code: "de", name: "Deutsch", language: "", domains: [], defaultForDomains: [] }, { code: "id", name: "Bahasa Indonesia", language: "", domains: [], defaultForDomains: [] }, { code: "ar", name: "العربية", dir: "rtl", language: "", domains: [], defaultForDomains: [] }], detectBrowserLanguage: { alwaysRedirect: false, cookieCrossOrigin: false, cookieDomain: "", cookieKey: "i18n_redirected", cookieSecure: false, fallbackLocale: "", redirectOn: "root", useCookie: true }, experimental: { localeDetector: "", typedPages: true, typedOptionsAndMessages: false, alternateLinkCanonicalQueries: true, devCache: false, cacheLifetime: "", stripMessagesPayload: false, preload: false, strictSeo: false, nitroContextDetection: true, httpCacheDuration: 10, compactRoutes: false, prerenderMessages: false, optimizeMessageBundling: true }, domainLocales: { en: { domain: "" }, es: { domain: "" }, "es-MX": { domain: "" }, pt: { domain: "" }, fr: { domain: "" }, it: { domain: "" }, de: { domain: "" }, id: { domain: "" }, ar: { domain: "" } } } }, app: { baseURL: "/", buildId: "04aeff96-49a4-41d6-a384-b5037438f3f4", buildAssetsDir: "/_nuxt/", cdnURL: "" } }</script>
-    <script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true"
-        id="__NUXT_DATA__">[["ShallowReactive",1],{"data":2,"state":4,"once":31,"_errors":32,"serverRendered":9,"path":34,"pinia":35},["ShallowReactive",3],{},["Reactive",5],{"$si18n:cached-locale-configs":6,"$si18n:resolved-locale":28,"$soriginUrl":29,"$scameFromProductDetail":30},{"en":7,"es":10,"es-MX":12,"pt":15,"fr":17,"it":19,"de":22,"id":24,"ar":26},{"fallbacks":8,"cacheable":9},[],true,{"fallbacks":11,"cacheable":9},[],{"fallbacks":13,"cacheable":9},[14],"es",{"fallbacks":16,"cacheable":9},[],{"fallbacks":18,"cacheable":9},[],{"fallbacks":20,"cacheable":9},[21],"en",{"fallbacks":23,"cacheable":9},[21],{"fallbacks":25,"cacheable":9},[21],{"fallbacks":27,"cacheable":9},[21],"","http:\u002F\u002Fohlalacaffeygelato.ola.click",false,["Set"],["ShallowReactive",33],{},"\u002F?type=read",["Reactive",36],{"company":37,"ecommerceSettings":112,"attentionHours":217,"loyaltySettings":222,"paymentMethods":234,"featureFlags":258,"app":261,"qr":267,"pwa":272,"layout":276,"reorder":277,"productsCategories":283,"orderTypes":300,"currency":301},{"token":38,"domain":40,"company":42,"showModalAttentionHours":110},["Ref",39],"ohlalacaffeygelato",["Ref",41],"ola.click",["Ref",43],["Reactive",44],{"account_setup_steps":45,"active_subscriptions":46,"address_enabled":30,"address":48,"business_hours_settings":49,"city":74,"country":75,"created_at":80,"currency":81,"current_subscriptions":89,"current_value":94,"domain_settings":74,"highest_plan":95,"highest_value":94,"id":96,"industry":74,"landing_contents":97,"language":14,"latitude":103,"logo_thumbnail_url":104,"logo_url":105,"longitude":106,"name":107,"order_limit_usage_count":84,"place_id":74,"public_url":108,"reseller_id":74,"timezone":109,"token":39,"whatsapp":74},{"add_your_team":30,"create_your_account":9,"set_up_your_address":9,"enable_stock_control":30,"create_a_cash_register":30,"enable_loyalty_program":30,"link_google_my_business":30,"mark_a_dish_as_prepared":30,"share_your_digital_menu":30,"create_a_discount_coupon":30,"configure_your_service_types":9,"activate_your_whatsapp_chatbot":30,"configure_your_payment_methods":30,"place_a_test_order_with_the_pdv":30,"create_or_edit_your_first_product":9,"configure_hours_and_general_information":9,"place_a_test_order_with_your_digital_menu":30},[47],"onboarding","Poblado Campestre, Cali, Candelaria, Valle del Cauca, Colombia",{"sunday":50,"monday":55,"tuesday":58,"wednesday":62,"thursday":65,"friday":68,"saturday":71},{"hours":51,"is_active":9},[52],{"open":53,"close":54},"16:00","22:00",{"hours":56,"is_active":9},[57],{"open":53,"close":54},{"hours":59,"is_active":9},[60],{"open":53,"close":61},"23:00",{"hours":63,"is_active":9},[64],{"open":53,"close":61},{"hours":66,"is_active":9},[67],{"open":53,"close":61},{"hours":69,"is_active":9},[70],{"open":53,"close":61},{"hours":72,"is_active":9},[73],{"open":53,"close":61},null,{"name":76,"country_code":77,"country_calling_code":78,"time_format":79},"Colombia","CO","57","12h","2026-11-25T20:17:47+00:00",{"code":82,"decimal_separator":83,"decimals":84,"position":85,"show_decimals":30,"symbol":86,"tax":87,"thousands_separator":88},"COP",",",0,"left","$","impuestos",".",[90],{"name":47,"monthly_orders_limit":91,"billing_source":92,"plan_type":93},400,"dlocal","MAIN","LEAD-PRODUCT","P0","3203a60b-efb7-4e60-a9ee-cc9648e7807f",[98],{"id":99,"name":100,"order":84,"status":9,"type":101,"value":102},"479d2cc0-e90d-11f1-804d-fdf7e692a320","Menu","menu_webapp_url","https:\u002F\u002Fohlalacaffeygelato.ola.click\u002Fproducts",3.40751437,"imagenes\u002Flogo%20oh%20la%20la%20%281%29.webp","imagenes\u002Flogo%20oh%20la%20la%20%281%29.webp",-76.45953566,"Oh la la Caffè e Gelato","https:\u002F\u002Fohlalacaffeygelato.ola.click","America\u002FBogota",["EmptyRef",111],"false",{"ecommerceSettings":113},["Ref",114],["Reactive",115],{"account_setup_steps":116,"analytics_settings":117,"checkout_type":118,"default_inbound_order_status":119,"delivery":120,"enable_repeat_last_order":9,"enable_suggested_products":9,"facebook_domain_validation":74,"gallery_settings":139,"google_settings":140,"layout_settings":143,"menu_pdf_settings":178,"onsite":187,"order_here_enabled":30,"report_settings":193,"social_networks_settings":201,"table":207,"takeaway":212},{"add_your_team":30,"create_your_account":9,"set_up_your_address":9,"enable_stock_control":30,"create_a_cash_register":30,"enable_loyalty_program":30,"link_google_my_business":30,"mark_a_dish_as_prepared":30,"share_your_digital_menu":30,"create_a_discount_coupon":30,"configure_your_service_types":9,"activate_your_whatsapp_chatbot":30,"configure_your_payment_methods":30,"place_a_test_order_with_the_pdv":30,"create_or_edit_your_first_product":9,"configure_hours_and_general_information":9,"place_a_test_order_with_your_digital_menu":30},{"facebook_pixel":74,"google_analytics":74,"google_tag_manager":74},"READONLY","PENDING",{"tip":121,"active":30,"prices":128,"average_time":74,"apply_payments":9,"disabled_until":74,"additional_input":74,"collect_client_info":9,"google_maps_validation":30,"minimum_amount_for_free":74,"minimum_amount_to_allow":74,"scheduled_orders_enabled":30,"additional_address_information":74,"service_fee_optional":30},{"type":122,"active":30,"comment":74,"options":123},"PERCENTAGE",[124,126],{"value":125,"is_default":30},5,{"value":127,"is_default":30},10,{"area":129,"type":131,"fixed":132,"distance":133,"districts":137,"ranges":138},{"areas":130,"enable_out_of_area":9},[],"BY_DRIVE_DISTANCE",{"price":84},{"price_per_km":134,"starting_price":135,"max_distance_km":136},1050,3650,4,[],[],{"title":74,"enabled":9},{"place_id":74,"ratings_count":74,"ratings_score":74,"display_ratings":30,"google_feed_enabled":30,"google_for_restaurant":141},{"location":74,"ai_enabled":30,"module_status":142,"export_menu_daily":30,"order_now_enabled":30,"show_score_in_menu":30,"google_feed_location":74,"show_reviews_in_menu":30},"DISCONNECTED",{"company":144,"landing":147,"product":169},{"banner":145},{"url":146,"path":74},"https:\u002F\u002Fassets.olaclick.app\u002F",{"body":148,"title":154,"footer":158,"header":161,"content":163,"buttons_icons":166},{"degraded_color":149,"background_type":152,"background_color":150,"background_image":153},{"degraded_1":150,"degraded_2":151},"#788568","#f3ebdd","gradient",{"desktop_url":74,"mobile_url":74,"thumbnail_desktop_url":28,"thumbnail_mobile_url":28},{"name":155,"font":156,"text_color":151,"summary":157},"Benvenuti da Caffè e Gelato","noto_serif","Un petit plaisir, une grande émotion. \nPoblado campestre, Valle del Cauca",{"app_download_color":159,"background_color":160,"download_app_enabled":30,"olaclick_promotion_enabled":30,"text_color":151},"#22D380","#49352b",{"color":162},"#FCFCFD",{"font":164,"text_color":165},"poppins","#0A131F",{"button_color":167,"text_color":151,"form":168,"form_color":74},"#49352B","filled_semi_rounded",{"body":170,"content":171,"font_color":173,"buttons_icons":174,"primary_color":175,"secondary_color":176,"background_color":177},{"background_color":150},{"font":156,"text_color":151,"discounts_color":172},"#c3a36b","#000000",{"background_color":160,"text_color":172},"#F51414","#FF8D08","#FFFFFF",{"colors":179,"page_format":183,"header":185,"products":186},{"background":180,"font":181,"main":182},"#F1F2F4","#121417","#BA35E8",{"type":184},"A4",{"business_address":9,"business_name":9,"business_qr":9,"cover_page":9,"logo":9,"welcome_page_link":9},{"description":9,"image":9,"show_invisibles":30,"variants":9},{"service_fee_optional":30,"active":9,"additional_input":74,"apply_payments":9,"collect_client_info":30,"disabled_until":74,"onsite_qr_mode":188,"onsite_qr_ordering":30,"scheduled_orders_enabled":30,"tip":189},"READ_ONLY",{"active":30,"comment":74,"options":190,"type":122},[191,192],{"is_default":30,"value":125},{"is_default":30,"value":127},{"scheduled_report":194,"scheduled_report_enabled":30},{"report_type":195,"phone_numbers":197,"report_emails":198,"send_days_utc":199,"send_hour_utc":28,"send_days_local":200,"send_hour_local":28},[196],"DAILY",[],[],[],[],{"facebook":202,"instagram":203,"tiktok":205,"tripadvisor":206},{"url":28},{"url":204},"https:\u002F\u002Fwww.instagram.com\u002Fohlala.caffe?gwpx=YzFhbXE0bXV3eXV1",{"url":28},{"url":28},{"active":30,"tip":208},{"active":30,"comment":74,"options":209,"type":122},[210,211],{"is_default":30,"value":125},{"is_default":30,"value":127},{"active":9,"additional_input":74,"apply_payments":9,"collect_client_info":9,"disabled_until":74,"scheduled_orders_enabled":30,"tip":213,"service_fee_optional":30},{"active":30,"comment":74,"options":214,"type":122},[215,216],{"is_default":30,"value":125},{"is_default":30,"value":127},{"currentDate":218,"attentionHours":220},["Ref",219],["Date","2026-12-10T01:50:42.297Z"],["Ref",221],["Reactive",49],{"loyaltySettings":223},["Ref",224],["Reactive",225],{"loyalty_program":226},{"active":9,"rules_credit":227,"rewards":229},[228],{"threshold_purchase":127,"earned_points_per_purchase":127},[230],{"value":127,"terms_and_conditions":231,"type":122,"required_points":232,"code":233},"Los puntos de fidelidad se otorgan a los clientes que hacen pedidos que llegan a ser finalizados\n\nPara ahorrar y acumular puntos, los clientes deben utilizar siempre el mismo número de teléfono para realizar el pedido\n\nEl establecimiento se reserva el derecho de añadir o liquidar puntos, cancelar o editar el programa\n\nEl establecimiento se reserva el derecho de editar o cambiar el numero de puntos para obtener la recompensa aun que el programa esté activo.\n\nEl establecimiento no será responsable del uso fraudulento de los puntos de los clientes",100,"01M8A5PYW1GJH92N1VSWPV45G4",{"paymentMethods":235,"flatPaymentMethods":237,"isFlatPaymentMethodsLoaded":252,"selectedPaymentMethodId":253,"selectedCardOption":254,"payOnline":255,"paymentMethodsError":256,"isLoadingPaymentMethods":257},["EmptyRef",236],"null",["Ref",238],["Reactive",239],[240,243,246,249],{"id":241,"payment_method_id":241,"code":242,"provider_id":74,"provider_code":74,"payment_code":74,"description":74,"payment_method_fee":74,"logo_name":74,"logo_url":74,"checkout_type":74,"delivery":9,"onsite":9,"takeaway":9},"2a689983-36b6-436e-8abb-7b2f197fd0a3","cash",{"id":244,"payment_method_id":244,"code":245,"provider_id":74,"provider_code":74,"payment_code":74,"description":74,"payment_method_fee":74,"logo_name":74,"logo_url":74,"checkout_type":74,"delivery":9,"onsite":9,"takeaway":9},"ef885d90-c79e-11eb-8ab5-5d64238339db","nequi",{"id":247,"payment_method_id":247,"code":248,"provider_id":74,"provider_code":74,"payment_code":74,"description":74,"payment_method_fee":74,"logo_name":74,"logo_url":74,"checkout_type":74,"delivery":9,"onsite":9,"takeaway":9},"7cbab49b-d4c4-4eef-ad28-d2f221eb4dff","card",{"id":250,"payment_method_id":250,"code":251,"provider_id":74,"provider_code":74,"payment_code":74,"description":74,"payment_method_fee":74,"logo_name":74,"logo_url":74,"checkout_type":74,"delivery":9,"onsite":9,"takeaway":9},"c31f42e6-86e7-4dee-ae62-40fb523d99a9","transfer",["Ref",9],["EmptyRef",236],["EmptyRef",236],["EmptyRef",111],["EmptyRef",111],["EmptyRef",111],{"isNewCheckoutForAllEnabled":259,"isReorderModuleEnabled":260},["Ref",9],["Ref",9],{"appIsPreview":262,"appIsReadonly":263,"utmSource":264,"utmCampaign":265,"orderSource":266},["EmptyRef",111],["Ref",9],["EmptyRef",236],["EmptyRef",236],["EmptyRef",236],{"qr":268,"requestedQrId":269,"loadStatus":270},["EmptyRef",236],["EmptyRef",236],["Ref",271],"idle",{"PWAInstallPrompt":273,"PWADisplayMode":274},["EmptyRef",236],["Ref",275],"browser",{},{"status":278,"orders":279,"catalog":281},["Ref",271],["ShallowRef",280],[],["ShallowRef",282],[],{"productsCategoriesLoaded":284,"originalProductsCategories":285,"productsCategories":287,"loadingProductsCategories":289,"loadErrorProductsCategories":290,"activeCategoryId":291,"isJumpingToCategory":293,"showProductsSearchInput":294,"productsSearch":295,"searchCategorySlug":296,"product":297,"visibleProductCategoryCount":298},["EmptyRef",111],["ShallowRef",286],[],["ShallowRef",288],[],["Ref",9],["EmptyRef",111],["EmptyRef",292],"\"\"",["EmptyRef",111],["EmptyRef",111],["EmptyRef",292],["EmptyRef",236],["EmptyRef",236],["Ref",299],2,{},{}]</script>
-<style id="ohl-modal-css">
-.ohl-bg{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.ohl-bg.on{display:flex;animation:ohlf .2s ease}
-.ohl-card{position:relative;background:#fff;width:100%;max-width:400px;max-height:88vh;overflow:auto;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:ohlu .25s ease;font-family:Poppins,system-ui,sans-serif;color:#1b1b1b}
-.ohl-menu .ohl-card{max-width:560px;height:90vh}
-.ohl-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.25);font-size:20px;line-height:1;cursor:pointer;z-index:2;color:#222}
-.ohl-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f3f3f3}
-.ohl-b{padding:18px 20px 22px}
-.ohl-t{margin:0 0 6px;font-size:20px;font-weight:600;padding-right:36px}
-.ohl-d{margin:0 0 14px;font-size:14px;line-height:1.45;color:#5a5a5a}
-.ohl-p{font-size:20px;font-weight:700;color:var(--olaclick-color,#006EFF)}
-.ohl-g{margin-top:16px;border-top:1px solid #eee;padding-top:12px}
-.ohl-gt{font-size:14px;font-weight:600;margin-bottom:6px}
-.ohl-gt small{margin-left:6px;font-weight:500;color:#888}
-.ohl-op{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;border-bottom:1px solid #f1f1f1}
-.ohl-op:last-child{border:0}.ohl-op span:last-child{font-weight:600;white-space:nowrap}
-.ohl-mh{position:sticky;top:0;background:#fff;z-index:1;padding:16px 56px 12px 20px;font-size:20px;font-weight:700;border-bottom:1px solid #eee}
-.ohl-ct{padding:16px 20px 4px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#777}
-.ohl-row{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;padding:12px 20px;text-decoration:none;color:inherit;cursor:pointer;border:0;border-bottom:1px solid #f1f1f1;background:#fff;text-align:left;font-family:inherit}
-.ohl-row:hover{background:#fafafa}.ohl-rt{font-size:15px;font-weight:600}
-.ohl-rd{font-size:12.5px;color:#666;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ohl-rp{font-size:14px;font-weight:700;color:var(--olaclick-color,#006EFF)}
-.ohl-row img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}
-@keyframes ohlf{from{opacity:0}to{opacity:1}}@keyframes ohlu{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-</style>
-<style id="ohl-index-theme">
-body {
-    font-family: "Montserrat", Poppins, sans-serif !important;
-}
+  </dialog>
 
-.landing-header-sticky {
-    border-bottom: 1px solid #C6A15B66;
-}
+  <script>
+    /* Horarios y estado "Abierto / Cerrado" ---------------------------------
+       Para cambiar los horarios, edita SCHEDULE (índice 0 = domingo). */
+    (() => {
+      "use strict";
 
-.attention-hours-button__index-page {
-    border: 1px solid #C6A15B;
-    border-radius: 999px;
-    background-color: #F4EEE3 !important;
-    color: #354A43 !important;
-}
+      const TIMEZONE = "America/Bogota";
+      const SCHEDULE = [
+        ["Domingo", "16:00", "22:00"],
+        ["Lunes", "16:00", "22:00"],
+        ["Martes", "16:00", "23:00"],
+        ["Miércoles", "16:00", "23:00"],
+        ["Jueves", "16:00", "23:00"],
+        ["Viernes", "16:00", "23:00"],
+        ["Sábado", "16:00", "23:00"],
+      ];
 
-.attention-hours-button__label--index-page {
-    color: #354A43;
-}
+      const $ = (id) => document.getElementById(id);
+      const toMinutes = (time) => { const [h, m] = time.split(":").map(Number); return h * 60 + m; };
+      const to12h = (time) => {
+        const [h, m] = time.split(":").map(Number);
+        return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "pm" : "am"}`;
+      };
 
-.image-logo-company[data-v-4a99c5f0] {
-    overflow: hidden;
-    border: 2px solid #C6A15B;
-    border-radius: 50% !important;
-    background: #354A43;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
-}
+      function nowInBogota() {
+        const parts = Object.fromEntries(
+          new Intl.DateTimeFormat("en-US", { timeZone: TIMEZONE, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+            .formatToParts(new Date()).map((p) => [p.type, p.value])
+        );
+        return {
+          day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday),
+          minutes: Number(parts.hour) * 60 + Number(parts.minute),
+        };
+      }
 
-.landing-title[data-v-4a99c5f0] {
-    color: #C6A15B;
-    font-family: "Cormorant Garamond", "Noto Serif", serif;
-    font-weight: 600;
-}
+      function updateOpenBadge() {
+        const { day, minutes } = nowInBogota();
+        const [, open, close] = SCHEDULE[day];
+        const isOpen = minutes >= toMinutes(open) && minutes < toMinutes(close);
+        $("open-label").textContent = isOpen ? "Abierto" : "Cerrado";
+        $("open-badge").classList.toggle("is-closed", !isOpen);
+      }
 
-.landing-description[data-v-4a99c5f0] {
-    color: #F4EEE3B3;
-    font-family: "Montserrat", Poppins, sans-serif;
-}
+      function openHours() {
+        const today = nowInBogota().day;
+        $("hours-list").innerHTML = '<h3 class="modal__heading">Horarios</h3>' + SCHEDULE.map(([name, open, close], i) =>
+          `<div class="modal__row${i === today ? " is-today" : ""}"><span>${name}</span><span>${to12h(open)} - ${to12h(close)}</span></div>`
+        ).join("");
+        modal.showModal();
+      }
 
-.landing-button[data-v-6e9359ee] {
-    border: 1px solid #D7B978;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
-    color: #354A43;
-}
+      const modal = $("hours-modal");
+      $("open-badge").addEventListener("click", openHours);
+      $("hours-link").addEventListener("click", openHours);
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
-.landing-button--filled_semi_rounded[data-v-6e9359ee]:hover {
-    background-color: #D7B978 !important;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, .24);
-}
-
-.gallery-images__title[data-v-279515cf] {
-    width: min(100% - 48px, 920px);
-    margin-right: auto;
-    margin-left: auto;
-    border-bottom: 1px solid #C6A15B80;
-}
-
-.gallery-images__photo {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: min(calc(100vw - 32px), 640px);
-    max-height: 70vh;
-    border-radius: 8px;
-    object-fit: contain;
-}
-
-.landing-footer[data-v-a4a7cd1b] {
-    border-top: 1px solid #C6A15B80;
-}
-
-.ohl-card {
-    background: #F4EEE3;
-    color: #354A43;
-}
-
-.ohl-x {
-    background: #354A43;
-    color: #F4EEE3;
-}
-
-.ohl-mh {
-    background: #F4EEE3;
-    border-bottom-color: #C6A15B80;
-    color: #354A43;
-    font-family: "Cormorant Garamond", "Noto Serif", serif;
-}
-
-.ohl-ct {
-    color: #354A43;
-}
-
-.ohl-row {
-    background: #F4EEE3;
-    border-bottom-color: #354A431F;
-    color: #354A43;
-}
-
-.ohl-row:hover {
-    background: #E4D2B9;
-}
-
-.ohl-d {
-    color: #354A43B3;
-}
-
-.ohl-p,
-.ohl-rp {
-    color: #A17A36;
-}
-
-.ohl-g {
-    border-top-color: #C6A15B80;
-}
-</style>
-<script id="ohl-modal-js">
-(function(){
-var C=["BEBIDAS CALIENTES", "CAFÉ FILTRADO DE ESPECIALIDAD", "BEBIDAS FRÍAS", "CAFÉ Y HELADO", "GELATO", "TORTAS", "POSTRES", "PANADERIA", "AGUA"],L=[{"k":"/bebidas-calientes/espresso","c":0,"n":"Espresso","d":"Bebida corta a base de una extracción concentrada de Café","p":"$ 6.000","i":"","o":[]},{"k":"/bebidas-calientes/macchiatto","c":0,"n":"Macchiatto","d":"Bebida a base de un espresso con crema de la leche texturizada.","p":"$ 7.000","i":"b992346a-0169-44e8-9b9b-246946ac4b2f","o":[]},{"k":"/bebidas-calientes/espresso-bombon","c":0,"n":"Espresso bombón","d":"Bebida corta a base de un espresso, más leche condensada y chantilly.","p":"$ 12.000","i":"b7453b7f-9882-4fc0-8b8a-32c5d966b9b1","o":[]},{"k":"/bebidas-calientes/irlandes","c":0,"n":"Irlandés","d":"Bebida corta a base de un espresso, más whisky y chantilly","p":"$ 15.000","i":"d8cb0247-301c-4ebe-94d8-6b9d53fd9b0e","o":[]},{"k":"/bebidas-calientes/americano","c":0,"n":"Americano","d":"Bebida a base de espresso, diluida en agua al gusto, para lograr una intensidad más suave","p":"$ 7.000","i":"4d28261f-8c17-4208-9ca6-6a609daa1706","o":[]},{"k":"/bebidas-calientes/carajillo","c":0,"n":"Carajillo","d":"Bebida a base de un americano más aguardiente o ron","p":"$ 13.000","i":"","o":[]},{"k":"/bebidas-calientes/latte","c":0,"n":"Latte","d":"Bebida a base de espresso más leche","p":"$ 10.000","i":"","o":[]},{"k":"/bebidas-calientes/latte-especial","c":0,"n":"Latte especial","d":"Click para ver opciones. Bebida a base de espresso, más leche y sirope a elección","p":"$ 13.500","i":"","o":[{"t":"Puedes elegir el sirope para el latte","r":1,"i":[["Sirope de caramelo"],["Sirope de vainilla"],["Sirope de macadamia"],["Sirope de amaretto"]]}]},{"k":"/bebidas-calientes/cappuccino","c":0,"n":"Cappuccino","d":"Bebida a base de espresso, más leche texturizada.","p":"$ 10.000","i":"9c528180-ba63-4613-807d-8d42449b6135","o":[{"t":"","r":1,"i":[["Tradicional","$ 10.000"],["Escarchado con Nutella y pistacho","$ 24.000"],["Escarchado con Nutella y almendra","$ 22.000"]]}]},{"k":"/bebidas-calientes/cappuccino-especial","c":0,"n":"Cappuccino especial","d":"Bebida a base de espresso, más leche texturizada, escarchado en Nutella y pistacho o almendra.","p":"$ 24.000","i":"f0bceeaa-3460-4b41-a26c-363c40534e18","o":[{"t":"","r":1,"i":[["Pistacho","$ 24.000"],["Almendra","$ 22.000"]]}]},{"k":"/bebidas-calientes/mocaccino","c":0,"n":"Mocaccino","d":"Bebida caliente que combina espresso, chocolate y leche texturizada.","p":"$ 12.500","i":"704203d0-fc20-4d2e-943e-f93566d891b7","o":[{"t":"","r":1,"i":[["Tradicional","$ 12.500"],["Escarchado con Nutella y pistacho","$ 27.000"],["Escarchado con Nutella y almendra","$ 24.000"]]}]},{"k":"/bebidas-calientes/mocaccino-especial","c":0,"n":"Mocaccino especial","d":"Bebida caliente que combina espresso, chocolate y leche texturizada, escarchado con Nutella y pistacho o almendra.","p":"$ 24.000","i":"","o":[{"t":"","r":1,"i":[["Almendra","$ 24.000"],["Pistacho","$ 27.000"]]}]},{"k":"/cafe-filtrado-de-especialidad/cafe-de-especialidad","c":1,"n":"Café de especialidad","d":"Métodos preparados al momento, taza a taza, para resaltar las notas naturales y el carácter de cada origen. Un café limpio, aromático y pensado para disfrutar sin prisa. Tipos de filtrado: V60, Chemex, prensa francesa, aprox 4 tazas","p":"$ 20.000","i":"ebefa10c-4c1b-4541-8b3f-07a2c6a2e8e9","o":[{"t":"","r":1,"i":[["Bourbon rosado, arabica","$ 20.000"],["Colombia amarillo","$ 20.000"],["Ombligon","$ 20.000"]]}]},{"k":"/bebidas-frias/iced-coffee","c":2,"n":"Iced coffee","d":"Bebida fría a base de espresso, servida sobre hielo.","p":"$ 7.500","i":"","o":[]},{"k":"/bebidas-frias/iced-latte","c":2,"n":"Iced latte","d":"Bebida fría a base de espresso, lecha fría y hielo.","p":"$ 10.500","i":"b8eea96b-cbfe-41f1-ac6e-d28b55143363","o":[]},{"k":"/bebidas-frias/nevado","c":2,"n":"Nevado","d":"Bebida fría cremosa que combina espresso, leche, hielo, coronada con crema chantilly.","p":"$ 15.000","i":"ebf43cbe-d051-4c44-82e5-22c50864c746","o":[]},{"k":"/bebidas-frias/malteada-de-cafe","c":2,"n":"Malteada de café","d":"","p":"$ 15.000","i":"5dc4c6e5-933f-466b-888e-9eb300763ba7","o":[]},{"k":"/bebidas-frias/limonada-de-cafe","c":2,"n":"Limonada de café","d":"Espresso frío servido sobre limonada fresca y abundante hielo. Una mezcla cítrica, ligera y con notas tostadas que sorprende desde el primer sorbo.","p":"$ 12.000","i":"","o":[]},{"k":"/bebidas-frias/orange-coffee","c":2,"n":"Orange coffee","d":"El equilibrio perfecto entre el dulzor cítrico del jugo de naranja fresco y las notas tostadas del café frío. Ligero, energizante y súper refrescante.","p":"$ 13.000","i":"","o":[]},{"k":"/cafe-y-helado/affogato-clasico","c":3,"n":"Affogato clásico","d":"Helado cremoso de vainilla tradicional bañado en un shot de espresso caliente de la casa, adornado con almendra","p":"$ 15.000","i":"","o":[]},{"k":"/cafe-y-helado/affogato-especial","c":3,"n":"Affogato especial","d":"Auténtico Gelato italiano, sabor a elección, (de temporada) bañado en un shot de espresso recién extraído, adornado con almendras.","p":"$ 20.000","i":"","o":[]},{"k":"/gelato/gelato","c":4,"n":"Gelato","d":"Helado de origen italiano caracterizado por su textura densa, cremosa y su sabor intenso. Pregunta por nuestros sabores disponibles.","p":"$ 8.000","i":"","o":[]},{"k":"/tortas/red-velvet","c":5,"n":"Red velvet","d":"Delicado bizcocho de cacao y textura aterciopelada en tono carmesí, con una suave capa de frosting de queso artesanal.","p":"$ 12.000","i":"","o":[]},{"k":"/tortas/torta-de-zanahoria-y-nuez-de-nogal","c":5,"n":"Torta de zanahoria y nuez de nogal","d":"Porción de torta artesanal elaborada con zanahoria fresca rallada, un toque cálido de canela y trozos crujientes de nuez de nogal.","p":"$ 12.000","i":"","o":[]},{"k":"/tortas/torta-de-naranja","c":5,"n":"Torta de naranja","d":"Porción de torta casera de naranja y semillas de amapola, suave y aromática, con un toque cítrico fresco y el sutil crujir de las semillas.","p":"$ 12.000","i":"","o":[]},{"k":"/tortas/tres-leches-artesanal","c":5,"n":"Tres leches artesanal","d":"Bizcochuelo suave y aireado bañado en nuestra mezcla de tres leches (leche condensada, leche evaporada y crema de leche), cubierta de chantilly y trozos chocolate amargo","p":"$ 12.000","i":"","o":[]},{"k":"/tortas/rollos-de-canela-artesanal","c":5,"n":"Rollos de canela artesanal","d":"Suave masa artesanal horneada al día con relleno de canela y azúcar morena, cubierto con un glaseado cremoso de queso crema.","p":"$ 11.000","i":"","o":[]},{"k":"/tortas/torta-vasca-clasica","c":5,"n":"Torta vasca clásica","d":"Cremosa torta de queso al horno con corteza caramelizada y centro suave y fundente.","p":"$ 15.000","i":"","o":[]},{"k":"/postres/pie-de-limon","c":6,"n":"Pie de limón","d":"Elaborado sobre una base crujiente de galleta, con un relleno suave y cítrico de limón y un merengue ligero que equilibra cada bocado.","p":"$ 15.000","i":"","o":[]},{"k":"/postres/tiramisu-de-cafe-y-ron","c":6,"n":"Tiramisú de café y ron","d":"Clásico postre italiano cremoso con mascarpone, café espresso y un toque cálido de ron, terminado con cacao amargo.","p":"$ 20.000","i":"","o":[]},{"k":"/panaderia/pan-de-masa-madre","c":7,"n":"Pan de masa madre","d":"Hecho a mano con masa madre activa y fermentación prolongada. Su proceso natural aporta un aroma profundo, un toque suave de acidez, corteza dorada y crujiente, y una miga suave que se conserva fresca por más tiempo.","p":"$ 20.000","i":"","o":[]},{"k":"/panaderia/sandwich-artesanal-de-jamon-de-cerdo","c":7,"n":"Sándwich artesanal de jamón de cerdo","d":"Crujiente pan de masa madre horneado con jamón de cerdo, queso mozzarella derretido, tomate, rúgula fresca, salsa de la casa y reducción de balsámico.","p":"$ 22.000","i":"","o":[]},{"k":"/panaderia/galletas-new-york","c":7,"n":"Galletas New York","d":"Elige entre clásica con chips de chocolate o red velvet con chips de chocolate blanco","p":"$ 9.000","i":"","o":[{"t":"","r":1,"i":[["Clásica con chips de chocolate"],["Red velvet con chips de chocolate blanco"]]}]},{"k":"/agua/botella-de-agua","c":8,"n":"Botella de agua","d":"","p":"$ 3.000","i":"","o":[]}],M={},IM='https://assets.olaclick.app/companies/products/images/800/';
-L.forEach(function(p){M[p.k]=p});
-function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function mk(cls){var d=document.createElement('div');d.className='ohl-bg '+(cls||'');document.body.appendChild(d);return d}
-var pm=null,mm=null;
-function shut(el){if(el){el.classList.remove('on')}if(!document.querySelector('.ohl-bg.on'))document.documentElement.style.overflow=''}
-function openP(k){var p=M[k];if(!p)return;if(mm)shut(mm);if(!pm){pm=mk('ohl-prod');pm.addEventListener('click',function(e){if(e.target===pm||e.target.closest('.ohl-x'))shut(pm)})}
-var h='<div class="ohl-card" role="dialog" aria-modal="true" aria-label="'+E(p.n)+'"><button class="ohl-x" aria-label="Cerrar">&times;</button>';
-if(p.i)h+='<img class="ohl-img" src="'+IM+p.i+'.jpeg" alt="'+E(p.n)+'">';
-h+='<div class="ohl-b"><h3 class="ohl-t">'+E(p.n)+'</h3>'+(p.d?'<p class="ohl-d">'+E(p.d)+'</p>':'')+'<div class="ohl-p">'+E(p.p)+'</div>';
-p.o.forEach(function(g){h+='<div class="ohl-g"><div class="ohl-gt">'+E(g.t||'Selecciona una opción')+(g.r?'<small>Obligatorio</small>':'')+'</div>';
-g.i.forEach(function(x){h+='<div class="ohl-op"><span>'+E(x[0])+'</span><span>'+(x[1]?E(x[1]):'')+'</span></div>'});h+='</div>'});
-pm.innerHTML=h+'</div></div>';pm.classList.add('on');document.documentElement.style.overflow='hidden';pm.firstChild.scrollTop=0}
-function openMenu(){if(!mm){mm=mk('ohl-menu');var h='<div class="ohl-card"><div class="ohl-mh">Menú</div><button class="ohl-x" aria-label="Cerrar">&times;</button>';
-C.forEach(function(c,ci){h+='<div class="ohl-ct">'+E(c)+'</div>';L.forEach(function(p){if(p.c!==ci)return;
-h+='<button type="button" class="ohl-row" data-k="'+E(p.k)+'"><div><div class="ohl-rt">'+E(p.n)+'</div>'+(p.d?'<div class="ohl-rd">'+E(p.d)+'</div>':'')+'<div class="ohl-rp">'+E(p.p)+'</div></div>'+(p.i?'<img loading="lazy" src="'+IM+p.i+'.jpeg" alt="'+E(p.n)+'">':'')+'</button>'})});
-mm.innerHTML=h+'</div>';mm.addEventListener('click',function(e){if(e.target===mm||e.target.closest('.ohl-x'))shut(mm)})}
-mm.classList.add('on');document.documentElement.style.overflow='hidden'}
-document.addEventListener('click',function(e){
-var a=e.target.closest&&e.target.closest('a.product-card,.ohl-row');
-if(a){var k=a.getAttribute('data-k')||(a.getAttribute('href')||'').split('?')[0];if(M[k]){e.preventDefault();e.stopPropagation();openP(k);return}}
-var b=e.target.closest&&e.target.closest('a.landing-button[href*="/products"]');
-if(b){e.preventDefault();e.stopPropagation();openMenu()}},true);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(pm&&pm.classList.contains('on'))shut(pm);else if(mm&&mm.classList.contains('on'))shut(mm)}});
-})();
-</script>
+      updateOpenBadge();
+      setInterval(updateOpenBadge, 60000);
+    })();
+  </script>
 </body>
-
 </html>
