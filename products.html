@@ -163,16 +163,138 @@
       cursor: pointer;
       transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
     }
-    .product-card:hover, .product-card:focus-visible {
+    .product-card:hover, .product-card:focus-within {
       border-color: var(--gold);
       box-shadow: 0 18px 34px rgba(53, 74, 67, .26), 0 6px 12px rgba(53, 74, 67, .16);
       transform: translateY(-3px);
     }
-    .product-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .product-card__details {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .product-card__details:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .product-card__body { flex: 1; min-width: 0; padding: 14px 16px 16px; }
     .product-card__title { font: 700 17px/1.3 var(--font-title); }
     .product-card__description { margin-top: 6px; color: #3B2A23B3; font-size: 13px; line-height: 1.45; }
-    .product-card__price { margin-top: 10px; font-size: 17px; font-weight: 700; }
+    .product-card__price {
+      margin-top: 10px;
+      color: var(--bg);
+      font: 700 18px/1.3 var(--font-title);
+      letter-spacing: .01em;
+    }
+    .product-card__choice {
+      display: block;
+      margin-top: 14px;
+      padding: 11px 12px 12px;
+      border: 1px solid rgba(53, 74, 67, .14);
+      border-radius: 12px;
+      background: rgba(244, 238, 227, .55);
+    }
+    .product-card__choice-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+      color: var(--bg);
+      font: 600 13px/1.3 var(--font-title);
+    }
+    .product-card__choice-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .product-card__choice-dropdown { min-width: 0; }
+    .product-card__choice-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid rgba(198, 161, 91, .55);
+      border-radius: 9px;
+      background: linear-gradient(135deg, #fffdfa, #F4EEE3);
+      color: var(--card-text);
+      font: 500 12px/1.4 var(--font-body);
+      text-align: left;
+      cursor: pointer;
+      list-style: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .product-card__choice-trigger::-webkit-details-marker { display: none; }
+    .product-card__choice-trigger:hover,
+    .product-card__choice-dropdown[open] .product-card__choice-trigger { border-color: var(--gold); }
+    .product-card__choice-trigger:focus-visible {
+      border-color: var(--gold);
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(198, 161, 91, .2);
+    }
+    .product-card__choice-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .product-card__choice-chevron {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-right: 1.5px solid var(--bg);
+      border-bottom: 1.5px solid var(--bg);
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform .2s ease;
+    }
+    .product-card__choice-dropdown[open] .product-card__choice-chevron { transform: translateY(2px) rotate(225deg); }
+    .product-card__choice-menu {
+      display: grid;
+      max-height: 176px;
+      gap: 4px;
+      overflow-y: auto;
+      margin-top: 7px;
+      padding: 6px;
+      border: 1px solid rgba(198, 161, 91, .36);
+      border-radius: 11px;
+      background: linear-gradient(145deg, #F8F3E9, #E9D8BC);
+      box-shadow: 0 8px 18px rgba(53, 74, 67, .14);
+      overscroll-behavior: contain;
+    }
+    .product-card__choice-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 9px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--card-text);
+      font: 500 12px/1.4 var(--font-body);
+      text-align: left;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .product-card__choice-option:hover,
+    .product-card__choice-option:focus-visible {
+      border-color: rgba(198, 161, 91, .55);
+      background: #fffdfa;
+      outline: 0;
+    }
+    .product-card__choice-option[aria-pressed="true"] {
+      border-color: var(--bg);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .product-card__choice-option-price { flex: 0 0 auto; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) {
+      .product-card__choice-trigger,
+      .product-card__choice-chevron,
+      .product-card__choice-option { transition: none; }
+    }
     .product-card__media {
       position: relative;
       width: 100%;
@@ -282,6 +404,7 @@
     }
     .modal__option:last-child { border: 0; }
     .modal__option span:last-child { font-weight: 600; white-space: nowrap; }
+    .modal__option.is-selected { color: var(--bg); font-weight: 700; }
 
     @keyframes fade-in { from { opacity: 0; } }
     @keyframes slide-up { from { opacity: 0; transform: translateY(14px) scale(.97); } }
@@ -401,11 +524,18 @@
         { id: "affogato-clasico", name: "Affogato clásico", price: 15000, images: ["imagenes/affogato clasico 1.webp", "imagenes/affogato calasico 2.webp"],
           description: "Helado cremoso de vainilla tradicional bañado en un shot de espresso caliente de la casa, adornado con almendra" },
         { id: "affogato-especial", name: "Affogato especial", price: 20000, images: ["imagenes/affogato especial.webp", "imagenes/affogato especial 2.webp"],
-          description: "Auténtico Gelato italiano, sabor a elección, (de temporada) bañado en un shot de espresso recién extraído, adornado con almendras." },
+          description: "Auténtico Gelato italiano, sabor a elección, (de temporada) bañado en un shot de espresso recién extraído, adornado con almendras.",
+          options: [{ title: "Elige un sabor", items: [
+            ["Amarena: nata con cereza negra", 20000], ["Vainilla artesanal", 20000],
+            ["Chocolate al 70%", 20000], ["Maracumango", 20000], ["Ron con pasas artesanal", 20000]] }] },
       ] },
       { id: "gelato", name: "GELATO", products: [
         { id: "gelato", name: "Gelato", price: 8000, images: ["imagenes/gelato1.webp", "imagenes/gelato 2.webp", "imagenes/gelato 3.webp"],
-          description: "Helado de origen italiano caracterizado por su textura densa, cremosa y su sabor intenso. Pregunta por nuestros sabores disponibles." },
+          description: "Helado de origen italiano caracterizado por su textura densa, cremosa y su sabor intenso. Pregunta por nuestros sabores disponibles.",
+          options: [{ title: "Elige un sabor", items: [
+            ["Vainilla", 8000], ["Amarena: cereza negra", 8000],
+            ["Paciugo: caramelo salado", 8000], ["Ron con pasas", 8000],
+            ["Maracumango, a base de agua", 8000]] }] },
       ] },
       { id: "tortas", name: "TORTAS", products: [
         { id: "red-velvet", name: "Red velvet", price: 12000, images: ["imagenes/red velvet.webp", "imagenes/red velvet 2.webp"],
@@ -458,6 +588,20 @@
       const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const products = new Map(window.MENU.flatMap((c) => c.products).map((p) => [p.id, p]));
+      const selectedOptions = new Map();
+
+      function selectedOptionIndex(product, groupIndex) {
+        const indexes = selectedOptions.get(product.id);
+        return indexes ? indexes[groupIndex] : undefined;
+      }
+
+      function selectedPrice(product) {
+        const pricedOption = (product.options || []).map((group, groupIndex) => {
+          const index = selectedOptionIndex(product, groupIndex);
+          return index === undefined ? null : group.items[index];
+        }).find((option) => option && Number.isFinite(option[1]));
+        return pricedOption ? pricedOption[1] : product.price;
+      }
 
       /* 2. Renderizado -------------------------------------------------------- */
       function renderGallery(images, name) {
@@ -473,12 +617,32 @@
         </div>`;
       }
 
+      const renderCardChoices = (p) => (p.options || []).map((group, groupIndex) => `
+        <div class="product-card__choice">
+          <span class="product-card__choice-label">${esc(group.title || "Elige una opción")}</span>
+          <details class="product-card__choice-dropdown">
+            <summary class="product-card__choice-trigger" aria-label="${esc(group.title || `Elige una opción para ${p.name}`)}">
+              <span class="product-card__choice-value">Selecciona...</span>
+              <span class="product-card__choice-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-card__choice-menu" role="group" aria-label="${esc(group.title || `Opciones para ${p.name}`)}">
+              ${group.items.map(([name, price], index) => `
+                <button type="button" class="product-card__choice-option" data-group-index="${groupIndex}"
+                  data-option-index="${index}" aria-pressed="false">
+                  <span>${esc(name)}</span>
+                  ${Number.isFinite(price) ? `<span class="product-card__choice-option-price">${money(price)}</span>` : ""}
+                </button>`).join("")}
+            </div>
+          </details>
+        </div>`).join("");
+
       const renderCard = (p) => `
-        <article class="product-card" role="button" tabindex="0" data-id="${esc(p.id)}"
-                 aria-label="Ver detalles de ${esc(p.name)}">
+        <article class="product-card" data-id="${esc(p.id)}">
           <div class="product-card__body">
-            <h3 class="product-card__title">${esc(p.name)}</h3>
+            <h3 class="product-card__title"><button type="button" class="product-card__details"
+              aria-label="Ver detalles de ${esc(p.name)}">${esc(p.name)}</button></h3>
             ${p.description ? `<p class="product-card__description">${esc(p.description)}</p>` : ""}
+            ${renderCardChoices(p)}
             <p class="product-card__price">${money(p.price)}</p>
           </div>
           <div class="product-card__media${p.images.length ? "" : " is-empty"}">${renderGallery(p.images, p.name)}</div>
@@ -529,11 +693,11 @@
       const modal = $("#product-modal");
       const modalContent = $("#modal-content");
 
-      const renderOptions = (groups = []) => groups.map((g) => `
+      const renderOptions = (p) => (p.options || []).map((g, groupIndex) => `
         <div class="modal__group">
           <div class="modal__group-title">${esc(g.title || "Selecciona una opción")}<small>Obligatorio</small></div>
-          ${g.items.map(([name, price]) =>
-            `<div class="modal__option"><span>${esc(name)}</span><span>${price ? money(price) : ""}</span></div>`).join("")}
+          ${g.items.map(([name, price], index) =>
+            `<div class="modal__option${selectedOptionIndex(p, groupIndex) === index ? " is-selected" : ""}"><span>${esc(name)}</span><span>${Number.isFinite(price) ? money(price) : ""}</span></div>`).join("")}
         </div>`).join("");
 
       function openProduct(id) {
@@ -544,22 +708,41 @@
           <div class="modal__body">
             <h3 class="modal__title" id="modal-title">${esc(p.name)}</h3>
             ${p.description ? `<p class="modal__description">${esc(p.description)}</p>` : ""}
-            <div class="modal__price">${money(p.price)}</div>
-            ${renderOptions(p.options)}
+            <div class="modal__price">${money(selectedPrice(p))}</div>
+            ${renderOptions(p)}
           </div>`;
         $(".modal__card", modal).scrollTop = 0;
         modal.showModal();
       }
 
       catalog.addEventListener("click", (e) => {
+        const optionButton = e.target.closest(".product-card__choice-option");
+        if (optionButton) {
+          e.preventDefault();
+          const card = optionButton.closest(".product-card");
+          const product = card && products.get(card.dataset.id);
+          const groupIndex = Number(optionButton.dataset.groupIndex);
+          const optionIndex = Number(optionButton.dataset.optionIndex);
+          const group = product && product.options && product.options[groupIndex];
+          const option = group && group.items[optionIndex];
+          if (!product || !option || !Number.isInteger(groupIndex) || !Number.isInteger(optionIndex)) return;
+
+          const indexes = selectedOptions.get(product.id) || [];
+          indexes[groupIndex] = optionIndex;
+          selectedOptions.set(product.id, indexes);
+          const dropdown = optionButton.closest(".product-card__choice-dropdown");
+          dropdown.querySelector(".product-card__choice-value").textContent = option[0];
+          dropdown.querySelectorAll(".product-card__choice-option").forEach((button) => {
+            button.setAttribute("aria-pressed", String(button === optionButton));
+          });
+          $(".product-card__price", card).textContent = money(selectedPrice(product));
+          dropdown.open = false;
+          dropdown.querySelector("summary").focus();
+          return;
+        }
+        if (e.target.closest(".product-card__choice")) return;
         const card = e.target.closest(".product-card");
         if (card) openProduct(card.dataset.id);
-      });
-      catalog.addEventListener("keydown", (e) => {
-        if ((e.key === "Enter" || e.key === " ") && e.target.matches(".product-card")) {
-          e.preventDefault();
-          openProduct(e.target.dataset.id);
-        }
       });
       // Clic fuera de la tarjeta cierra el modal (Esc y la X ya lo cierran de forma nativa)
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
