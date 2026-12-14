@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso administrativo - Oh la la</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: #354A43; color: #3B2A23; font-family: Montserrat, Arial, sans-serif; }
+    .login { width: min(100%, 380px); padding: 28px; border-radius: 20px; background: #F4EEE3; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+    h1 { margin: 0 0 20px; color: #354A43; font-family: Georgia, serif; text-align: center; }
+    label { display: grid; gap: 7px; margin-bottom: 14px; font-size: 14px; font-weight: 700; }
+    input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #cdbb9a; border-radius: 10px; background: #fff; color: #3B2A23; font: inherit; }
+    input:focus { outline: 2px solid #C6A15B; outline-offset: 2px; }
+    button { width: 100%; min-height: 46px; border: 0; border-radius: 10px; background: #C6A15B; color: #2B1E17; font: 700 15px/1 Montserrat, Arial, sans-serif; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .error { min-height: 21px; margin: 12px 0 0; color: #8f2f22; font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <form class="login" id="login-form">
+    <h1>Acceso administrativo</h1>
+    <label>Usuario<input id="user" name="user" autocomplete="username" required></label>
+    <label>Contraseña<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+    <button id="submit" type="submit">Ingresar</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <script>
+    const form = document.getElementById("login-form");
+    const error = document.getElementById("error");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submit = document.getElementById("submit");
+      submit.disabled = true;
+      error.textContent = "";
+      try {
+        const response = await fetch("/admin/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user: document.getElementById("user").value,
+            password: document.getElementById("password").value
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "No se pudo ingresar.");
+        const params = new URLSearchParams(location.search);
+        location.assign(params.get("next") || "/admin/");
+      } catch (err) {
+        error.textContent = err.message;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
