@@ -9,6 +9,10 @@ export async function onRequest(context) {
   if (!isAdminPage && !isAdminApi) return context.next();
   if (isLogin) return context.next();
 
+  const accessUser = context.request.headers.get("Cf-Access-Authenticated-User-Email");
+  const accessJwt = context.request.headers.get("Cf-Access-Jwt-Assertion");
+  if (accessUser || accessJwt) return context.next();
+
   const secret = context.env.ADMIN_SESSION_SECRET;
   if (!secret) return new Response("La autenticación administrativa no está configurada.", { status: 503 });
 
