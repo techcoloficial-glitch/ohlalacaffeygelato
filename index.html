@@ -80,6 +80,20 @@
     }
     .site-header__logo { flex: none; width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
     .site-header__actions { display: flex; flex: auto; flex-direction: column; justify-content: center; align-items: flex-end; gap: 4px; }
+    .edit-carta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      padding: 0;
+      border: 1px solid #C6A15B66;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--gold-light);
+    }
+    .edit-carta-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     .open-badge {
       display: flex;
@@ -277,6 +291,9 @@
           </span>
         </button>
       </div>
+      <button class="edit-carta-btn" id="edit-carta-btn" type="button" aria-label="Acceso administrativo para editar la carta" title="Administración">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/></svg>
+      </button>
     </header>
 
     <main class="landing">
@@ -386,6 +403,25 @@
       $("open-badge").addEventListener("click", openHours);
       $("hours-link").addEventListener("click", openHours);
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+
+      const editButton = $("edit-carta-btn");
+      let editClicks = 0;
+      let editClickTimer;
+      editButton.addEventListener("click", () => {
+        editClicks += 1;
+        clearTimeout(editClickTimer);
+        editClickTimer = setTimeout(() => { editClicks = 0; }, 1500);
+
+        if (editClicks === 1) {
+          window.alert("Acceso administrativo. Presiona el lápiz una vez más.");
+        } else if (editClicks === 2) {
+          window.alert("Advertencia: la próxima pulsación abrirá el editor administrativo.");
+        } else {
+          editClicks = 0;
+          clearTimeout(editClickTimer);
+          window.location.href = "/admin/";
+        }
+      });
 
       updateOpenBadge();
       setInterval(updateOpenBadge, 60000);

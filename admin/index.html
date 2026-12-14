@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oh la la Caffè e Gelato - Menú</title>
+  <meta name="description" content="Disfruta del sabor único de Oh la la Caffè e Gelato. Explora nuestro menú digital.">
+  <meta property="og:title" content="Oh la la Caffè e Gelato - Menú digital">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="imagenes/logo oh la la (1).webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <style>
+    /* ==========================================================================
+       Oh la la Caffè e Gelato — estilos
+       1. Variables   2. Base   3. Header y hero   4. Navegación de categorías
+       5. Catálogo y tarjetas   6. Galería   7. Modal   8. Responsive
+       9. Etiquetas de estado   10. Editor de la carta
+       ========================================================================== */
+
+    /* 1. Variables ------------------------------------------------------------ */
+    :root {
+      --bg: #354A43;
+      --text: #F4EEE3;
+      --gold: #C6A15B;
+      --card-bg: #E4D2B9;
+      --card-text: #3B2A23;
+      --font-body: Poppins, sans-serif;
+      --font-title: "Noto Serif", serif;
+      --hero-height: clamp(300px, 56vw, 460px);
+      --hero-fade: 0;
+    }
+
+    /* 2. Base ----------------------------------------------------------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; overscroll-behavior-y: none; }
+    html { -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+    html:has(dialog[open]) { overflow: hidden; }
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.5 var(--font-body);
+      touch-action: manipulation;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    .page { display: flex; flex-direction: column; width: 100%; max-width: 1096px; margin: 0 auto; }
+
+    /* 3. Header y hero -------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: calc(var(--hero-height) * -1); /* el hero sale de pantalla y la barra queda fija */
+      z-index: 10;
+      background: var(--bg);
+    }
+    .hero {
+      position: relative;
+      height: var(--hero-height);
+      overflow: hidden;
+      border-radius: 0 0 28px 28px;
+      background: radial-gradient(ellipse at 50% 45%, #4B6056 0%, var(--bg) 72%);
+    }
+    .hero__logo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      object-fit: contain;
+      opacity: calc(1 - var(--hero-fade));
+      transform: translateY(calc(var(--hero-fade) * -36px)) scale(calc(1 - var(--hero-fade) * .3));
+      will-change: transform, opacity;
+    }
+
+    /* 4. Navegación de categorías --------------------------------------------- */
+    .category-nav { padding: 16px; }
+    .category-nav__list {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--bg);
+    }
+    .category-nav__list::-webkit-scrollbar { display: none; }
+    .category-nav__item {
+      position: relative;
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      white-space: nowrap;
+    }
+    .category-nav__item--menu { margin-left: 8px; border-right: 1px solid #F4EEE30A; }
+    .category-nav__item--category { margin-left: 12px; padding: 0 8px; }
+    .category-nav__item.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+    }
+    .category-nav__chip {
+      max-width: 20ch;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: none;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 20px;
+      text-overflow: ellipsis;
+    }
+    .is-active > .category-nav__chip { color: var(--gold); }
+    .category-nav__chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid #F4EEE366;
+      border-radius: 8px;
+      background: transparent;
+      color: #F4EEE3CC;
+    }
+
+    /* 5. Catálogo y tarjetas -------------------------------------------------- */
+    .catalog { padding: 0 16px 48px; }
+    .catalog__category { margin-bottom: 30px; scroll-margin-top: 76px; }
+    .catalog__heading {
+      padding-bottom: 10px;
+      border-bottom: 1px solid #C6A15B80;
+      font: 700 23px/1.25 var(--font-title);
+    }
+    .catalog__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+      gap: 14px;
+      padding-top: 18px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column-reverse;
+      height: 340px;
+      min-width: 0;
+      min-height: 340px;
+      overflow: hidden;
+      border: 1px solid #354A431F;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 18px rgba(53, 74, 67, .18), 0 2px 6px rgba(53, 74, 67, .12);
+      color: var(--card-text);
+      cursor: pointer;
+      transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .product-card:hover, .product-card:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 18px 34px rgba(53, 74, 67, .26), 0 6px 12px rgba(53, 74, 67, .16);
+      transform: translateY(-3px);
+    }
+    .product-card__details {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .product-card__details:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .product-card__body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      padding: 14px 16px 16px;
+    }
+    .product-card__title {
+      height: calc(2 * 1.3em);
+      min-height: calc(2 * 1.3em);
+      overflow: hidden;
+      font: 700 17px/1.3 var(--font-title);
+    }
+    .product-card__details {
+      display: -webkit-box;
+      width: 100%;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .product-card__description {
+      display: -webkit-box;
+      height: calc(2 * 1.45em);
+      min-height: calc(2 * 1.45em);
+      margin-top: 6px;
+      overflow: hidden;
+      color: #3B2A23B3;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .product-card__price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      color: var(--bg);
+      font: 700 18px/1.3 var(--font-title);
+      letter-spacing: .01em;
+    }
+    .product-card__options-hint {
+      flex: 0 0 auto;
+      padding: 3px 7px;
+      border: 1px solid rgba(198, 161, 91, .55);
+      border-radius: 999px;
+      background: rgba(198, 161, 91, .12);
+      color: var(--bg);
+      font: 500 10px/1.2 var(--font-body);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .product-card__media {
+      position: relative;
+      flex: 0 0 180px;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+    .product-card__media.is-empty::before { /* círculo decorativo cuando no hay foto */
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* 6. Galería (tarjeta y modal) -------------------------------------------- */
+    .gallery { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .gallery__img { display: block; flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; }
+    .gallery__track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-snap-stop: always;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      touch-action: pan-x pan-y;
+      cursor: grab;
+    }
+    .gallery__track::-webkit-scrollbar { display: none; }
+    .gallery__track:active { cursor: grabbing; }
+    .gallery__track .gallery__img { scroll-snap-align: start; scroll-snap-stop: always; }
+    .gallery__dots {
+      position: absolute;
+      inset: auto 0 8px;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .gallery__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .6); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+    .gallery__dot.is-active { background: #fff; }
+
+    /* 7. Modal de producto ---------------------------------------------------- */
+    .modal {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 16px;
+      border: 0;
+      background: transparent;
+    }
+    .modal[open] { display: flex; align-items: center; justify-content: center; animation: fade-in .2s ease; }
+    .modal::backdrop { background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .modal__card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      max-height: 88vh;
+      overflow: auto;
+      border-radius: 20px;
+      background: var(--card-bg);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+      color: #1b1b1b;
+      font-family: var(--font-body);
+      animation: slide-up .25s ease;
+    }
+    .modal__close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .95);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+      color: #222;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .modal__gallery { aspect-ratio: 1; background: #f3f3f3; }
+    .modal__body { padding: 18px 20px 22px; }
+    .modal__title { margin-bottom: 6px; padding-right: 36px; font-size: 20px; font-weight: 600; }
+    .modal__description { margin-bottom: 14px; color: #5a5a5a; font-size: 14px; line-height: 1.45; }
+    .modal__price { color: var(--bg); font-size: 20px; font-weight: 700; }
+    .modal__group { margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; }
+    .modal__group-title { margin-bottom: 8px; color: var(--bg); font: 600 15px/1.35 var(--font-title); }
+    .modal__group-title small { margin-left: 7px; color: #888; font: 500 11px/1.3 var(--font-body); }
+    .modal__choices { display: grid; gap: 7px; }
+    .modal__choice-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+    .modal__option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid #ded4c5;
+      border-radius: 10px;
+      background: #f8f3e9;
+      color: var(--card-text);
+      font: 500 13px/1.4 var(--font-body);
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .modal__option:hover { border-color: var(--gold); background: #fffdfa; }
+    .modal__choice-input:focus-visible + .modal__option { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .modal__choice-input:checked + .modal__option {
+      border-color: var(--bg);
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 3px 8px rgba(53, 74, 67, .16);
+    }
+    .modal__option-indicator {
+      position: relative;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      border: 1px solid #809087;
+      border-radius: 50%;
+    }
+    .modal__choice-input:checked + .modal__option .modal__option-indicator {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+    .modal__choice-input:checked + .modal__option .modal__option-indicator::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+    .modal__option-name { flex: 1; min-width: 0; }
+    .modal__option-price { font-weight: 600; white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) { .modal__option { transition: none; } }
+
+    @keyframes fade-in { from { opacity: 0; } }
+    @keyframes slide-up { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+    /* 8. Responsive ----------------------------------------------------------- */
+    @media (min-width: 600px) { .catalog__grid { gap: 18px; } }
+    @media (min-width: 769px) {
+      .catalog__grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); padding-top: 22px; }
+    }
+    @media (min-width: 960px) { .category-nav { padding-top: 36px; } }
+    @media (max-width: 1279px) { .category-nav__chip { text-overflow: ellipsis; } }
+    @media (max-width: 599px) {
+      .catalog__grid { grid-template-columns: 1fr; gap: 12px; }
+      .product-card { height: 128px; min-height: 128px; flex-direction: row; }
+      .product-card__body { padding: 8px 10px; }
+      .product-card__title { font-size: 15px; }
+      .product-card__description { margin-top: 4px; font-size: 12px; }
+      .product-card__price { padding-top: 4px; font-size: 15px; }
+      .product-card__media { flex: 0 0 112px; width: 112px; height: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__logo { transform: none; }
+      .product-card { transition: none; }
+      .product-card:hover, .product-card:focus-visible { transform: none; }
+      .modal[open], .modal__card { animation: none; }
+    }
+
+    /* 9. Etiquetas de estado en las tarjetas ---------------------------------- */
+    .product-card__badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+      color: var(--text);
+      font: 600 11px/1.2 var(--font-body);
+    }
+    .product-card.is-sold-out .gallery { opacity: .55; filter: grayscale(.6); }
+    .modal__soldout { margin-top: 6px; color: #8f2f22; font: 600 13px/1.3 var(--font-body); }
+    .catalog__empty { padding: 40px 0; color: #F4EEE3B3; text-align: center; }
+    @media (max-width: 599px) { .product-card__badge { top: 6px; left: 6px; padding: 3px 8px; font-size: 10px; } }
+
+    /* 10. Editor de la carta -------------------------------------------------- */
+    .ed {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1rem/1.5 var(--font-body);
+    }
+    .ed[open] { display: flex; flex-direction: column; animation: fade-in .2s ease; }
+    .ed::backdrop { background: var(--bg); }
+    .ed *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .ed__header { flex: none; border-bottom: 1px solid #F4EEE31F; background: var(--bg); }
+    .ed__bar, .ed__tabs, .ed__status-in, .ed__inner { width: 100%; max-width: 920px; margin-inline: auto; }
+    .ed__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 4px; }
+    .ed__title { font: 700 22px/1.2 var(--font-title); }
+    .ed__title:focus { outline: none; }
+    .ed__actions { display: flex; align-items: center; gap: 10px; }
+    .ed__status { margin-top: 8px; background: rgba(198, 161, 91, .16); font-size: 13px; }
+    .ed__status-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; }
+    .ed__tabs { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+    .ed__tabs::-webkit-scrollbar { display: none; }
+    .ed-tab {
+      position: relative;
+      flex: none;
+      height: 44px;
+      padding: 0 8px;
+      border: 0;
+      background: none;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .ed-tab.is-active { color: var(--gold); }
+    .ed-tab.is-active::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--gold); }
+
+    .ed__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .ed__inner { padding: 18px 16px 96px; }
+
+    /* Botones */
+    .ed-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid #F4EEE366;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font: 600 14px/1.2 var(--font-body);
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .ed-btn:hover { border-color: var(--gold); }
+    .ed-btn[disabled] { opacity: .45; cursor: not-allowed; }
+    .ed-btn--gold { border-color: var(--gold); background: var(--gold); color: #2B1E17; }
+    .ed-btn--gold:hover { background: #D3B273; }
+    .ed-btn--gold.is-idle { background: transparent; color: #F4EEE3B3; border-color: #F4EEE366; }
+    .ed-btn--small { min-height: 36px; padding: 0 12px; font-size: 13px; }
+    .ed-btn--wide { width: 100%; }
+    .ed-card .ed-btn { border-color: #354A4355; color: var(--bg); }
+    .ed-card .ed-btn:hover { border-color: var(--gold); background: #f4ebdb; }
+    .ed-card .ed-btn--danger { border-color: #c98a7c; color: #8f2f22; }
+    .ed-card .ed-btn--danger:hover { border-color: #8f2f22; background: #f3dcd5; }
+    .ed-btn--danger-solid, .ed-card .ed-btn--danger-solid { border-color: #8f2f22; background: #8f2f22; color: #fff; }
+    .ed-btn--danger-solid:hover, .ed-card .ed-btn--danger-solid:hover { background: #a63a2b; }
+    .ed-link { padding: 0; border: 0; background: none; color: var(--gold); font: 600 13px/1.4 var(--font-body); text-decoration: underline; text-underline-offset: 3px; }
+    .ed-iconbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid #F4EEE366;
+      border-radius: 10px;
+      background: transparent;
+      color: #F4EEE3CC;
+    }
+    .ed-iconbtn:hover { border-color: var(--gold); color: var(--text); }
+    .ed-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid #354A4333;
+      border-radius: 8px;
+      background: #f8f3e9;
+      color: var(--bg);
+    }
+    .ed-mini:hover { border-color: var(--gold); background: #fffdfa; }
+    .ed-mini[disabled] { opacity: .35; cursor: not-allowed; }
+    .ed-mini--danger { color: #8f2f22; }
+
+    /* Campos */
+    .ed-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid #cdbb9a;
+      border-radius: 10px;
+      background: #fbf7ee;
+      color: var(--card-text);
+      font: 500 14px/1.4 var(--font-body);
+    }
+    textarea.ed-input { min-height: 112px; resize: vertical; }
+    .ed-input::placeholder { color: #3B2A2380; }
+    .ed-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198, 161, 91, .35); }
+    .ed-input--caps { text-transform: uppercase; }
+    .ed-field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .ed-field > span { color: var(--bg); font: 600 13px/1.3 var(--font-body); }
+    .ed-field small { color: #3B2A23B3; font-size: 12px; }
+    .ed-two { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
+    select.ed-input { height: 42px; }
+    .ed-hint { margin-top: 8px; color: #3B2A23B3; font-size: 12.5px; line-height: 1.5; }
+    .ed-hint--light { color: #F4EEE3B3; margin: 0 0 14px; }
+    .ed-card code { padding: 1px 6px; border-radius: 6px; background: #f8f3e9; font-size: 12.5px; }
+
+    /* Lista de productos */
+    .ed-controls { display: grid; gap: 12px; margin-bottom: 8px; }
+    .ed-chips { display: flex; gap: 4px; margin: 0 -16px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+    .ed-chips::-webkit-scrollbar { display: none; }
+    .ed-chip { position: relative; flex: none; height: 36px; padding: 0 8px; border: 0; background: none; font-size: 14px; font-weight: 700; }
+    .ed-chip.is-active { color: var(--gold); }
+    .ed-chip.is-active::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--gold); }
+    .ed-find { display: flex; gap: 10px; }
+    .ed-search { position: relative; flex: 1; min-width: 0; }
+    .ed-search svg { position: absolute; top: 50%; left: 12px; color: #F4EEE3B3; transform: translateY(-50%); pointer-events: none; }
+    .ed-search .ed-input { padding-left: 40px; border-color: #F4EEE366; background: transparent; color: var(--text); }
+    .ed-search .ed-input::placeholder { color: #F4EEE399; }
+    .ed-find .ed-btn--gold { flex: none; }
+
+    .ed-group { margin-top: 22px; }
+    .ed-group__title { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #C6A15B80; font: 700 20px/1.25 var(--font-title); }
+    .ed-group__title small { color: #F4EEE399; font: 500 13px/1 var(--font-body); }
+    .ed-list { display: grid; gap: 12px; padding-top: 14px; }
+    .ed-empty { padding: 14px 0; color: #F4EEE3B3; font-size: 14px; }
+    .ed-row {
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      border: 1px solid #354A431F;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 18px rgba(53, 74, 67, .18), 0 2px 6px rgba(53, 74, 67, .12);
+      color: var(--card-text);
+      transition: border-color .2s ease;
+    }
+    .ed-row:hover { border-color: var(--gold); }
+    .ed-row__main {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 10px 8px 10px 10px;
+      border: 0;
+      background: none;
+      color: inherit;
+      text-align: left;
+    }
+    .ed-row__main:focus-visible { outline-offset: -3px; border-radius: 14px; }
+    .ed-row__info { display: block; flex: 1; min-width: 0; }
+    .ed-row__name { display: block; overflow: hidden; font: 700 16px/1.3 var(--font-title); text-overflow: ellipsis; white-space: nowrap; }
+    .ed-row__price { display: block; color: var(--bg); font: 600 14px/1.5 var(--font-title); }
+    .ed-row.is-hidden .ed-thumb, .ed-row.is-hidden .ed-row__name { opacity: .5; }
+    .ed-row__tools { display: grid; grid-template-columns: repeat(2, 32px); gap: 4px; align-content: center; padding: 8px 10px 8px 0; }
+    .ed-thumb { position: relative; flex: 0 0 64px; width: 64px; height: 64px; overflow: hidden; border-radius: 12px; background: #d6c3a5; }
+    .ed-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ed-thumb.is-empty::before, .ed-thumb.is-broken::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .ed-thumb.is-broken img { display: none; }
+    .ed-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .ed-badge { padding: 2px 8px; border: 1px solid rgba(198, 161, 91, .55); border-radius: 999px; background: rgba(198, 161, 91, .12); color: var(--bg); font: 500 11px/1.3 var(--font-body); white-space: nowrap; }
+    .ed-badge--warn { border-color: #b4604f88; background: #b4604f1f; color: #7d2a1c; }
+
+    /* Formulario de producto */
+    .ed-back { margin-bottom: 14px; }
+    .ed-card { overflow: hidden; border-radius: 20px; background: var(--card-bg); box-shadow: 0 10px 28px rgba(0, 0, 0, .22); color: var(--card-text); }
+    .ed-card__section { padding: 18px 20px; }
+    .ed-card__section + .ed-card__section { border-top: 1px solid #354A431F; }
+    .ed-card__title { margin-bottom: 12px; color: var(--bg); font: 700 17px/1.3 var(--font-title); }
+    .ed-card__text { margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+    .ed-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ed-preview { display: grid; justify-items: center; gap: 10px; }
+    .ed-preview .product-card { width: min(100%, 260px); pointer-events: none; }
+    .ed-preview__note { color: #7d2a1c; font-size: 12.5px; text-align: center; }
+    .ed-switch { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; cursor: pointer; }
+    .ed-switch + .ed-switch { border-top: 1px solid #354A431A; }
+    .ed-switch__text strong { display: block; font: 600 14px/1.3 var(--font-body); }
+    .ed-switch__text small { color: #3B2A23B3; font-size: 12px; }
+    .ed-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .ed-switch__track { position: relative; flex: none; width: 44px; height: 26px; border-radius: 999px; background: #b9a67f; transition: background .15s ease; }
+    .ed-switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fbf7ee; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .15s ease, background .15s ease; }
+    .ed-switch input:checked + .ed-switch__track { background: var(--bg); }
+    .ed-switch input:checked + .ed-switch__track::after { background: var(--gold); transform: translateX(18px); }
+    .ed-switch input:focus-visible + .ed-switch__track { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .ed-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .ed-img { position: relative; margin: 0; overflow: hidden; border: 1px solid #354A431F; border-radius: 12px; background: #f8f3e9; }
+    .ed-img img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .ed-img.is-broken img { display: none; }
+    .ed-img.is-broken::before { content: "No se encontró esta imagen"; display: grid; place-items: center; aspect-ratio: 1; padding: 10px; color: #7d2a1c; font-size: 12px; text-align: center; }
+    .ed-img__tag { position: absolute; top: 6px; left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--text); font: 600 11px/1.4 var(--font-body); }
+    .ed-img__name { display: block; padding: 6px 8px 0; overflow: hidden; color: #3B2A23B3; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .ed-img__tools { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }
+    .ed-img__tools .ed-mini { width: 28px; height: 28px; }
+    .ed-img__tools .ed-mini--danger { margin-left: auto; }
+    .ed-addimg { display: flex; gap: 8px; margin-bottom: 10px; }
+    .ed-addimg .ed-btn { flex: none; }
+
+    .ed-optgroup { margin-bottom: 14px; padding: 12px; border: 1px solid #354A4326; border-radius: 14px; background: #ecdcc4; }
+    .ed-optgroup__head { display: flex; gap: 8px; margin-bottom: 10px; }
+    .ed-optgroup__head .ed-mini { flex: none; align-self: center; }
+    .ed-opt { display: grid; grid-template-columns: minmax(0, 1fr) 108px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .ed-opt__tools { display: flex; gap: 4px; }
+
+    /* Categorías */
+    .ed-cats { display: grid; gap: 12px; }
+    .ed-cat {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid #354A431F;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 18px rgba(53, 74, 67, .18), 0 2px 6px rgba(53, 74, 67, .12);
+      color: var(--card-text);
+    }
+    .ed-cat__tools { display: flex; gap: 4px; }
+    .ed-cat__meta { grid-column: 1 / -1; color: #3B2A23B3; font-size: 12.5px; }
+    .ed-addcat { display: flex; gap: 10px; margin-top: 18px; }
+    .ed-addcat .ed-btn { flex: none; }
+
+    /* Avisos */
+    .ed-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      z-index: 5;
+      max-width: min(92vw, 520px);
+      padding: 12px 18px;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      background: var(--card-bg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      color: var(--card-text);
+      font: 500 14px/1.4 var(--font-body);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .ed-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .ed-toast.is-error { border-color: #b4604f; }
+    .ed-confirm { width: min(92vw, 380px); padding: 22px; border: 0; border-radius: 20px; background: var(--card-bg); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); color: var(--card-text); font-family: var(--font-body); }
+    .ed-confirm::backdrop { background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .ed-confirm h3 { margin-bottom: 8px; color: var(--bg); font: 700 18px/1.3 var(--font-title); }
+    .ed-confirm p { margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
+    .ed-confirm__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 0; }
+    .ed-confirm .ed-btn { border-color: #354A4355; color: var(--bg); }
+    .ed-confirm .ed-btn--gold { border-color: var(--gold); color: #2B1E17; }
+    .ed-confirm .ed-btn--danger-solid { border-color: #8f2f22; color: #fff; }
+
+    @media (min-width: 769px) {
+      .ed__inner { padding-top: 24px; }
+    }
+    @media (max-width: 520px) {
+      .ed-two { grid-template-columns: 1fr; gap: 0; }
+      .ed-opt { grid-template-columns: minmax(0, 1fr) auto; }
+      .ed-opt__name { grid-column: 1 / -1; }
+      .ed-btn--gold .ed-btn__long { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ed[open] { animation: none; }
+      .ed-toast, .ed-switch__track, .ed-switch__track::after, .ed-btn, .ed-row { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="hero">
+        <img class="hero__logo" src="imagenes/logo oh la la (1).webp" alt="Oh la la Caffè e Gelato">
+      </div>
+
+      <nav class="category-nav" aria-label="Categorías">
+        <ul class="category-nav__list" id="category-list">
+          <li class="category-nav__item">
+            <button class="icon-btn" type="button" aria-label="Buscar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg>
+            </button>
+          </li>
+          <li class="category-nav__item category-nav__item--menu">
+            <button class="icon-btn" type="button" aria-label="Menú">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="catalog" id="catalog"></main>
+  </div>
+
+  <dialog class="modal" id="product-modal" aria-labelledby="modal-title">
+    <div class="modal__card">
+      <form method="dialog"><button class="modal__close" aria-label="Cerrar">&times;</button></form>
+      <div id="modal-content"></div>
+    </div>
+  </dialog>
+
+  <!-- Editor de la carta (submenú). Se abre con: abrirEditorCarta()  o entrando a la página con  #editar -->
+  <dialog class="ed" id="editor" aria-labelledby="ed-title">
+    <header class="ed__header">
+      <div class="ed__bar">
+        <h2 class="ed__title" id="ed-title" tabindex="-1">Editar carta</h2>
+        <div class="ed__actions">
+          <button type="button" class="ed-btn ed-btn--gold is-idle" id="ed-save" data-act="save"><span>Guardar<span class="ed-btn__long"> cambios</span></span></button>
+          <button type="button" class="ed-iconbtn" data-act="close" aria-label="Cerrar el editor">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ed__status" id="ed-status" hidden>
+        <div class="ed__status-in">
+          <span>Tienes cambios sin guardar.</span>
+          <button type="button" class="ed-link" data-act="discard">Descartar cambios</button>
+        </div>
+      </div>
+      <nav class="ed__tabs" aria-label="Secciones del editor">
+        <button type="button" class="ed-tab" data-act="tab" data-tab="productos">Productos</button>
+        <button type="button" class="ed-tab" data-act="tab" data-tab="categorias">Categorías</button>
+        <button type="button" class="ed-tab" data-act="tab" data-tab="publicar">Publicar</button>
+      </nav>
+    </header>
+    <div class="ed__body" id="ed-body"><div class="ed__inner" id="ed-content"></div></div>
+    <div class="ed-toast" id="ed-toast" role="status" aria-live="polite"></div>
+  </dialog>
+
+  <dialog class="ed-confirm" id="ed-confirm" aria-labelledby="ed-confirm-title">
+    <form method="dialog">
+      <h3 id="ed-confirm-title"></h3>
+      <p id="ed-confirm-text"></p>
+      <div class="ed-confirm__actions">
+        <button class="ed-btn" value="cancel">Cancelar</button>
+        <button class="ed-btn ed-btn--gold" value="ok" id="ed-confirm-ok">Aceptar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Datos del menú -->
+  <script>
+    /* Datos del menú. Para agregar un producto, añade un objeto a la categoría.
+       price: número en pesos | images: rutas dentro de /imagenes | options: grupos de opciones (opcional) */
+    window.MENU = [
+      { id: "bebidas-calientes", name: "BEBIDAS CALIENTES", products: [
+        { id: "espresso", name: "Espresso", price: 6000, images: ["imagenes/expresso.webp"],
+          description: "Bebida corta a base de una extracción concentrada de Café" },
+        { id: "macchiatto", name: "Macchiatto", price: 7000, images: ["imagenes/macchiatto.webp"],
+          description: "Bebida a base de un espresso con crema de la leche texturizada." },
+        { id: "espresso-bombon", name: "Espresso bombón", price: 12000, images: ["imagenes/espresso bombon.webp"],
+          description: "Bebida corta a base de un espresso, más leche condensada y chantilly." },
+        { id: "irlandes", name: "Irlandés", price: 15000, images: ["imagenes/irlandes.webp"],
+          description: "Bebida corta a base de un espresso, más whisky y chantilly" },
+        { id: "americano", name: "Americano", price: 7000, images: ["imagenes/americano.webp"],
+          description: "Bebida a base de espresso, diluida en agua al gusto, para lograr una intensidad más suave" },
+        { id: "carajillo", name: "Carajillo", price: 13000, images: ["imagenes/carajillo.webp"],
+          description: "Bebida a base de un americano más aguardiente o ron" },
+        { id: "latte", name: "Latte", price: 10000, images: ["imagenes/latte.webp"],
+          description: "Bebida a base de espresso más leche" },
+        { id: "latte-especial", name: "Latte especial", price: 13500, images: [],
+          description: "Click para ver opciones. Bebida a base de espresso, más leche y sirope a elección",
+          options: [{ title: "Puedes elegir el sirope para el latte", items: [
+            ["Sirope de caramelo"], ["Sirope de vainilla"], ["Sirope de macadamia"], ["Sirope de amaretto"]] }] },
+        { id: "cappuccino", name: "Cappuccino", price: 10000, images: ["imagenes/capuccino.webp", "imagenes/capuccino2.webp"],
+          description: "Bebida a base de espresso, más leche texturizada.",
+          options: [{ items: [["Tradicional", 10000], ["Escarchado con Nutella y pistacho", 24000], ["Escarchado con Nutella y almendra", 22000]] }] },
+        { id: "cappuccino-especial", name: "Cappuccino especial", price: 24000, images: ["imagenes/capuccinoespecial.webp"],
+          description: "Bebida a base de espresso, más leche texturizada, escarchado en Nutella y pistacho o almendra.",
+          options: [{ items: [["Pistacho", 24000], ["Almendra", 22000]] }] },
+        { id: "mocaccino", name: "Mocaccino", price: 12500, images: ["imagenes/mocaccino.webp", "imagenes/mocaccino2.webp"],
+          description: "Bebida caliente que combina espresso, chocolate y leche texturizada.",
+          options: [{ items: [["Tradicional", 12500], ["Escarchado con Nutella y pistacho", 27000], ["Escarchado con Nutella y almendra", 24000]] }] },
+        { id: "mocaccino-especial", name: "Mocaccino especial", price: 24000, images: [],
+          description: "Bebida caliente que combina espresso, chocolate y leche texturizada, escarchado con Nutella y pistacho o almendra.",
+          options: [{ items: [["Almendra", 24000], ["Pistacho", 27000]] }] },
+        { id: "chocolate", name: "Chocolate", price: 10000, images: ["imagenes/chocolate.webp"],
+          description: "Bebida caliente de chocolate, con sabor intenso a cacao y una textura cremosa." },
+      ] },
+      { id: "cafe-filtrado-de-especialidad", name: "CAFÉ FILTRADO DE ESPECIALIDAD", products: [
+        { id: "cafe-de-especialidad", name: "Café de especialidad", price: 20000, images: ["imagenes/cafe de especialidad.webp"],
+          description: "Métodos preparados al momento, taza a taza, para resaltar las notas naturales y el carácter de cada origen. Un café limpio, aromático y pensado para disfrutar sin prisa. Tipos de filtrado: V60, Chemex, prensa francesa, aprox 4 tazas",
+          options: [{ items: [["Bourbon rosado, arabica", 20000], ["Colombia amarillo", 20000], ["Ombligon", 20000]] }] },
+      ] },
+      { id: "bebidas-frias", name: "BEBIDAS FRÍAS", products: [
+        { id: "iced-coffee", name: "Iced coffee", price: 7500, images: [],
+          description: "Bebida fría a base de espresso, servida sobre hielo." },
+        { id: "iced-latte", name: "Iced latte", price: 10500, images: ["imagenes/iced latte.webp"],
+          description: "Bebida fría a base de espresso, lecha fría y hielo." },
+        { id: "nevado", name: "Nevado", price: 15000, images: ["imagenes/nevado.webp"],
+          description: "Bebida fría cremosa que combina espresso, leche, hielo, coronada con crema chantilly." },
+        { id: "malteada-de-cafe", name: "Malteada de café", price: 15000, images: ["imagenes/malteada de cafe.webp", "imagenes/malteada de cafe 2.webp"] },
+        { id: "limonada-de-cafe", name: "Limonada de café", price: 12000, images: ["imagenes/limonada de cafe.webp"],
+          description: "Espresso frío servido sobre limonada fresca y abundante hielo. Una mezcla cítrica, ligera y con notas tostadas que sorprende desde el primer sorbo." },
+        { id: "orange-coffee", name: "Orange coffee", price: 13000, images: ["imagenes/orange coffe.webp"],
+          description: "El equilibrio perfecto entre el dulzor cítrico del jugo de naranja fresco y las notas tostadas del café frío. Ligero, energizante y súper refrescante." },
+      ] },
+      { id: "cafe-y-helado", name: "CAFÉ Y HELADO", products: [
+        { id: "affogato-clasico", name: "Affogato clásico", price: 15000, images: ["imagenes/affogato clasico 1.webp", "imagenes/affogato calasico 2.webp"],
+          description: "Helado cremoso de vainilla tradicional bañado en un shot de espresso caliente de la casa, adornado con almendra" },
+        { id: "affogato-especial", name: "Affogato especial", price: 20000, images: ["imagenes/affogato especial.webp", "imagenes/affogato especial 2.webp"],
+          description: "Auténtico Gelato italiano, sabor a elección, (de temporada) bañado en un shot de espresso recién extraído, adornado con almendras.",
+          options: [{ title: "Elige un sabor", items: [
+            ["Amarena: nata con cereza negra", 20000], ["Vainilla artesanal", 20000],
+            ["Chocolate al 70%", 20000], ["Maracumango", 20000], ["Ron con pasas artesanal", 20000]] }] },
+      ] },
+      { id: "gelato", name: "GELATO", products: [
+        { id: "gelato", name: "Gelato", price: 8000, images: ["imagenes/gelato1.webp", "imagenes/gelato 2.webp", "imagenes/gelato 3.webp"],
+          description: "Helado de origen italiano caracterizado por su textura densa, cremosa y su sabor intenso. Pregunta por nuestros sabores disponibles.",
+          options: [{ title: "Elige un sabor", items: [
+            ["Vainilla", 8000], ["Amarena: cereza negra", 8000],
+            ["Paciugo: caramelo salado", 8000], ["Ron con pasas", 8000],
+            ["Maracumango, a base de agua", 8000]] }] },
+      ] },
+      { id: "tortas", name: "TORTAS", products: [
+        { id: "red-velvet", name: "Red velvet", price: 12000, images: ["imagenes/red velvet.webp", "imagenes/red velvet 2.webp"],
+          description: "Delicado bizcocho de cacao y textura aterciopelada en tono carmesí, con una suave capa de frosting de queso artesanal." },
+        { id: "torta-de-zanahoria", name: "Torta de zanahoria y nuez de nogal", price: 12000, images: ["imagenes/torta de zanahoria.webp"],
+          description: "Porción de torta artesanal elaborada con zanahoria fresca rallada, un toque cálido de canela y trozos crujientes de nuez de nogal." },
+        { id: "torta-de-naranja", name: "Torta de naranja", price: 12000, images: ["imagenes/torta de naranja.webp"],
+          description: "Porción de torta casera de naranja y semillas de amapola, suave y aromática, con un toque cítrico fresco y el sutil crujir de las semillas." },
+        { id: "tres-leches", name: "Tres leches artesanal", price: 12000, images: ["imagenes/tres leches artesanal.webp"],
+          description: "Bizcochuelo suave y aireado bañado en nuestra mezcla de tres leches (leche condensada, leche evaporada y crema de leche), cubierta de chantilly y trozos chocolate amargo" },
+        { id: "rollos-de-canela", name: "Rollos de canela artesanal", price: 11000, images: ["imagenes/rollo de canela.webp", "imagenes/rollo de canela 2.webp", "imagenes/rollo de canela 3.webp"],
+          description: "Suave masa artesanal horneada al día con relleno de canela y azúcar morena, cubierto con un glaseado cremoso de queso crema." },
+        { id: "torta-vasca", name: "Torta vasca clásica", price: 15000, images: ["imagenes/torta vasca.webp"],
+          description: "Cremosa torta de queso al horno con corteza caramelizada y centro suave y fundente." },
+      ] },
+      { id: "postres", name: "POSTRES", products: [
+        { id: "pie-de-limon", name: "Pie de limón", price: 15000, images: ["imagenes/pie de limon 1.webp", "imagenes/pie de limon 2.webp", "imagenes/pie de limon 3.webp"],
+          description: "Elaborado sobre una base crujiente de galleta, con un relleno suave y cítrico de limón y un merengue ligero que equilibra cada bocado." },
+        { id: "tiramisu", name: "Tiramisú de café y ron", price: 20000, images: ["imagenes/tiramisu de cafe y ron.webp"],
+          description: "Clásico postre italiano cremoso con mascarpone, café espresso y un toque cálido de ron, terminado con cacao amargo." },
+      ] },
+      { id: "panaderia", name: "PANADERIA", products: [
+        { id: "pan-de-masa-madre", name: "Pan de masa madre", price: 20000, images: ["imagenes/pan de masa madre.webp"],
+          description: "Hecho a mano con masa madre activa y fermentación prolongada. Su proceso natural aporta un aroma profundo, un toque suave de acidez, corteza dorada y crujiente, y una miga suave que se conserva fresca por más tiempo." },
+        { id: "sandwich-artesanal", name: "Sándwich artesanal de jamón de cerdo", price: 22000, images: ["imagenes/sandiwch artesanal.webp"],
+          description: "Crujiente pan de masa madre horneado con jamón de cerdo, queso mozzarella derretido, tomate, rúgula fresca, salsa de la casa y reducción de balsámico." },
+        { id: "galletas-new-york", name: "Galletas New York", price: 9000, images: ["imagenes/galletas new york.webp", "imagenes/galletas new york 2.webp"],
+          description: "Elige entre clásica con chips de chocolate o red velvet con chips de chocolate blanco",
+          options: [{ items: [["Clásica con chips de chocolate"], ["Red velvet con chips de chocolate blanco"]] }] },
+      ] },
+      { id: "agua", name: "AGUA", products: [
+        { id: "botella-de-agua", name: "Botella de agua", price: 3000, images: [] },
+      ] },
+    ];
+  </script>
+
+  <!-- Lógica de la página -->
+  <script>
+    /* Oh la la Caffè e Gelato — lógica de la página
+       1. Utilidades   2. Renderizado   3. Navegación de categorías
+       4. Modal de producto   5. Desvanecimiento del logo al hacer scroll */
+    (() => {
+      "use strict";
+
+      /* 1. Utilidades --------------------------------------------------------- */
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+      const money = (n) => "$ " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* La fuente principal es Cloudflare D1. El menú incluido en el archivo es respaldo inicial. */
+      const slug = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+      // Deja la carta en un formato válido y consistente (ids únicos, precios numéricos, opciones limpias)
+      function sanitizeMenu(menu) {
+        if (!Array.isArray(menu)) return [];
+        const usedCats = new Set(), usedProducts = new Set();
+        const uniqueId = (raw, used, fallback) => {
+          const base = slug(raw) || fallback;
+          let id = base, n = 2;
+          while (used.has(id)) id = `${base}-${n++}`;
+          used.add(id);
+          return id;
+        };
+        return menu.filter((c) => c && typeof c === "object").map((c) => ({
+          id: uniqueId(c.id || c.name, usedCats, "categoria"),
+          name: String(c.name ?? "").trim() || "NUEVA CATEGORÍA",
+          products: (Array.isArray(c.products) ? c.products : []).filter((p) => p && typeof p === "object").map((p) => {
+            const out = { id: uniqueId(p.id || p.name, usedProducts, "producto"), name: String(p.name ?? "").trim() || "Producto sin nombre", price: Math.max(0, Math.round(Number(p.price) || 0)), images: (Array.isArray(p.images) ? p.images : []).map((s) => String(s).trim()).filter(Boolean) };
+            const description = String(p.description ?? "").trim(); if (description) out.description = description;
+            const options = (Array.isArray(p.options) ? p.options : []).map((g) => { const group = {}; const title = String(g?.title ?? "").trim(); if (title) group.title = title; group.items = (Array.isArray(g?.items) ? g.items : []).map((it) => { const [name, price] = Array.isArray(it) ? it : [it]; const label = String(name ?? "").trim(); const value = price === "" || price == null ? NaN : Number(price); return Number.isFinite(value) ? [label, Math.max(0, Math.round(value))] : [label]; }).filter((it) => it[0]); return group; }).filter((g) => g.items.length);
+            if (options.length) out.options = options; if (p.hidden) out.hidden = true; if (p.soldOut) out.soldOut = true; return out;
+          }),
+        }));
+      }
+      const ORIGINAL_MENU = sanitizeMenu(window.MENU);
+      window.MENU = ORIGINAL_MENU;
+
+      const products = new Map();
+      const selectedOptions = new Map();
+
+      function selectedOptionIndex(product, groupIndex) {
+        const indexes = selectedOptions.get(product.id);
+        return indexes ? indexes[groupIndex] : undefined;
+      }
+
+      function selectedPrice(product) {
+        const pricedOption = (product.options || []).map((group, groupIndex) => {
+          const index = selectedOptionIndex(product, groupIndex);
+          return index === undefined ? null : group.items[index];
+        }).find((option) => option && Number.isFinite(option[1]));
+        return pricedOption ? pricedOption[1] : product.price;
+      }
+
+      /* 2. Renderizado -------------------------------------------------------- */
+      function renderGallery(images, name) {
+        if (!images.length) return "";
+        const imgs = images.map((src, i) =>
+          `<img class="gallery__img" src="${esc(src)}" loading="lazy" decoding="async"
+                alt="${esc(images.length > 1 ? `${name} - foto ${i + 1}` : name)}">`).join("");
+        if (images.length === 1) return `<div class="gallery">${imgs}</div>`;
+        const dots = images.map((_, i) => `<span class="gallery__dot${i ? "" : " is-active"}"></span>`).join("");
+        return `<div class="gallery">
+          <div class="gallery__track" role="region" aria-label="Fotos de ${esc(name)}">${imgs}</div>
+          <div class="gallery__dots" aria-hidden="true">${dots}</div>
+        </div>`;
+      }
+
+      const renderCard = (p) => `
+        <article class="product-card${p.soldOut ? " is-sold-out" : ""}" data-id="${esc(p.id)}">
+          <div class="product-card__body">
+            <h3 class="product-card__title"><button type="button" class="product-card__details"
+              aria-label="Ver detalles de ${esc(p.name)}">${esc(p.name)}</button></h3>
+            <p class="product-card__description">${p.description ? esc(p.description) : ""}</p>
+            <p class="product-card__price"><span>${money(p.price)}</span>${(p.options || []).length ? '<span class="product-card__options-hint">Opciones</span>' : ""}</p>
+          </div>
+          <div class="product-card__media${p.images.length ? "" : " is-empty"}">${p.soldOut ? '<span class="product-card__badge">Agotado</span>' : ""}${renderGallery(p.images, p.name)}</div>
+        </article>`;
+
+      const catalog = $("#catalog");
+      const nav = $("#category-list");
+      let currentCategory = "all";
+
+      // Solo se muestran los productos que no están ocultos, y las categorías que tengan al menos uno
+      const publicMenu = () => window.MENU
+        .map((c) => ({ ...c, products: c.products.filter((p) => !p.hidden) }))
+        .filter((c) => c.products.length);
+
+      function renderMenu() {
+        const menu = publicMenu();
+        products.clear();
+        window.MENU.forEach((c) => c.products.forEach((p) => products.set(p.id, p)));
+        selectedOptions.clear();
+
+        catalog.innerHTML = menu.length ? menu.map((c) => `
+          <section class="catalog__category" id="cat-${c.id}" aria-labelledby="cat-${c.id}-title">
+            <h2 class="catalog__heading" id="cat-${c.id}-title">${esc(c.name)}</h2>
+            <div class="catalog__grid">${c.products.map(renderCard).join("")}</div>
+          </section>`).join("") : '<p class="catalog__empty">Muy pronto tendremos productos para ti.</p>';
+
+        nav.querySelectorAll("[data-generated]").forEach((li) => li.remove());
+        nav.insertAdjacentHTML("beforeend", [{ id: "all", name: "TODOS" }, ...menu].map((c) => `
+          <li class="category-nav__item category-nav__item--category" data-generated>
+            <button type="button" class="category-nav__chip" data-category="${esc(c.id)}">${esc(c.name)}</button>
+          </li>`).join(""));
+
+        if (currentCategory !== "all" && !menu.some((c) => c.id === currentCategory)) currentCategory = "all";
+        selectCategory(currentCategory, false);
+      }
+
+      // Actualiza los puntos indicadores cuando se desliza una galería
+      document.addEventListener("scroll", (e) => {
+        const track = e.target;
+        if (!track.classList?.contains("gallery__track")) return;
+        const active = Math.round(track.scrollLeft / track.clientWidth);
+        [...track.nextElementSibling.children].forEach((dot, i) => dot.classList.toggle("is-active", i === active));
+      }, { capture: true, passive: true });
+
+      /* 3. Navegación de categorías ------------------------------------------- */
+      function selectCategory(id, scroll) {
+        currentCategory = id;
+        const sections = [...catalog.querySelectorAll(".catalog__category")];
+        sections.forEach((s) => { s.hidden = id !== "all" && s.id !== `cat-${id}`; });
+        nav.querySelectorAll(".category-nav__chip").forEach((chip) => {
+          const active = chip.dataset.category === id;
+          chip.parentElement.classList.toggle("is-active", active);
+          active ? chip.setAttribute("aria-current", "true") : chip.removeAttribute("aria-current");
+        });
+        if (scroll) {
+          const target = id === "all" ? sections[0] : $(`#cat-${id}`);
+          if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        }
+      }
+      nav.addEventListener("click", (e) => {
+        const chip = e.target.closest(".category-nav__chip");
+        if (chip) selectCategory(chip.dataset.category, true);
+      });
+      renderMenu();
+      // La carta central se consulta en cada visita; el HTML solo sirve como respaldo inicial.
+      window.__menuReady = fetch("/api/menu", { cache: "no-store" })
+        .then((response) => { if (!response.ok) throw new Error("No se pudo consultar la carta central"); return response.json(); })
+        .then((data) => {
+          if (Array.isArray(data.menu)) { window.MENU = sanitizeMenu(data.menu); renderMenu(); }
+        })
+        .catch((error) => console.warn("Se muestra la carta incluida en el archivo:", error));
+
+      /* 4. Modal de producto -------------------------------------------------- */
+      const modal = $("#product-modal");
+      const modalContent = $("#modal-content");
+
+      const renderOptions = (p) => (p.options || []).map((g, groupIndex) => `
+        <div class="modal__group">
+          <div class="modal__group-title">${esc(g.title || "Selecciona una opción")}<small>Obligatorio</small></div>
+          <div class="modal__choices" role="radiogroup" aria-label="${esc(g.title || `Opciones para ${p.name}`)}">
+            ${g.items.map(([name, price], index) => {
+              const inputId = `modal-choice-${p.id}-${groupIndex}-${index}`;
+              return `
+                <input class="modal__choice-input" type="radio" name="modal-choice-${p.id}-${groupIndex}"
+                  id="${esc(inputId)}" data-product-id="${esc(p.id)}" data-group-index="${groupIndex}"
+                  data-option-index="${index}"${selectedOptionIndex(p, groupIndex) === index ? " checked" : ""}>
+                <label class="modal__option" for="${esc(inputId)}">
+                  <span class="modal__option-indicator" aria-hidden="true"></span>
+                  <span class="modal__option-name">${esc(name)}</span>
+                  ${Number.isFinite(price) ? `<span class="modal__option-price">${money(price)}</span>` : ""}
+                </label>`;
+            }).join("")}
+          </div>
+        </div>`).join("");
+
+      function openProduct(id) {
+        const p = products.get(id);
+        if (!p) return;
+        modalContent.innerHTML = `
+          ${p.images.length ? `<div class="modal__gallery">${renderGallery(p.images, p.name)}</div>` : ""}
+          <div class="modal__body">
+            <h3 class="modal__title" id="modal-title">${esc(p.name)}</h3>
+            ${p.description ? `<p class="modal__description">${esc(p.description)}</p>` : ""}
+            <div class="modal__price">${money(selectedPrice(p))}</div>
+            ${p.soldOut ? '<div class="modal__soldout">Agotado por el momento</div>' : ""}
+            ${renderOptions(p)}
+          </div>`;
+        $(".modal__card", modal).scrollTop = 0;
+        modal.showModal();
+      }
+
+      catalog.addEventListener("click", (e) => {
+        const card = e.target.closest(".product-card");
+        if (card) openProduct(card.dataset.id);
+      });
+      modalContent.addEventListener("change", (e) => {
+        const input = e.target.closest(".modal__choice-input");
+        if (!input || !input.checked) return;
+        const product = products.get(input.dataset.productId);
+        const groupIndex = Number(input.dataset.groupIndex);
+        const optionIndex = Number(input.dataset.optionIndex);
+        const group = product && product.options && product.options[groupIndex];
+        if (!product || !group || !Number.isInteger(groupIndex) || !Number.isInteger(optionIndex) || !group.items[optionIndex]) return;
+
+        const indexes = selectedOptions.get(product.id) || [];
+        indexes[groupIndex] = optionIndex;
+        selectedOptions.set(product.id, indexes);
+        $(".modal__price", modalContent).textContent = money(selectedPrice(product));
+      });
+      // Clic fuera de la tarjeta cierra el modal (Esc y la X ya lo cierran de forma nativa)
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+
+      /* 5. Desvanecimiento del logo al hacer scroll --------------------------- */
+      const hero = $(".hero");
+      let heroHeight = hero.offsetHeight;
+      let ticking = false;
+
+      function updateFade() {
+        ticking = false;
+        const t = Math.min(Math.max(window.scrollY / Math.max(heroHeight * 0.8, 160), 0), 1);
+        document.documentElement.style.setProperty("--hero-fade", (t * t * (3 - 2 * t)).toFixed(3));
+      }
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateFade); }
+      }, { passive: true });
+      window.addEventListener("resize", () => { heroHeight = hero.offsetHeight; updateFade(); });
+      updateFade();
+
+      /* 6. API para el editor de la carta ------------------------------------- */
+      window.CartaApp = {
+        slug, sanitize: sanitizeMenu, renderCard,
+        getMenu: () => window.MENU,
+        async save(menu) {
+          const clean = sanitizeMenu(menu);
+          const response = await fetch("/admin/api/menu", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ menu: clean }) });
+          if (!response.ok) { const detail = await response.text(); throw new Error(detail || "No se pudo guardar en la base de datos"); }
+          const data = await response.json();
+          window.MENU = sanitizeMenu(data.menu || clean); renderMenu(); return window.MENU;
+        },
+        storageInfo() { return { saved: true, kb: 0 }; },
+        async reset() { throw new Error("La restauración se debe realizar desde la base de datos."); },
+      };
+    })();
+  </script>
+  <!-- Editor de la carta -->
+  <script>
+    /* Editor de la carta — lógica
+       1. Configuración y utilidades   2. Vistas   3. Acciones   4. Eventos   5. Apertura */
+    (() => {
+      "use strict";
+      const App = window.CartaApp;
+      if (!App) return;
+
+      /* 1. Configuración y utilidades ----------------------------------------- */
+      // PIN opcional para abrir el editor (ej. "1234"). Vacío = sin PIN.
+      // Ojo: es una barrera básica, cualquiera con conocimientos puede saltársela.
+      const EDITOR_PIN = "";
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ESCAPES[c]);
+      const money = (n) => "$ " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const clone = (x) => JSON.parse(JSON.stringify(x));
+      const norm = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+      const ICONS = {
+        up: "M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z",
+        down: "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z",
+        left: "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z",
+        right: "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z",
+        plus: "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z",
+        trash: "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z",
+        back: "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",
+        copy: "M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z",
+        upload: "M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z",
+        download: "M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z",
+        eye: "M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z",
+        eyeOff: "M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.25,15.33 22.56,13.5 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z",
+        search: "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",
+      };
+      const icon = (name, size = 20) =>
+        `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+
+      const dlg = $("#editor");
+      const scroller = $("#ed-body");
+      const view = $("#ed-content");
+      const confirmDlg = $("#ed-confirm");
+
+      const state = {
+        draft: [],          // copia de trabajo de la carta (no toca la página hasta guardar)
+        dirty: false,
+        tab: "productos",   // productos | categorias | publicar
+        view: "list",       // list | form (dentro de "productos")
+        filter: "all",
+        query: "",
+        editing: null,      // id del producto que se está editando
+        listScroll: 0,
+      };
+
+      const findProduct = (id) => {
+        for (const cat of state.draft) {
+          const index = cat.products.findIndex((p) => p.id === id);
+          if (index > -1) return { cat, index, product: cat.products[index] };
+        }
+        return null;
+      };
+      const findCat = (id) => state.draft.find((c) => c.id === id);
+      const current = () => (state.editing && findProduct(state.editing)?.product) || null;
+
+      function uniqueId(name, kind) {
+        const used = new Set(kind === "cat" ? state.draft.map((c) => c.id) : state.draft.flatMap((c) => c.products.map((p) => p.id)));
+        const base = App.slug(name) || (kind === "cat" ? "categoria" : "producto");
+        let id = base, n = 2;
+        while (used.has(id)) id = `${base}-${n++}`;
+        return id;
+      }
+      function move(list, index, delta) {
+        const j = index + delta;
+        if (j < 0 || j >= list.length) return false;
+        [list[index], list[j]] = [list[j], list[index]];
+        return true;
+      }
+      const shortName = (src) => {
+        if (src.startsWith("data:")) return "Subida desde este dispositivo";
+        try { return decodeURIComponent(src.split("?")[0].split("/").pop() || src); } catch { return src; }
+      };
+
+      let toastTimer;
+      function toast(message, kind) {
+        const el = $("#ed-toast");
+        el.textContent = message;
+        el.className = "ed-toast is-show" + (kind === "error" ? " is-error" : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-show"), kind === "error" ? 7000 : 2600);
+      }
+
+      function confirmBox({ title, text, ok = "Aceptar", danger = false }) {
+        return new Promise((resolve) => {
+          $("#ed-confirm-title").textContent = title;
+          $("#ed-confirm-text").textContent = text;
+          const okBtn = $("#ed-confirm-ok");
+          okBtn.textContent = ok;
+          okBtn.classList.toggle("ed-btn--danger-solid", danger);
+          okBtn.classList.toggle("ed-btn--gold", !danger);
+          confirmDlg.returnValue = "";
+          confirmDlg.addEventListener("close", () => resolve(confirmDlg.returnValue === "ok"), { once: true });
+          confirmDlg.showModal();
+        });
+      }
+
+      function download(filename, text, type) {
+        const url = URL.createObjectURL(new Blob([text], { type }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function fileToDataUrl(file, max = 1000) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            let out = canvas.toDataURL("image/webp", 0.8);
+            if (!out.startsWith("data:image/webp")) out = canvas.toDataURL("image/jpeg", 0.82);
+            resolve(out);
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("No se pudo leer la imagen")); };
+          img.src = url;
+        });
+      }
+
+      /* 2. Vistas ------------------------------------------------------------- */
+      function updateStatus() {
+        $("#ed-status").hidden = !state.dirty;
+        $("#ed-save").classList.toggle("is-idle", !state.dirty);
+      }
+      function touch() { state.dirty = true; updateStatus(); }
+
+      function render({ keepScroll = false, focus = "" } = {}) {
+        const y = scroller.scrollTop;
+        dlg.querySelectorAll(".ed-tab").forEach((tab) => {
+          const on = tab.dataset.tab === state.tab;
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-current", on ? "page" : "false");
+        });
+        view.innerHTML =
+          state.tab === "categorias" ? categoriesView()
+          : state.tab === "publicar" ? publishView()
+          : state.view === "form" ? formView()
+          : listView();
+        scroller.scrollTop = keepScroll ? y : 0;
+        updateStatus();
+        if (focus) {
+          const el = $(focus, view);
+          if (el) { el.focus({ preventScroll: true }); if (el.matches('input[type="text"]')) el.select(); }
+        }
+      }
+
+      /* Lista de productos */
+      function badgesFor(p) {
+        const list = [];
+        if (p.hidden) list.push('<span class="ed-badge ed-badge--warn">Oculto</span>');
+        if (p.soldOut) list.push('<span class="ed-badge ed-badge--warn">Agotado</span>');
+        if ((p.options || []).length) list.push('<span class="ed-badge">Opciones</span>');
+        if (!p.images.length) list.push('<span class="ed-badge">Sin foto</span>');
+        return list.length ? `<span class="ed-badges">${list.join("")}</span>` : "";
+      }
+      const thumbHtml = (p) => p.images[0]
+        ? `<span class="ed-thumb"><img src="${esc(p.images[0])}" alt="" loading="lazy"></span>`
+        : '<span class="ed-thumb is-empty"></span>';
+
+      function rowHtml(p, index, total) {
+        return `
+          <article class="ed-row${p.hidden ? " is-hidden" : ""}" data-id="${esc(p.id)}">
+            <button type="button" class="ed-row__main" data-act="edit" data-id="${esc(p.id)}" aria-label="Editar ${esc(p.name)}">
+              ${thumbHtml(p)}
+              <span class="ed-row__info">
+                <span class="ed-row__name">${esc(p.name || "Sin nombre")}</span>
+                <span class="ed-row__price">${money(p.price)}</span>
+                ${badgesFor(p)}
+              </span>
+            </button>
+            <div class="ed-row__tools">
+              <button type="button" class="ed-mini" data-act="up" data-id="${esc(p.id)}" aria-label="Subir ${esc(p.name)}"${index === 0 ? " disabled" : ""}>${icon("up", 18)}</button>
+              <button type="button" class="ed-mini" data-act="down" data-id="${esc(p.id)}" aria-label="Bajar ${esc(p.name)}"${index === total - 1 ? " disabled" : ""}>${icon("down", 18)}</button>
+              <button type="button" class="ed-mini" data-act="toggle-hidden" data-id="${esc(p.id)}" aria-label="${p.hidden ? "Mostrar" : "Ocultar"} ${esc(p.name)} en la carta" title="${p.hidden ? "Mostrar en la carta" : "Ocultar de la carta"}">${icon(p.hidden ? "eyeOff" : "eye", 18)}</button>
+            </div>
+          </article>`;
+      }
+
+      function listItems() {
+        const q = norm(state.query.trim());
+        const cats = state.draft.filter((c) => state.filter === "all" || c.id === state.filter);
+        const html = cats.map((c) => {
+          const rows = c.products
+            .map((p, i) => ({ p, i }))
+            .filter(({ p }) => !q || norm(`${p.name} ${p.description || ""}`).includes(q));
+          if (q && !rows.length) return "";
+          return `
+            <section class="ed-group" aria-label="${esc(c.name)}">
+              <h3 class="ed-group__title">${esc(c.name)} <small>${c.products.length} ${c.products.length === 1 ? "producto" : "productos"}</small></h3>
+              ${rows.length
+                ? `<div class="ed-list">${rows.map(({ p, i }) => rowHtml(p, i, c.products.length)).join("")}</div>`
+                : '<p class="ed-empty">Esta categoría aún no tiene productos.</p>'}
+            </section>`;
+        }).join("");
+        if (html) return html;
+        if (!state.draft.length) return '<p class="ed-empty">Todavía no hay categorías. Crea la primera en la pestaña Categorías.</p>';
+        return '<p class="ed-empty">No encontramos productos con esa búsqueda.</p>';
+      }
+
+      function listView() {
+        if (state.filter !== "all" && !findCat(state.filter)) state.filter = "all";
+        const chips = [{ id: "all", name: "Todas" }, ...state.draft].map((c) =>
+          `<button type="button" class="ed-chip${c.id === state.filter ? " is-active" : ""}" data-act="filter" data-cat="${esc(c.id)}">${esc(c.id === "all" ? "Todas" : c.name)}</button>`).join("");
+        return `
+          <div class="ed-controls">
+            <div class="ed-chips" role="group" aria-label="Filtrar por categoría">${chips}</div>
+            <div class="ed-find">
+              <div class="ed-search">
+                ${icon("search", 20)}
+                <input class="ed-input" id="ed-search" type="search" placeholder="Buscar un producto" value="${esc(state.query)}" aria-label="Buscar un producto">
+              </div>
+              <button type="button" class="ed-btn ed-btn--gold" data-act="new-product">${icon("plus", 18)} Nuevo producto</button>
+            </div>
+          </div>
+          <div id="ed-list">${listItems()}</div>`;
+      }
+      const refreshList = () => { const el = $("#ed-list", view); if (el) el.innerHTML = listItems(); };
+
+      /* Formulario de producto */
+      const previewHtml = (p) => `
+        ${App.renderCard(p)}
+        ${p.hidden ? '<p class="ed-preview__note">Este producto está oculto: los clientes no lo ven en la carta.</p>' : ""}`;
+      const refreshPreview = () => { const p = current(), el = $("#ed-preview", view); if (p && el) el.innerHTML = previewHtml(p); };
+
+      function imagesHtml(p) {
+        const items = p.images.map((src, i) => `
+          <figure class="ed-img">
+            <img src="${esc(src)}" alt="Foto ${i + 1} de ${esc(p.name)}" loading="lazy">
+            ${i === 0 ? '<span class="ed-img__tag">Principal</span>' : ""}
+            <span class="ed-img__name" title="${esc(shortName(src))}">${esc(shortName(src))}</span>
+            <figcaption class="ed-img__tools">
+              <button type="button" class="ed-mini" data-act="img-left" data-i="${i}" aria-label="Mover foto ${i + 1} antes"${i === 0 ? " disabled" : ""}>${icon("left", 16)}</button>
+              <button type="button" class="ed-mini" data-act="img-right" data-i="${i}" aria-label="Mover foto ${i + 1} después"${i === p.images.length - 1 ? " disabled" : ""}>${icon("right", 16)}</button>
+              ${src.startsWith("data:") ? `<button type="button" class="ed-mini" data-act="img-download" data-i="${i}" aria-label="Descargar foto ${i + 1}" title="Descargar para subirla a la carpeta imagenes">${icon("download", 16)}</button>` : ""}
+              <button type="button" class="ed-mini ed-mini--danger" data-act="img-del" data-i="${i}" aria-label="Quitar foto ${i + 1}">${icon("trash", 16)}</button>
+            </figcaption>
+          </figure>`).join("");
+        return `
+          ${items ? `<div class="ed-images">${items}</div>` : '<p class="ed-hint" style="margin:0 0 12px">Este producto aún no tiene fotos.</p>'}
+          <div class="ed-addimg">
+            <input class="ed-input" id="ed-img-url" type="text" placeholder="Ruta o enlace, ej. imagenes/latte.webp" aria-label="Ruta o enlace de la foto">
+            <button type="button" class="ed-btn" data-act="img-add">Agregar</button>
+          </div>
+          <button type="button" class="ed-btn ed-btn--wide" data-act="img-upload">${icon("upload", 18)} Subir foto desde este dispositivo</button>
+          <input type="file" id="ed-img-file" accept="image/*" multiple hidden>
+          <p class="ed-hint">La primera foto es la principal. Si pones varias, en la carta se deslizan. Las fotos subidas desde aquí quedan guardadas solo en este navegador: para que las vean todos los clientes, descárgalas (botón de flecha), guárdalas en la carpeta <code>imagenes</code> y usa su ruta.</p>`;
+      }
+
+      function optionsHtml(p) {
+        const groups = p.options || [];
+        return `
+          ${groups.map((g, gi) => `
+            <div class="ed-optgroup">
+              <div class="ed-optgroup__head">
+                <input class="ed-input" data-f="opt-title" data-g="${gi}" value="${esc(g.title || "")}" placeholder="Título del grupo, ej. Elige un sabor" aria-label="Título del grupo de opciones ${gi + 1}">
+                <button type="button" class="ed-mini ed-mini--danger" data-act="opt-group-del" data-g="${gi}" aria-label="Eliminar el grupo de opciones ${gi + 1}">${icon("trash", 18)}</button>
+              </div>
+              ${g.items.map((it, ii) => `
+                <div class="ed-opt">
+                  <input class="ed-input ed-opt__name" type="text" data-f="opt-name" data-g="${gi}" data-i="${ii}" value="${esc(it[0])}" placeholder="Nombre de la opción" aria-label="Nombre de la opción ${ii + 1}">
+                  <input class="ed-input ed-opt__price" type="number" inputmode="numeric" min="0" step="500" data-f="opt-price" data-g="${gi}" data-i="${ii}" value="${it[1] ?? ""}" placeholder="Precio" aria-label="Precio de la opción ${ii + 1} (opcional)">
+                  <span class="ed-opt__tools">
+                    <button type="button" class="ed-mini" data-act="opt-up" data-g="${gi}" data-i="${ii}" aria-label="Subir opción ${ii + 1}"${ii === 0 ? " disabled" : ""}>${icon("up", 16)}</button>
+                    <button type="button" class="ed-mini" data-act="opt-down" data-g="${gi}" data-i="${ii}" aria-label="Bajar opción ${ii + 1}"${ii === g.items.length - 1 ? " disabled" : ""}>${icon("down", 16)}</button>
+                    <button type="button" class="ed-mini ed-mini--danger" data-act="opt-del" data-g="${gi}" data-i="${ii}" aria-label="Quitar opción ${ii + 1}">${icon("trash", 16)}</button>
+                  </span>
+                </div>`).join("")}
+              <button type="button" class="ed-btn ed-btn--small" data-act="opt-add" data-g="${gi}">${icon("plus", 16)} Agregar opción</button>
+            </div>`).join("")}
+          <button type="button" class="ed-btn" data-act="opt-group-add">${icon("plus", 18)} Agregar grupo de opciones</button>
+          <p class="ed-hint">El cliente elige una opción por cada grupo. Si una opción tiene precio, el precio del producto cambia al elegirla; si la dejas sin precio, se mantiene el precio base.</p>`;
+      }
+
+      function formView() {
+        const found = findProduct(state.editing);
+        if (!found) { state.view = "list"; return listView(); }
+        const { cat, product: p } = found;
+        const catOptions = state.draft.map((c) => `<option value="${esc(c.id)}"${c.id === cat.id ? " selected" : ""}>${esc(c.name)}</option>`).join("");
+        return `
+          <button type="button" class="ed-btn ed-back" data-act="back">${icon("back", 18)} Volver a los productos</button>
+          <div class="ed-card">
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Así se verá en la carta</h3>
+              <div class="ed-preview" id="ed-preview">${previewHtml(p)}</div>
+            </div>
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Información</h3>
+              <label class="ed-field"><span>Nombre</span>
+                <input class="ed-input" type="text" id="ed-name" data-f="name" value="${esc(p.name)}" placeholder="Ej. Cappuccino"></label>
+              <div class="ed-two">
+                <label class="ed-field"><span>Categoría</span>
+                  <select class="ed-input" data-f="category">${catOptions}</select></label>
+                <label class="ed-field"><span>Precio (en pesos)</span>
+                  <input class="ed-input" type="number" inputmode="numeric" min="0" step="500" data-f="price" value="${p.price}" placeholder="0">
+                  <small id="ed-price-label">Se muestra como ${money(p.price)}</small></label>
+              </div>
+              <label class="ed-field"><span>Descripción</span>
+                <textarea class="ed-input" data-f="description" rows="4" placeholder="Cuenta de qué está hecho o cómo es. Es opcional.">${esc(p.description || "")}</textarea></label>
+            </div>
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Disponibilidad</h3>
+              <label class="ed-switch">
+                <span class="ed-switch__text"><strong>Mostrar en la carta</strong><small>Apágalo para ocultarlo sin borrarlo, por ejemplo si es de temporada.</small></span>
+                <input type="checkbox" data-f="visible"${p.hidden ? "" : " checked"}><span class="ed-switch__track"></span>
+              </label>
+              <label class="ed-switch">
+                <span class="ed-switch__text"><strong>Marcar como agotado</strong><small>Se muestra con la etiqueta «Agotado» y la foto atenuada.</small></span>
+                <input type="checkbox" data-f="soldOut"${p.soldOut ? " checked" : ""}><span class="ed-switch__track"></span>
+              </label>
+            </div>
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Fotos</h3>
+              ${imagesHtml(p)}
+            </div>
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Opciones</h3>
+              ${optionsHtml(p)}
+            </div>
+            <div class="ed-card__section">
+              <div class="ed-actions">
+                <button type="button" class="ed-btn" data-act="dup">${icon("copy", 18)} Duplicar producto</button>
+                <button type="button" class="ed-btn ed-btn--danger" data-act="del">${icon("trash", 18)} Eliminar producto</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      /* Categorías */
+      function categoriesView() {
+        const rows = state.draft.map((c, i) => `
+          <div class="ed-cat">
+            <input class="ed-input ed-input--caps" type="text" data-f="catname" data-cat="${esc(c.id)}" value="${esc(c.name)}" aria-label="Nombre de la categoría ${i + 1}">
+            <span class="ed-cat__tools">
+              <button type="button" class="ed-mini" data-act="cat-up" data-cat="${esc(c.id)}" aria-label="Subir ${esc(c.name)}"${i === 0 ? " disabled" : ""}>${icon("up", 18)}</button>
+              <button type="button" class="ed-mini" data-act="cat-down" data-cat="${esc(c.id)}" aria-label="Bajar ${esc(c.name)}"${i === state.draft.length - 1 ? " disabled" : ""}>${icon("down", 18)}</button>
+              <button type="button" class="ed-mini ed-mini--danger" data-act="cat-del" data-cat="${esc(c.id)}" aria-label="Eliminar ${esc(c.name)}">${icon("trash", 18)}</button>
+            </span>
+            <span class="ed-cat__meta">${c.products.length} ${c.products.length === 1 ? "producto" : "productos"}</span>
+          </div>`).join("");
+        return `
+          <p class="ed-hint ed-hint--light">Las categorías aparecen en el menú superior de la carta, en este orden. Se escriben en mayúsculas para que combinen con el resto.</p>
+          <div class="ed-cats">${rows || '<p class="ed-empty">Todavía no hay categorías.</p>'}</div>
+          <div class="ed-addcat">
+            <input class="ed-input ed-input--caps" type="text" id="ed-newcat" placeholder="Nombre de la nueva categoría" aria-label="Nombre de la nueva categoría">
+            <button type="button" class="ed-btn ed-btn--gold" data-act="cat-add">${icon("plus", 18)} Agregar</button>
+          </div>`;
+      }
+
+      /* Publicar y respaldo */
+      function publishView() {
+        const info = App.storageInfo();
+        const uploaded = state.draft.flatMap((c) => c.products).reduce((n, p) => n + p.images.filter((s) => s.startsWith("data:")).length, 0);
+        return `
+          <div class="ed-card">
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Publicar para todos tus clientes</h3>
+              <p class="ed-card__text">«Guardar cambios» publica la carta en la base central de Oh la la. Los cambios estarán disponibles para todos los visitantes y dispositivos.</p>
+              <div class="ed-actions">
+                <button type="button" class="ed-btn ed-btn--gold" data-act="copy-code">${icon("copy", 18)} Copiar código de la carta</button>
+              </div>
+              ${uploaded ? `<p class="ed-hint">Tienes ${uploaded} ${uploaded === 1 ? "foto subida" : "fotos subidas"} desde el dispositivo. Pesan mucho para ir dentro del código: descárgalas, ponlas en la carpeta <code>imagenes</code> y cambia su ruta antes de copiar.</p>` : ""}
+            </div>
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Respaldo</h3>
+              <p class="ed-card__text">Descarga una copia de tu carta para guardarla, o carga una copia anterior.</p>
+              <div class="ed-actions">
+                <button type="button" class="ed-btn" data-act="export-json">${icon("download", 18)} Descargar respaldo</button>
+                <button type="button" class="ed-btn" data-act="import-json">${icon("upload", 18)} Cargar respaldo</button>
+                <input type="file" id="ed-import-file" accept="application/json,.json" hidden>
+              </div>
+            </div>
+            <div class="ed-card__section">
+              <h3 class="ed-card__title">Volver a la carta original</h3>
+              <p class="ed-card__text">Para restaurar la carta inicial, importa un respaldo anterior. Esta acción no borra la base central automáticamente.</p>
+              <div class="ed-actions">
+                <button type="button" class="ed-btn ed-btn--danger" data-act="reset"${info.saved ? "" : " disabled"}>Restaurar carta original</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      /* 3. Acciones ----------------------------------------------------------- */
+      async function save() {
+        if (!state.dirty) { toast("No hay cambios por guardar."); return; }
+        try {
+          await App.save(state.draft);
+        } catch (err) {
+          console.error(err);
+          toast("No se pudo guardar en la base central. Comprueba tu acceso y vuelve a intentarlo.", "error");
+          return;
+        }
+        state.draft = clone(App.getMenu());
+        state.dirty = false;
+        render({ keepScroll: true });
+        toast("Cambios guardados. Ya se ven en la carta.");
+      }
+
+      async function discard() {
+        const ok = await confirmBox({ title: "¿Descartar los cambios?", text: "Volverás a la última versión guardada de la carta.", ok: "Descartar", danger: true });
+        if (!ok) return;
+        state.draft = clone(App.getMenu());
+        state.dirty = false;
+        render({ keepScroll: true });
+        toast("Cambios descartados.");
+      }
+
+      async function requestClose() {
+        if (state.dirty) {
+          const ok = await confirmBox({ title: "¿Salir sin guardar?", text: "Tienes cambios sin guardar. Si sales ahora, se perderán.", ok: "Salir sin guardar", danger: true });
+          if (!ok) return;
+        }
+        dlg.close();
+      }
+
+      function newProduct() {
+        const cat = findCat(state.filter) || state.draft[0];
+        if (!cat) {
+          state.tab = "categorias";
+          render();
+          toast("Primero crea una categoría para poder agregar productos.");
+          return;
+        }
+        const p = { id: uniqueId("producto nuevo", "prod"), name: "Producto nuevo", price: 0, images: [], description: "" };
+        cat.products.push(p);
+        touch();
+        openForm(p.id, "#ed-name");
+      }
+
+      function openForm(id, focus = "") {
+        state.listScroll = scroller.scrollTop;
+        state.editing = id;
+        state.view = "form";
+        render({ focus });
+      }
+
+      function duplicate() {
+        const found = findProduct(state.editing);
+        if (!found) return;
+        const copy = clone(found.product);
+        copy.name = `${copy.name} (copia)`;
+        copy.id = uniqueId(copy.name, "prod");
+        found.cat.products.splice(found.index + 1, 0, copy);
+        touch();
+        state.editing = copy.id;
+        render({ focus: "#ed-name" });
+        toast("Producto duplicado. Ajusta lo que necesites.");
+      }
+
+      async function removeProduct() {
+        const found = findProduct(state.editing);
+        if (!found) return;
+        const ok = await confirmBox({ title: `¿Eliminar «${found.product.name}»?`, text: "Se quita de la carta cuando guardes los cambios. Si prefieres conservarlo, puedes ocultarlo.", ok: "Eliminar", danger: true });
+        if (!ok) return;
+        found.cat.products.splice(found.index, 1);
+        touch();
+        state.view = "list";
+        state.editing = null;
+        render();
+        scroller.scrollTop = state.listScroll;
+        toast("Producto eliminado.");
+      }
+
+      async function addUploads(files) {
+        const p = current();
+        if (!p || !files || !files.length) return;
+        let added = 0;
+        for (const file of files) {
+          if (!file.type.startsWith("image/")) continue;
+          try { p.images.push(await fileToDataUrl(file)); added++; }
+          catch { toast(`No se pudo leer «${file.name}».`, "error"); }
+        }
+        if (added) { touch(); render({ keepScroll: true }); toast(added === 1 ? "Foto agregada." : `${added} fotos agregadas.`); }
+      }
+
+      function downloadImage(i) {
+        const p = current();
+        const src = p && p.images[i];
+        if (!src || !src.startsWith("data:")) return;
+        const mime = src.slice(5, src.indexOf(";"));
+        const ext = mime === "image/jpeg" ? "jpg" : mime.split("/")[1] || "webp";
+        const a = document.createElement("a");
+        a.href = src;
+        a.download = `${App.slug(p.name) || "foto"}-${i + 1}.${ext}`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+      }
+
+      async function copyCode() {
+        const menu = App.sanitize(state.draft);
+        const code = `window.MENU = ${JSON.stringify(menu, null, 2)};`;
+        let ok = false;
+        try { await navigator.clipboard.writeText(code); ok = true; } catch {
+          const area = document.createElement("textarea");
+          area.value = code;
+          area.style.cssText = "position:fixed;opacity:0";
+          document.body.append(area);
+          area.select();
+          try { ok = document.execCommand("copy"); } catch { ok = false; }
+          area.remove();
+        }
+        if (ok) toast("Código copiado. Pégalo en tu archivo reemplazando el bloque window.MENU.");
+        else { download("carta.js", code, "text/javascript"); toast("No se pudo copiar, así que descargamos el código como archivo carta.js.", "error"); }
+      }
+
+      function exportJson() {
+        const menu = App.sanitize(state.draft);
+        const stamp = new Date().toISOString().slice(0, 10);
+        download(`carta-respaldo-${stamp}.json`, JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), menu }, null, 2), "application/json");
+        toast("Respaldo descargado.");
+      }
+
+      async function importFile(file) {
+        if (!file) return;
+        let menu;
+        try {
+          const data = JSON.parse(await file.text());
+          menu = App.sanitize(Array.isArray(data) ? data : data.menu);
+          if (!menu.length) throw new Error("vacío");
+        } catch {
+          toast("Ese archivo no es un respaldo válido de la carta.", "error");
+          return;
+        }
+        const ok = await confirmBox({ title: "¿Cargar este respaldo?", text: "Reemplaza lo que ves ahora en el editor. No se aplica hasta que pulses «Guardar cambios».", ok: "Cargar respaldo" });
+        if (!ok) return;
+        state.draft = menu;
+        state.view = "list";
+        state.editing = null;
+        state.filter = "all";
+        touch();
+        render();
+        toast("Respaldo cargado. Revísalo y pulsa «Guardar cambios».");
+      }
+
+      async function resetAll() {
+        const ok = await confirmBox({ title: "¿Volver a la carta original?", text: "Se borran los cambios guardados en este navegador y se muestra la carta del archivo.", ok: "Restaurar", danger: true });
+        if (!ok) return;
+        App.reset();
+        state.draft = clone(App.getMenu());
+        state.dirty = false;
+        state.view = "list";
+        state.editing = null;
+        render();
+        toast("Carta original restaurada.");
+      }
+
+      /* 4. Eventos ------------------------------------------------------------ */
+      dlg.addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-act]");
+        if (!btn || !dlg.contains(btn)) return;
+        const act = btn.dataset.act;
+        const id = btn.dataset.id;
+        const i = Number(btn.dataset.i);
+        const g = Number(btn.dataset.g);
+        const p = current();
+
+        switch (act) {
+          case "save": return save();
+          case "close": return requestClose();
+          case "discard": return discard();
+          case "tab":
+            state.tab = btn.dataset.tab;
+            state.view = "list";
+            state.editing = null;
+            return render();
+          case "filter":
+            state.filter = btn.dataset.cat;
+            return render();
+          case "new-product": return newProduct();
+          case "edit": return openForm(id);
+          case "back":
+            state.view = "list";
+            state.editing = null;
+            render();
+            scroller.scrollTop = state.listScroll;
+            return;
+
+          case "up": case "down": {
+            const found = findProduct(id);
+            if (found && move(found.cat.products, found.index, act === "up" ? -1 : 1)) {
+              touch();
+              refreshList();
+              ($(`.ed-row[data-id="${CSS.escape(id)}"] [data-act="${act}"]`, view) || $(`.ed-row[data-id="${CSS.escape(id)}"] [data-act="${act === "up" ? "down" : "up"}"]`, view))?.focus({ preventScroll: true });
+            }
+            return;
+          }
+          case "toggle-hidden": {
+            const found = findProduct(id);
+            if (!found) return;
+            if (found.product.hidden) delete found.product.hidden; else found.product.hidden = true;
+            touch();
+            refreshList();
+            $(`.ed-row[data-id="${CSS.escape(id)}"] [data-act="toggle-hidden"]`, view)?.focus({ preventScroll: true });
+            return;
+          }
+
+          case "dup": return duplicate();
+          case "del": return removeProduct();
+
+          case "img-add": {
+            const input = $("#ed-img-url", view);
+            const src = input.value.trim();
+            if (!src || !p) { input.focus(); return; }
+            p.images.push(src);
+            touch();
+            return render({ keepScroll: true, focus: "#ed-img-url" });
+          }
+          case "img-upload": return $("#ed-img-file", view).click();
+          case "img-left": case "img-right":
+            if (p && move(p.images, i, act === "img-left" ? -1 : 1)) { touch(); render({ keepScroll: true }); }
+            return;
+          case "img-del":
+            if (p) { p.images.splice(i, 1); touch(); render({ keepScroll: true }); }
+            return;
+          case "img-download": return downloadImage(i);
+
+          case "opt-group-add":
+            if (!p) return;
+            (p.options = p.options || []).push({ title: "", items: [[""]] });
+            touch();
+            return render({ keepScroll: true, focus: `[data-f="opt-title"][data-g="${p.options.length - 1}"]` });
+          case "opt-group-del":
+            if (p) { p.options.splice(g, 1); touch(); render({ keepScroll: true }); }
+            return;
+          case "opt-add":
+            if (!p) return;
+            p.options[g].items.push([""]);
+            touch();
+            return render({ keepScroll: true, focus: `[data-f="opt-name"][data-g="${g}"][data-i="${p.options[g].items.length - 1}"]` });
+          case "opt-del":
+            if (p) { p.options[g].items.splice(i, 1); touch(); render({ keepScroll: true }); }
+            return;
+          case "opt-up": case "opt-down":
+            if (p && move(p.options[g].items, i, act === "opt-up" ? -1 : 1)) { touch(); render({ keepScroll: true }); }
+            return;
+
+          case "cat-add": {
+            const input = $("#ed-newcat", view);
+            const name = input.value.trim().toLocaleUpperCase("es");
+            if (!name) { input.focus(); return; }
+            state.draft.push({ id: uniqueId(name, "cat"), name, products: [] });
+            touch();
+            render({ keepScroll: true, focus: "#ed-newcat" });
+            toast(`Categoría «${name}» agregada.`);
+            return;
+          }
+          case "cat-up": case "cat-down": {
+            const index = state.draft.findIndex((c) => c.id === btn.dataset.cat);
+            if (move(state.draft, index, act === "cat-up" ? -1 : 1)) { touch(); render({ keepScroll: true }); }
+            return;
+          }
+          case "cat-del": {
+            const cat = findCat(btn.dataset.cat);
+            if (!cat) return;
+            const n = cat.products.length;
+            const ok = await confirmBox({
+              title: `¿Eliminar «${cat.name}»?`,
+              text: n ? `Esta categoría tiene ${n} ${n === 1 ? "producto" : "productos"} y se eliminarán con ella. Se aplica al guardar los cambios.` : "Se quita de la carta cuando guardes los cambios.",
+              ok: "Eliminar", danger: true,
+            });
+            if (!ok) return;
+            state.draft.splice(state.draft.indexOf(cat), 1);
+            touch();
+            render({ keepScroll: true });
+            return;
+          }
+
+          case "copy-code": return copyCode();
+          case "export-json": return exportJson();
+          case "import-json": return $("#ed-import-file", view).click();
+          case "reset": return resetAll();
+        }
+      });
+
+      dlg.addEventListener("input", (e) => {
+        const t = e.target;
+        if (t.id === "ed-search") { state.query = t.value; refreshList(); return; }
+        const f = t.dataset.f;
+        if (!f) return;
+        const p = current();
+        const g = Number(t.dataset.g);
+        const i = Number(t.dataset.i);
+
+        if (f === "catname") { const c = findCat(t.dataset.cat); if (c) { c.name = t.value.toLocaleUpperCase("es"); touch(); } return; }
+        if (!p) return;
+        switch (f) {
+          case "name": p.name = t.value; refreshPreview(); break;
+          case "price":
+            p.price = Math.max(0, Math.round(Number(t.value) || 0));
+            $("#ed-price-label", view).textContent = `Se muestra como ${money(p.price)}`;
+            refreshPreview();
+            break;
+          case "description": p.description = t.value; refreshPreview(); break;
+          case "opt-title": p.options[g].title = t.value; break;
+          case "opt-name": p.options[g].items[i][0] = t.value; break;
+          case "opt-price": {
+            const item = p.options[g].items[i];
+            const raw = t.value.trim();
+            if (raw === "") item.splice(1);
+            else if (Number.isFinite(Number(raw))) item[1] = Math.max(0, Math.round(Number(raw)));
+            break;
+          }
+          default: return;
+        }
+        touch();
+      });
+
+      dlg.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t.id === "ed-img-file") { addUploads([...t.files]).then(() => { t.value = ""; }); return; }
+        if (t.id === "ed-import-file") { importFile(t.files[0]).then(() => { t.value = ""; }); return; }
+        const p = current();
+        if (!p) return;
+        switch (t.dataset.f) {
+          case "visible": if (t.checked) delete p.hidden; else p.hidden = true; break;
+          case "soldOut": if (t.checked) p.soldOut = true; else delete p.soldOut; break;
+          case "category": {
+            const found = findProduct(p.id);
+            const target = findCat(t.value);
+            if (!found || !target || target === found.cat) return;
+            found.cat.products.splice(found.index, 1);
+            target.products.push(p);
+            break;
+          }
+          default: return;
+        }
+        touch();
+        refreshPreview();
+      });
+
+      // Enter en los campos de «agregar» hace lo mismo que su botón
+      dlg.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing) return;
+        if (e.target.id === "ed-img-url") { e.preventDefault(); $('[data-act="img-add"]', view).click(); }
+        if (e.target.id === "ed-newcat") { e.preventDefault(); $('[data-act="cat-add"]', view).click(); }
+      });
+
+      // Imágenes que no cargan (ruta equivocada): avisar en lugar de mostrar el icono roto
+      dlg.addEventListener("error", (e) => {
+        const box = e.target.tagName === "IMG" && e.target.closest(".ed-thumb, .ed-img");
+        if (box) box.classList.add("is-broken");
+      }, true);
+
+      dlg.addEventListener("cancel", (e) => { if (state.dirty) { e.preventDefault(); requestClose(); } });
+      dlg.addEventListener("close", () => {
+        if (location.hash === "#editar") history.replaceState(null, "", location.pathname + location.search);
+      });
+      window.addEventListener("beforeunload", (e) => {
+        if (dlg.open && state.dirty) { e.preventDefault(); e.returnValue = ""; }
+      });
+
+      /* 5. Apertura ----------------------------------------------------------- */
+      function openEditor() {
+        if (dlg.open) return;
+        if (EDITOR_PIN) {
+          const pin = window.prompt("Ingresa el PIN para editar la carta");
+          if (pin !== EDITOR_PIN) { if (pin !== null) window.alert("PIN incorrecto."); return; }
+        }
+        state.draft = clone(App.getMenu());
+        Object.assign(state, { dirty: false, tab: "productos", view: "list", filter: "all", query: "", editing: null, listScroll: 0 });
+        render();
+        dlg.showModal();
+        $("#ed-title").focus({ preventScroll: true });
+      }
+
+      window.abrirEditorCarta = openEditor;
+      if (location.hash === "#editar" || location.pathname.startsWith("/admin")) window.__menuReady.then(() => openEditor());
+      window.addEventListener("hashchange", () => { if (location.hash === "#editar" || location.pathname.startsWith("/admin")) window.__menuReady.then(() => openEditor()); });
+    })();
+  </script>
+</body>
+</html>

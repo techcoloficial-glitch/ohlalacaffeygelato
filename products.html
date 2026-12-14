@@ -16,6 +16,7 @@
        Oh la la Caffè e Gelato — estilos
        1. Variables   2. Base   3. Header y hero   4. Navegación de categorías
        5. Catálogo y tarjetas   6. Galería   7. Modal   8. Responsive
+       9. Etiquetas de estado   10. Editor de la carta
        ========================================================================== */
 
     /* 1. Variables ------------------------------------------------------------ */
@@ -202,6 +203,7 @@
       overflow: hidden;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
     .product-card__description {
       display: -webkit-box;
@@ -214,6 +216,7 @@
       line-height: 1.45;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
     .product-card__price {
       display: flex;
@@ -417,6 +420,321 @@
       .product-card:hover, .product-card:focus-visible { transform: none; }
       .modal[open], .modal__card { animation: none; }
     }
+
+    /* 9. Etiquetas de estado en las tarjetas ---------------------------------- */
+    .product-card__badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+      color: var(--text);
+      font: 600 11px/1.2 var(--font-body);
+    }
+    .product-card.is-sold-out .gallery { opacity: .55; filter: grayscale(.6); }
+    .modal__soldout { margin-top: 6px; color: #8f2f22; font: 600 13px/1.3 var(--font-body); }
+    .catalog__empty { padding: 40px 0; color: #F4EEE3B3; text-align: center; }
+    @media (max-width: 599px) { .product-card__badge { top: 6px; left: 6px; padding: 3px 8px; font-size: 10px; } }
+
+    /* 10. Editor de la carta -------------------------------------------------- */
+    .ed {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1rem/1.5 var(--font-body);
+    }
+    .ed[open] { display: flex; flex-direction: column; animation: fade-in .2s ease; }
+    .ed::backdrop { background: var(--bg); }
+    .ed *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .ed__header { flex: none; border-bottom: 1px solid #F4EEE31F; background: var(--bg); }
+    .ed__bar, .ed__tabs, .ed__status-in, .ed__inner { width: 100%; max-width: 920px; margin-inline: auto; }
+    .ed__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 4px; }
+    .ed__title { font: 700 22px/1.2 var(--font-title); }
+    .ed__title:focus { outline: none; }
+    .ed__actions { display: flex; align-items: center; gap: 10px; }
+    .ed__status { margin-top: 8px; background: rgba(198, 161, 91, .16); font-size: 13px; }
+    .ed__status-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; }
+    .ed__tabs { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+    .ed__tabs::-webkit-scrollbar { display: none; }
+    .ed-tab {
+      position: relative;
+      flex: none;
+      height: 44px;
+      padding: 0 8px;
+      border: 0;
+      background: none;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .ed-tab.is-active { color: var(--gold); }
+    .ed-tab.is-active::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--gold); }
+
+    .ed__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .ed__inner { padding: 18px 16px 96px; }
+
+    /* Botones */
+    .ed-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid #F4EEE366;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font: 600 14px/1.2 var(--font-body);
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .ed-btn:hover { border-color: var(--gold); }
+    .ed-btn[disabled] { opacity: .45; cursor: not-allowed; }
+    .ed-btn--gold { border-color: var(--gold); background: var(--gold); color: #2B1E17; }
+    .ed-btn--gold:hover { background: #D3B273; }
+    .ed-btn--gold.is-idle { background: transparent; color: #F4EEE3B3; border-color: #F4EEE366; }
+    .ed-btn--small { min-height: 36px; padding: 0 12px; font-size: 13px; }
+    .ed-btn--wide { width: 100%; }
+    .ed-card .ed-btn { border-color: #354A4355; color: var(--bg); }
+    .ed-card .ed-btn:hover { border-color: var(--gold); background: #f4ebdb; }
+    .ed-card .ed-btn--danger { border-color: #c98a7c; color: #8f2f22; }
+    .ed-card .ed-btn--danger:hover { border-color: #8f2f22; background: #f3dcd5; }
+    .ed-btn--danger-solid, .ed-card .ed-btn--danger-solid { border-color: #8f2f22; background: #8f2f22; color: #fff; }
+    .ed-btn--danger-solid:hover, .ed-card .ed-btn--danger-solid:hover { background: #a63a2b; }
+    .ed-link { padding: 0; border: 0; background: none; color: var(--gold); font: 600 13px/1.4 var(--font-body); text-decoration: underline; text-underline-offset: 3px; }
+    .ed-iconbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid #F4EEE366;
+      border-radius: 10px;
+      background: transparent;
+      color: #F4EEE3CC;
+    }
+    .ed-iconbtn:hover { border-color: var(--gold); color: var(--text); }
+    .ed-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid #354A4333;
+      border-radius: 8px;
+      background: #f8f3e9;
+      color: var(--bg);
+    }
+    .ed-mini:hover { border-color: var(--gold); background: #fffdfa; }
+    .ed-mini[disabled] { opacity: .35; cursor: not-allowed; }
+    .ed-mini--danger { color: #8f2f22; }
+
+    /* Campos */
+    .ed-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid #cdbb9a;
+      border-radius: 10px;
+      background: #fbf7ee;
+      color: var(--card-text);
+      font: 500 14px/1.4 var(--font-body);
+    }
+    textarea.ed-input { min-height: 112px; resize: vertical; }
+    .ed-input::placeholder { color: #3B2A2380; }
+    .ed-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198, 161, 91, .35); }
+    .ed-input--caps { text-transform: uppercase; }
+    .ed-field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .ed-field > span { color: var(--bg); font: 600 13px/1.3 var(--font-body); }
+    .ed-field small { color: #3B2A23B3; font-size: 12px; }
+    .ed-two { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
+    select.ed-input { height: 42px; }
+    .ed-hint { margin-top: 8px; color: #3B2A23B3; font-size: 12.5px; line-height: 1.5; }
+    .ed-hint--light { color: #F4EEE3B3; margin: 0 0 14px; }
+    .ed-card code { padding: 1px 6px; border-radius: 6px; background: #f8f3e9; font-size: 12.5px; }
+
+    /* Lista de productos */
+    .ed-controls { display: grid; gap: 12px; margin-bottom: 8px; }
+    .ed-chips { display: flex; gap: 4px; margin: 0 -16px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+    .ed-chips::-webkit-scrollbar { display: none; }
+    .ed-chip { position: relative; flex: none; height: 36px; padding: 0 8px; border: 0; background: none; font-size: 14px; font-weight: 700; }
+    .ed-chip.is-active { color: var(--gold); }
+    .ed-chip.is-active::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--gold); }
+    .ed-find { display: flex; gap: 10px; }
+    .ed-search { position: relative; flex: 1; min-width: 0; }
+    .ed-search svg { position: absolute; top: 50%; left: 12px; color: #F4EEE3B3; transform: translateY(-50%); pointer-events: none; }
+    .ed-search .ed-input { padding-left: 40px; border-color: #F4EEE366; background: transparent; color: var(--text); }
+    .ed-search .ed-input::placeholder { color: #F4EEE399; }
+    .ed-find .ed-btn--gold { flex: none; }
+
+    .ed-group { margin-top: 22px; }
+    .ed-group__title { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #C6A15B80; font: 700 20px/1.25 var(--font-title); }
+    .ed-group__title small { color: #F4EEE399; font: 500 13px/1 var(--font-body); }
+    .ed-list { display: grid; gap: 12px; padding-top: 14px; }
+    .ed-empty { padding: 14px 0; color: #F4EEE3B3; font-size: 14px; }
+    .ed-row {
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      border: 1px solid #354A431F;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 18px rgba(53, 74, 67, .18), 0 2px 6px rgba(53, 74, 67, .12);
+      color: var(--card-text);
+      transition: border-color .2s ease;
+    }
+    .ed-row:hover { border-color: var(--gold); }
+    .ed-row__main {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 10px 8px 10px 10px;
+      border: 0;
+      background: none;
+      color: inherit;
+      text-align: left;
+    }
+    .ed-row__main:focus-visible { outline-offset: -3px; border-radius: 14px; }
+    .ed-row__info { display: block; flex: 1; min-width: 0; }
+    .ed-row__name { display: block; overflow: hidden; font: 700 16px/1.3 var(--font-title); text-overflow: ellipsis; white-space: nowrap; }
+    .ed-row__price { display: block; color: var(--bg); font: 600 14px/1.5 var(--font-title); }
+    .ed-row.is-hidden .ed-thumb, .ed-row.is-hidden .ed-row__name { opacity: .5; }
+    .ed-row__tools { display: grid; grid-template-columns: repeat(2, 32px); gap: 4px; align-content: center; padding: 8px 10px 8px 0; }
+    .ed-thumb { position: relative; flex: 0 0 64px; width: 64px; height: 64px; overflow: hidden; border-radius: 12px; background: #d6c3a5; }
+    .ed-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ed-thumb.is-empty::before, .ed-thumb.is-broken::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .ed-thumb.is-broken img { display: none; }
+    .ed-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .ed-badge { padding: 2px 8px; border: 1px solid rgba(198, 161, 91, .55); border-radius: 999px; background: rgba(198, 161, 91, .12); color: var(--bg); font: 500 11px/1.3 var(--font-body); white-space: nowrap; }
+    .ed-badge--warn { border-color: #b4604f88; background: #b4604f1f; color: #7d2a1c; }
+
+    /* Formulario de producto */
+    .ed-back { margin-bottom: 14px; }
+    .ed-card { overflow: hidden; border-radius: 20px; background: var(--card-bg); box-shadow: 0 10px 28px rgba(0, 0, 0, .22); color: var(--card-text); }
+    .ed-card__section { padding: 18px 20px; }
+    .ed-card__section + .ed-card__section { border-top: 1px solid #354A431F; }
+    .ed-card__title { margin-bottom: 12px; color: var(--bg); font: 700 17px/1.3 var(--font-title); }
+    .ed-card__text { margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+    .ed-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ed-preview { display: grid; justify-items: center; gap: 10px; }
+    .ed-preview .product-card { width: min(100%, 260px); pointer-events: none; }
+    .ed-preview__note { color: #7d2a1c; font-size: 12.5px; text-align: center; }
+    .ed-switch { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; cursor: pointer; }
+    .ed-switch + .ed-switch { border-top: 1px solid #354A431A; }
+    .ed-switch__text strong { display: block; font: 600 14px/1.3 var(--font-body); }
+    .ed-switch__text small { color: #3B2A23B3; font-size: 12px; }
+    .ed-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .ed-switch__track { position: relative; flex: none; width: 44px; height: 26px; border-radius: 999px; background: #b9a67f; transition: background .15s ease; }
+    .ed-switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fbf7ee; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .15s ease, background .15s ease; }
+    .ed-switch input:checked + .ed-switch__track { background: var(--bg); }
+    .ed-switch input:checked + .ed-switch__track::after { background: var(--gold); transform: translateX(18px); }
+    .ed-switch input:focus-visible + .ed-switch__track { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .ed-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .ed-img { position: relative; margin: 0; overflow: hidden; border: 1px solid #354A431F; border-radius: 12px; background: #f8f3e9; }
+    .ed-img img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .ed-img.is-broken img { display: none; }
+    .ed-img.is-broken::before { content: "No se encontró esta imagen"; display: grid; place-items: center; aspect-ratio: 1; padding: 10px; color: #7d2a1c; font-size: 12px; text-align: center; }
+    .ed-img__tag { position: absolute; top: 6px; left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--text); font: 600 11px/1.4 var(--font-body); }
+    .ed-img__name { display: block; padding: 6px 8px 0; overflow: hidden; color: #3B2A23B3; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .ed-img__tools { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }
+    .ed-img__tools .ed-mini { width: 28px; height: 28px; }
+    .ed-img__tools .ed-mini--danger { margin-left: auto; }
+    .ed-addimg { display: flex; gap: 8px; margin-bottom: 10px; }
+    .ed-addimg .ed-btn { flex: none; }
+
+    .ed-optgroup { margin-bottom: 14px; padding: 12px; border: 1px solid #354A4326; border-radius: 14px; background: #ecdcc4; }
+    .ed-optgroup__head { display: flex; gap: 8px; margin-bottom: 10px; }
+    .ed-optgroup__head .ed-mini { flex: none; align-self: center; }
+    .ed-opt { display: grid; grid-template-columns: minmax(0, 1fr) 108px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .ed-opt__tools { display: flex; gap: 4px; }
+
+    /* Categorías */
+    .ed-cats { display: grid; gap: 12px; }
+    .ed-cat {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid #354A431F;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 18px rgba(53, 74, 67, .18), 0 2px 6px rgba(53, 74, 67, .12);
+      color: var(--card-text);
+    }
+    .ed-cat__tools { display: flex; gap: 4px; }
+    .ed-cat__meta { grid-column: 1 / -1; color: #3B2A23B3; font-size: 12.5px; }
+    .ed-addcat { display: flex; gap: 10px; margin-top: 18px; }
+    .ed-addcat .ed-btn { flex: none; }
+
+    /* Avisos */
+    .ed-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      z-index: 5;
+      max-width: min(92vw, 520px);
+      padding: 12px 18px;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      background: var(--card-bg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      color: var(--card-text);
+      font: 500 14px/1.4 var(--font-body);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .ed-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .ed-toast.is-error { border-color: #b4604f; }
+    .ed-confirm { width: min(92vw, 380px); padding: 22px; border: 0; border-radius: 20px; background: var(--card-bg); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); color: var(--card-text); font-family: var(--font-body); }
+    .ed-confirm::backdrop { background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .ed-confirm h3 { margin-bottom: 8px; color: var(--bg); font: 700 18px/1.3 var(--font-title); }
+    .ed-confirm p { margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
+    .ed-confirm__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 0; }
+    .ed-confirm .ed-btn { border-color: #354A4355; color: var(--bg); }
+    .ed-confirm .ed-btn--gold { border-color: var(--gold); color: #2B1E17; }
+    .ed-confirm .ed-btn--danger-solid { border-color: #8f2f22; color: #fff; }
+
+    @media (min-width: 769px) {
+      .ed__inner { padding-top: 24px; }
+    }
+    @media (max-width: 520px) {
+      .ed-two { grid-template-columns: 1fr; gap: 0; }
+      .ed-opt { grid-template-columns: minmax(0, 1fr) auto; }
+      .ed-opt__name { grid-column: 1 / -1; }
+      .ed-btn--gold .ed-btn__long { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ed[open] { animation: none; }
+      .ed-toast, .ed-switch__track, .ed-switch__track::after, .ed-btn, .ed-row { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -451,6 +769,7 @@
       <div id="modal-content"></div>
     </div>
   </dialog>
+
 
   <!-- Datos del menú -->
   <script>
@@ -576,7 +895,36 @@
       const money = (n) => "$ " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
       const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const products = new Map(window.MENU.flatMap((c) => c.products).map((p) => [p.id, p]));
+      /* La fuente principal es Cloudflare D1. El menú incluido en el archivo es respaldo inicial. */
+      const slug = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+      // Deja la carta en un formato válido y consistente (ids únicos, precios numéricos, opciones limpias)
+      function sanitizeMenu(menu) {
+        if (!Array.isArray(menu)) return [];
+        const usedCats = new Set(), usedProducts = new Set();
+        const uniqueId = (raw, used, fallback) => {
+          const base = slug(raw) || fallback;
+          let id = base, n = 2;
+          while (used.has(id)) id = `${base}-${n++}`;
+          used.add(id);
+          return id;
+        };
+        return menu.filter((c) => c && typeof c === "object").map((c) => ({
+          id: uniqueId(c.id || c.name, usedCats, "categoria"),
+          name: String(c.name ?? "").trim() || "NUEVA CATEGORÍA",
+          products: (Array.isArray(c.products) ? c.products : []).filter((p) => p && typeof p === "object").map((p) => {
+            const out = { id: uniqueId(p.id || p.name, usedProducts, "producto"), name: String(p.name ?? "").trim() || "Producto sin nombre", price: Math.max(0, Math.round(Number(p.price) || 0)), images: (Array.isArray(p.images) ? p.images : []).map((s) => String(s).trim()).filter(Boolean) };
+            const description = String(p.description ?? "").trim(); if (description) out.description = description;
+            const options = (Array.isArray(p.options) ? p.options : []).map((g) => { const group = {}; const title = String(g?.title ?? "").trim(); if (title) group.title = title; group.items = (Array.isArray(g?.items) ? g.items : []).map((it) => { const [name, price] = Array.isArray(it) ? it : [it]; const label = String(name ?? "").trim(); const value = price === "" || price == null ? NaN : Number(price); return Number.isFinite(value) ? [label, Math.max(0, Math.round(value))] : [label]; }).filter((it) => it[0]); return group; }).filter((g) => g.items.length);
+            if (options.length) out.options = options; if (p.hidden) out.hidden = true; if (p.soldOut) out.soldOut = true; return out;
+          }),
+        }));
+      }
+      const ORIGINAL_MENU = sanitizeMenu(window.MENU);
+      window.MENU = ORIGINAL_MENU;
+
+      const products = new Map();
       const selectedOptions = new Map();
 
       function selectedOptionIndex(product, groupIndex) {
@@ -607,22 +955,46 @@
       }
 
       const renderCard = (p) => `
-        <article class="product-card" data-id="${esc(p.id)}">
+        <article class="product-card${p.soldOut ? " is-sold-out" : ""}" data-id="${esc(p.id)}">
           <div class="product-card__body">
             <h3 class="product-card__title"><button type="button" class="product-card__details"
               aria-label="Ver detalles de ${esc(p.name)}">${esc(p.name)}</button></h3>
             <p class="product-card__description">${p.description ? esc(p.description) : ""}</p>
             <p class="product-card__price"><span>${money(p.price)}</span>${(p.options || []).length ? '<span class="product-card__options-hint">Opciones</span>' : ""}</p>
           </div>
-          <div class="product-card__media${p.images.length ? "" : " is-empty"}">${renderGallery(p.images, p.name)}</div>
+          <div class="product-card__media${p.images.length ? "" : " is-empty"}">${p.soldOut ? '<span class="product-card__badge">Agotado</span>' : ""}${renderGallery(p.images, p.name)}</div>
         </article>`;
 
       const catalog = $("#catalog");
-      catalog.innerHTML = window.MENU.map((c) => `
-        <section class="catalog__category" id="cat-${c.id}" aria-labelledby="cat-${c.id}-title">
-          <h2 class="catalog__heading" id="cat-${c.id}-title">${esc(c.name)}</h2>
-          <div class="catalog__grid">${c.products.map(renderCard).join("")}</div>
-        </section>`).join("");
+      const nav = $("#category-list");
+      let currentCategory = "all";
+
+      // Solo se muestran los productos que no están ocultos, y las categorías que tengan al menos uno
+      const publicMenu = () => window.MENU
+        .map((c) => ({ ...c, products: c.products.filter((p) => !p.hidden) }))
+        .filter((c) => c.products.length);
+
+      function renderMenu() {
+        const menu = publicMenu();
+        products.clear();
+        window.MENU.forEach((c) => c.products.forEach((p) => products.set(p.id, p)));
+        selectedOptions.clear();
+
+        catalog.innerHTML = menu.length ? menu.map((c) => `
+          <section class="catalog__category" id="cat-${c.id}" aria-labelledby="cat-${c.id}-title">
+            <h2 class="catalog__heading" id="cat-${c.id}-title">${esc(c.name)}</h2>
+            <div class="catalog__grid">${c.products.map(renderCard).join("")}</div>
+          </section>`).join("") : '<p class="catalog__empty">Muy pronto tendremos productos para ti.</p>';
+
+        nav.querySelectorAll("[data-generated]").forEach((li) => li.remove());
+        nav.insertAdjacentHTML("beforeend", [{ id: "all", name: "TODOS" }, ...menu].map((c) => `
+          <li class="category-nav__item category-nav__item--category" data-generated>
+            <button type="button" class="category-nav__chip" data-category="${esc(c.id)}">${esc(c.name)}</button>
+          </li>`).join(""));
+
+        if (currentCategory !== "all" && !menu.some((c) => c.id === currentCategory)) currentCategory = "all";
+        selectCategory(currentCategory, false);
+      }
 
       // Actualiza los puntos indicadores cuando se desliza una galería
       document.addEventListener("scroll", (e) => {
@@ -633,14 +1005,9 @@
       }, { capture: true, passive: true });
 
       /* 3. Navegación de categorías ------------------------------------------- */
-      const nav = $("#category-list");
-      nav.insertAdjacentHTML("beforeend", [{ id: "all", name: "TODOS" }, ...window.MENU].map((c) => `
-        <li class="category-nav__item category-nav__item--category">
-          <button type="button" class="category-nav__chip" data-category="${esc(c.id)}">${esc(c.name)}</button>
-        </li>`).join(""));
-
       function selectCategory(id, scroll) {
-        const sections = [...catalog.children];
+        currentCategory = id;
+        const sections = [...catalog.querySelectorAll(".catalog__category")];
         sections.forEach((s) => { s.hidden = id !== "all" && s.id !== `cat-${id}`; });
         nav.querySelectorAll(".category-nav__chip").forEach((chip) => {
           const active = chip.dataset.category === id;
@@ -649,14 +1016,21 @@
         });
         if (scroll) {
           const target = id === "all" ? sections[0] : $(`#cat-${id}`);
-          target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+          if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
         }
       }
       nav.addEventListener("click", (e) => {
         const chip = e.target.closest(".category-nav__chip");
         if (chip) selectCategory(chip.dataset.category, true);
       });
-      selectCategory("all", false);
+      renderMenu();
+      // La carta central se consulta en cada visita; el HTML solo sirve como respaldo inicial.
+      window.__menuReady = fetch("/api/menu", { cache: "no-store" })
+        .then((response) => { if (!response.ok) throw new Error("No se pudo consultar la carta central"); return response.json(); })
+        .then((data) => {
+          if (Array.isArray(data.menu)) { window.MENU = sanitizeMenu(data.menu); renderMenu(); }
+        })
+        .catch((error) => console.warn("Se muestra la carta incluida en el archivo:", error));
 
       /* 4. Modal de producto -------------------------------------------------- */
       const modal = $("#product-modal");
@@ -690,6 +1064,7 @@
             <h3 class="modal__title" id="modal-title">${esc(p.name)}</h3>
             ${p.description ? `<p class="modal__description">${esc(p.description)}</p>` : ""}
             <div class="modal__price">${money(selectedPrice(p))}</div>
+            ${p.soldOut ? '<div class="modal__soldout">Agotado por el momento</div>' : ""}
             ${renderOptions(p)}
           </div>`;
         $(".modal__card", modal).scrollTop = 0;
@@ -732,6 +1107,21 @@
       }, { passive: true });
       window.addEventListener("resize", () => { heroHeight = hero.offsetHeight; updateFade(); });
       updateFade();
+
+      /* 6. API para el editor de la carta ------------------------------------- */
+      window.CartaApp = {
+        slug, sanitize: sanitizeMenu, renderCard,
+        getMenu: () => window.MENU,
+        async save(menu) {
+          const clean = sanitizeMenu(menu);
+          const response = await fetch("/admin/api/menu", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ menu: clean }) });
+          if (!response.ok) { const detail = await response.text(); throw new Error(detail || "No se pudo guardar en la base de datos"); }
+          const data = await response.json();
+          window.MENU = sanitizeMenu(data.menu || clean); renderMenu(); return window.MENU;
+        },
+        storageInfo() { return { saved: true, kb: 0 }; },
+        async reset() { throw new Error("La restauración se debe realizar desde la base de datos."); },
+      };
     })();
   </script>
 </body>
