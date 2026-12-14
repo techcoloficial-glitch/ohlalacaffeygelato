@@ -1951,8 +1951,17 @@
       }
 
       window.abrirEditorCarta = openEditor;
-      if (location.hash === "#editar" || location.pathname.startsWith("/admin")) window.__menuReady.then(() => openEditor());
-      window.addEventListener("hashchange", () => { if (location.hash === "#editar" || location.pathname.startsWith("/admin")) window.__menuReady.then(() => openEditor()); });
+
+      const shouldOpenEditor = () => location.hash === "#editar" || location.pathname.startsWith("/admin");
+      if (shouldOpenEditor()) openEditor();
+
+      window.__menuReady.finally(() => {
+        if (dlg.open && !state.dirty) {
+          state.draft = clone(App.getMenu());
+          render({ keepScroll: true });
+        }
+      });
+      window.addEventListener("hashchange", () => { if (shouldOpenEditor()) openEditor(); });
     })();
   </script>
 </body>
