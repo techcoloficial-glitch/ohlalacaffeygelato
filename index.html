@@ -94,6 +94,30 @@
       color: var(--gold-light);
     }
     .edit-carta-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .admin-toast {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 24px;
+      max-width: calc(100vw - 32px);
+      padding: 12px 16px;
+      border: 1px solid #C6A15B;
+      border-radius: 10px;
+      background: var(--text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .admin-toast.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
 
     .open-badge {
       display: flex;
@@ -348,6 +372,8 @@
     </div>
   </dialog>
 
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+
   <script>
     /* Horarios y estado "Abierto / Cerrado" ---------------------------------
        Para cambiar los horarios, edita SCHEDULE (índice 0 = domingo). */
@@ -405,22 +431,18 @@
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
       const editButton = $("edit-carta-btn");
-      let editClicks = 0;
-      let editClickTimer;
-      editButton.addEventListener("click", () => {
-        editClicks += 1;
-        clearTimeout(editClickTimer);
-        editClickTimer = setTimeout(() => { editClicks = 0; }, 1500);
+      const adminToast = $("admin-toast");
+      let adminRedirectTimer;
 
-        if (editClicks === 1) {
-          window.alert("Acceso administrativo. Presiona el lápiz una vez más.");
-        } else if (editClicks === 2) {
-          window.alert("Advertencia: la próxima pulsación abrirá el editor administrativo.");
-        } else {
-          editClicks = 0;
-          clearTimeout(editClickTimer);
+      editButton.addEventListener("click", () => {
+        clearTimeout(adminRedirectTimer);
+        adminToast.textContent = "Función administrativa. Abriendo el editor...";
+        adminToast.classList.add("is-visible");
+
+        adminRedirectTimer = setTimeout(() => {
+          adminToast.classList.remove("is-visible");
           window.location.href = "/admin/";
-        }
+        }, 900);
       });
 
       updateOpenBadge();

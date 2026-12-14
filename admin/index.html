@@ -7,7 +7,7 @@
   <meta name="description" content="Disfruta del sabor único de Oh la la Caffè e Gelato. Explora nuestro menú digital.">
   <meta property="og:title" content="Oh la la Caffè e Gelato - Menú digital">
   <meta property="og:type" content="website">
-  <link rel="icon" href="imagenes/logo oh la la (1).webp">
+  <link rel="icon" href="/imagenes/logo oh la la (1).webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap">
@@ -203,6 +203,7 @@
       overflow: hidden;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
     .product-card__description {
       display: -webkit-box;
@@ -215,6 +216,7 @@
       line-height: 1.45;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
     .product-card__price {
       display: flex;
@@ -739,7 +741,7 @@
   <div class="page">
     <header class="site-header">
       <div class="hero">
-        <img class="hero__logo" src="imagenes/logo oh la la (1).webp" alt="Oh la la Caffè e Gelato">
+        <img class="hero__logo" src="/imagenes/logo oh la la (1).webp" alt="Oh la la Caffè e Gelato">
       </div>
 
       <nav class="category-nav" aria-label="Categorías">
@@ -930,6 +932,11 @@
       const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ESCAPES[c]);
       const money = (n) => "$ " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
       const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const imageUrl = (src) => {
+        const value = String(src || "").trim();
+        if (!value || /^(?:data|blob):|^https?:\/\//i.test(value) || value.startsWith("/")) return value;
+        return "/" + value.replace(/^\.?\//, "");
+      };
 
       /* La fuente principal es Cloudflare D1. El menú incluido en el archivo es respaldo inicial. */
       const slug = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -950,7 +957,7 @@
           id: uniqueId(c.id || c.name, usedCats, "categoria"),
           name: String(c.name ?? "").trim() || "NUEVA CATEGORÍA",
           products: (Array.isArray(c.products) ? c.products : []).filter((p) => p && typeof p === "object").map((p) => {
-            const out = { id: uniqueId(p.id || p.name, usedProducts, "producto"), name: String(p.name ?? "").trim() || "Producto sin nombre", price: Math.max(0, Math.round(Number(p.price) || 0)), images: (Array.isArray(p.images) ? p.images : []).map((s) => String(s).trim()).filter(Boolean) };
+            const out = { id: uniqueId(p.id || p.name, usedProducts, "producto"), name: String(p.name ?? "").trim() || "Producto sin nombre", price: Math.max(0, Math.round(Number(p.price) || 0)), images: (Array.isArray(p.images) ? p.images : []).map((s) => imageUrl(String(s))).filter(Boolean) };
             const description = String(p.description ?? "").trim(); if (description) out.description = description;
             const options = (Array.isArray(p.options) ? p.options : []).map((g) => { const group = {}; const title = String(g?.title ?? "").trim(); if (title) group.title = title; group.items = (Array.isArray(g?.items) ? g.items : []).map((it) => { const [name, price] = Array.isArray(it) ? it : [it]; const label = String(name ?? "").trim(); const value = price === "" || price == null ? NaN : Number(price); return Number.isFinite(value) ? [label, Math.max(0, Math.round(value))] : [label]; }).filter((it) => it[0]); return group; }).filter((g) => g.items.length);
             if (options.length) out.options = options; if (p.hidden) out.hidden = true; if (p.soldOut) out.soldOut = true; return out;
@@ -980,7 +987,7 @@
       function renderGallery(images, name) {
         if (!images.length) return "";
         const imgs = images.map((src, i) =>
-          `<img class="gallery__img" src="${esc(src)}" loading="lazy" decoding="async"
+          `<img class="gallery__img" src="${esc(imageUrl(src))}" loading="lazy" decoding="async"
                 alt="${esc(images.length > 1 ? `${name} - foto ${i + 1}` : name)}">`).join("");
         if (images.length === 1) return `<div class="gallery">${imgs}</div>`;
         const dots = images.map((_, i) => `<span class="gallery__dot${i ? "" : " is-active"}"></span>`).join("");
@@ -1334,7 +1341,7 @@
         return list.length ? `<span class="ed-badges">${list.join("")}</span>` : "";
       }
       const thumbHtml = (p) => p.images[0]
-        ? `<span class="ed-thumb"><img src="${esc(p.images[0])}" alt="" loading="lazy"></span>`
+        ? `<span class="ed-thumb"><img src="${esc(imageUrl(p.images[0]))}" alt="" loading="lazy"></span>`
         : '<span class="ed-thumb is-empty"></span>';
 
       function rowHtml(p, index, total) {
@@ -1405,7 +1412,7 @@
       function imagesHtml(p) {
         const items = p.images.map((src, i) => `
           <figure class="ed-img">
-            <img src="${esc(src)}" alt="Foto ${i + 1} de ${esc(p.name)}" loading="lazy">
+            <img src="${esc(imageUrl(src))}" alt="Foto ${i + 1} de ${esc(p.name)}" loading="lazy">
             ${i === 0 ? '<span class="ed-img__tag">Principal</span>' : ""}
             <span class="ed-img__name" title="${esc(shortName(src))}">${esc(shortName(src))}</span>
             <figcaption class="ed-img__tools">
