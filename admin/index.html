@@ -1153,7 +1153,7 @@
 
       /* 6. API para el editor de la carta ------------------------------------- */
       window.CartaApp = {
-        slug, sanitize: sanitizeMenu, renderCard,
+        slug, sanitize: sanitizeMenu, renderCard, imageUrl,
         getMenu: () => window.MENU,
         async save(menu) {
           const clean = sanitizeMenu(menu);
@@ -1341,7 +1341,7 @@
         return list.length ? `<span class="ed-badges">${list.join("")}</span>` : "";
       }
       const thumbHtml = (p) => p.images[0]
-        ? `<span class="ed-thumb"><img src="${esc(imageUrl(p.images[0]))}" alt="" loading="lazy"></span>`
+        ? `<span class="ed-thumb"><img src="${esc(App.imageUrl(p.images[0]))}" alt="" loading="lazy"></span>`
         : '<span class="ed-thumb is-empty"></span>';
 
       function rowHtml(p, index, total) {
@@ -1412,7 +1412,7 @@
       function imagesHtml(p) {
         const items = p.images.map((src, i) => `
           <figure class="ed-img">
-            <img src="${esc(imageUrl(src))}" alt="Foto ${i + 1} de ${esc(p.name)}" loading="lazy">
+            <img src="${esc(App.imageUrl(src))}" alt="Foto ${i + 1} de ${esc(p.name)}" loading="lazy">
             ${i === 0 ? '<span class="ed-img__tag">Principal</span>' : ""}
             <span class="ed-img__name" title="${esc(shortName(src))}">${esc(shortName(src))}</span>
             <figcaption class="ed-img__tools">
