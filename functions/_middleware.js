@@ -1,27 +1,82 @@
-import { validSessionToken } from "./_shared/admin-auth.js";
+// functions/_middleware.js
+// Protege TODO lo que esté dentro de /admin con HTTP Basic Auth (igual que techcol_web).
+//
+// Las credenciales NO están en este archivo. Se guardan como secreto cifrado:
+//   Cloudflare > tu proyecto de Pages > Settings > Variables and Secrets
+//   Nombre:  USERS   (tipo Secret)
+//   Valor:   admin:ClaveLarga123,otro:OtraClave456
+//
+// Para quitar acceso a alguien, bórralo de esa lista y vuelve a desplegar.
 
-export async function onRequest(context) {
-  const url = new URL(context.request.url);
-  const isAdminPage = url.pathname === "/admin" || url.pathname.startsWith("/admin/");
-  const isAdminApi = url.pathname === "/admin/api/menu";
-  const isLogin = url.pathname === "/admin/login.html" || url.pathname === "/admin/api/login" || url.pathname === "/admin/api/logout";
+// Compara dos textos en tiempo constante para evitar timing attacks.
+async function safeEqual(a, b) {
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  const x = new Uint8Array(ha);
+  const y = new Uint8Array(hb);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
 
-  if (!isAdminPage && !isAdminApi) return context.next();
-  if (isLogin) return context.next();
+function parseUsers(raw) {
+  const users = {};
+  (raw || "").split(",").forEach((pair) => {
+    const i = pair.indexOf(":");
+    if (i > 0) users[pair.slice(0, i).trim()] = pair.slice(i + 1).trim();
+  });
+  return users;
+}
 
-  const accessUser = context.request.headers.get("Cf-Access-Authenticated-User-Email");
-  const accessJwt = context.request.headers.get("Cf-Access-Jwt-Assertion");
-  if (accessUser || accessJwt) return context.next();
+function pedirLogin() {
+  return new Response("Acceso restringido", {
+    status: 401,
+    headers: {
+      "WWW-Authenticate": 'Basic realm="Zona privada - Oh la la", charset="UTF-8"',
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
+  });
+}
 
-  const secret = context.env.ADMIN_SESSION_SECRET;
-  if (!secret) return new Response("La autenticación administrativa no está configurada.", { status: 503 });
+export async function onRequest({ request, env, next }) {
+  // Solo protege rutas /admin/*
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/admin")) return next();
 
-  const cookies = context.request.headers.get("Cookie") || "";
-  const session = cookies.split(";").map((item) => item.trim()).find((item) => item.startsWith("ohlala_admin="));
-  const token = session ? decodeURIComponent(session.slice("ohlala_admin=".length)) : "";
+  const users = parseUsers(env.USERS);
 
-  if (await validSessionToken(token, secret)) return context.next();
+  // Si el secreto no está configurado, nadie entra.
+  if (Object.keys(users).length === 0) return pedirLogin();
 
-  if (isAdminApi) return new Response("Sesión administrativa requerida.", { status: 401 });
-  return Response.redirect(`${url.origin}/admin/login.html?next=${encodeURIComponent(url.pathname + url.search)}`, 302);
+  const header = request.headers.get("Authorization") || "";
+  if (!header.startsWith("Basic ")) return pedirLogin();
+
+  let decoded = "";
+  try {
+    const bin = atob(header.slice(6));
+    decoded = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+  } catch {
+    return pedirLogin();
+  }
+
+  const i = decoded.indexOf(":");
+  if (i < 0) return pedirLogin();
+  const user = decoded.slice(0, i);
+  const pass = decoded.slice(i + 1);
+
+  // Se compara siempre contra algo, exista o no el usuario (anti-enumeración).
+  const esperada = Object.prototype.hasOwnProperty.call(users, user) ? users[user] : "";
+  const claveOk = await safeEqual(pass, esperada);
+  if (!claveOk || esperada === "") return pedirLogin();
+
+  // Credenciales correctas: sirve la página y evita caché.
+  const respuesta = await next();
+  const segura = new Response(respuesta.body, respuesta);
+  segura.headers.set("Cache-Control", "no-store");
+  segura.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return segura;
 }
